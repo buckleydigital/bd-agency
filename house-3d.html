@@ -39,7 +39,7 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 <div class="wrap">
 <div class="top">
 <div><span class="tag">3D concept</span><h1>Let them see it<br><span>before it's built.</span></h1></div>
-<p>Customers spin the house, change the roof, add a pool and see it at golden hour, then send you the exact build they want. Drag to look around.</p>
+<p>Customers spin the house, change the roof, add a pool, then send you the exact build they want. Drag to look around.</p>
 </div>
 <div class="card" id="card">
 <div class="load" id="load">Building the house…</div>
@@ -55,7 +55,6 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 <div class="grp" role="group" aria-label="Options">
 <button class="tg" id="t-pool" aria-pressed="true">pool</button>
 <button class="tg" id="t-solar" aria-pressed="true">solar</button>
-<button class="tg" id="t-gold" aria-pressed="false">golden hour</button>
 </div>
 </div>
 </div>
@@ -329,7 +328,7 @@ for (const [x, z] of [[2.4, 4.6], [3.4, 4.7], [4.4, 4.6], [5.4, 4.7], [6.4, 4.6]
 
 /* ---------- controls ---------- */
 const lerpColor = (a, b, t) => a.clone().lerp(b, t);
-let mood = 0, moodTarget = 0;
+let mood = 1, moodTarget = 1;
 document.querySelectorAll('[data-roof]').forEach(b => b.addEventListener('click', () => {
   document.querySelectorAll('[data-roof]').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
   roofTarget.set(b.dataset.roof);
@@ -341,7 +340,6 @@ function toggle(id, fn) {
 }
 toggle('t-pool', on => { pool.visible = on; });
 toggle('t-solar', on => { solar.visible = on; });
-toggle('t-gold', on => { moodTarget = on ? 1 : 0; });
 
 function applyMood(t) {
   const c = k => lerpColor(new THREE.Color(DAY[k]), new THREE.Color(GOLD[k]), t);
@@ -357,6 +355,7 @@ function resize() {
   camera.position.sub(controls.target).setLength(w < 600 ? 54 : 36).add(controls.target);
   camera.updateProjectionMatrix();
 }
+applyMood(1);
 new ResizeObserver(resize).observe(card); resize();
 
 renderer.setAnimationLoop(() => {
