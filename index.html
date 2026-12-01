@@ -18,9 +18,6 @@ a{color:inherit}
 .lift{transition:transform .5s ease}
 .lift:hover{transform:translateY(-6px)}
 .site{container-type:inline-size;display:flex;flex-direction:column;overflow:hidden;border-radius:clamp(8px,1vw,14px)!important;background:#1b1a18;border:1px solid rgba(237,233,225,.12);box-shadow:0 24px 48px -24px rgba(0,0,0,.7)}
-.site-bar{display:flex;align-items:center;gap:2cqw;padding:3.2cqw 4cqw;background:#1b1a18}
-.site-bar i{width:2.6cqw;height:2.6cqw;border-radius:50%;background:rgba(237,233,225,.22)}
-.site-bar b{margin-left:3cqw;flex:1;height:5cqw;border-radius:99px;background:rgba(237,233,225,.07)}
 .site-shot{position:relative;flex:1;background:var(--img,none) center/cover no-repeat,var(--g)}
 .site-shot:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,10,.45) 0%,rgba(11,11,10,0) 28%,rgba(11,11,10,0) 42%,rgba(11,11,10,.8) 100%)}
 .site-nav{position:absolute;top:5cqw;left:6cqw;right:6cqw;display:flex;justify-content:space-between;align-items:center;gap:3cqw;color:#ede9e1}
@@ -292,39 +289,30 @@ html,body{overflow-x:clip;max-width:100%}
 <div class="cloud" style="position: relative; max-width: 1400px; margin: 0 auto; min-height: 880px; display: flex; align-items: center; justify-content: center; padding: 120px 24px; box-sizing: border-box">
 <div aria-hidden="true">
 <div class="lift site" data-tile="kitchen" style="position: absolute; left: 6%; top: 10%; width: 15%; aspect-ratio: 1; border-radius: 16px; --g: linear-gradient(150deg, #9c9283, #5b5247)">
-<div class="site-bar"><i></i><i></i><i></i><b></b></div>
 <div class="site-shot"><div class="site-nav"><span class="site-logo">YOUR KITCHEN CO.</span></div><div class="site-copy"><small>Kitchen renovations · Brisbane</small><strong>Kitchens built around how you live</strong><em>Get a quote</em></div></div>
 </div>
 <div class="lift site" data-tile="bathroom" style="position: absolute; left: 27%; top: 4%; width: 11%; aspect-ratio: 4 / 5; border-radius: 16px; --g: linear-gradient(150deg, #c8c2b8, #8c857a)">
-<div class="site-bar"><i></i><i></i><i></i><b></b></div>
 <div class="site-shot"><div class="site-nav"><span class="site-logo">YOUR BATHROOM CO.</span></div><div class="site-copy"><small>Bathroom renovations · Brisbane</small><strong>Bathrooms that feel like a day spa</strong><em>Get a quote</em></div></div>
 </div>
 <div class="lift site" data-tile="ensuite" style="position: absolute; right: 30%; top: 6%; width: 9%; aspect-ratio: 1; border-radius: 14px; --g: linear-gradient(150deg, #3d3a35, #1b1a18)">
-<div class="site-bar"><i></i><i></i><i></i><b></b></div>
 <div class="site-shot"><div class="site-nav"><span class="site-logo">YOUR BATHROOM CO.</span></div><div class="site-copy"><small>Ensuites · Brisbane</small><strong>Ensuites, done properly</strong><em>Get a quote</em></div></div>
 </div>
 <div class="lift site" data-tile="roof" style="position: absolute; right: 8%; top: 14%; width: 13%; aspect-ratio: 4 / 3; border-radius: 16px; --g: linear-gradient(150deg, #b3a998, #6f665a)">
-<div class="site-bar"><i></i><i></i><i></i><b></b></div>
 <div class="site-shot"><div class="site-nav"><span class="site-logo">YOUR ROOFING CO.</span></div><div class="site-copy"><small>Roof restorations · Brisbane</small><strong>Roofs restored to last decades</strong><em>Get a quote</em></div></div>
 </div>
 <div class="lift hide-sm site" data-tile="deck" style="position: absolute; left: 3%; top: 48%; width: 12%; aspect-ratio: 4 / 3; border-radius: 16px; --g: linear-gradient(150deg, #7d746a, #403a33)">
-<div class="site-bar"><i></i><i></i><i></i><b></b></div>
 <div class="site-shot"><div class="site-nav"><span class="site-logo">YOUR DECKING CO.</span></div><div class="site-copy"><small>Decks &amp; pergolas · Brisbane</small><strong>Decks made for long weekends</strong><em>Get a quote</em></div></div>
 </div>
 <div class="lift hide-sm site" data-tile="solar" style="position: absolute; right: 4%; top: 52%; width: 8%; aspect-ratio: 1; border-radius: 14px; --g: linear-gradient(150deg, #d6d1c8, #a09a90)">
-<div class="site-bar"><i></i><i></i><i></i><b></b></div>
 <div class="site-shot"><div class="site-nav"><span class="site-logo">YOUR SOLAR CO.</span></div><div class="site-copy"><small>Solar &amp; batteries · Brisbane</small><strong>Solar, installed neatly</strong><em>Get a quote</em></div></div>
 </div>
 <div class="lift site" data-tile="pool" style="position: absolute; left: 12%; bottom: 8%; width: 14%; aspect-ratio: 1; border-radius: 16px; --g: linear-gradient(150deg, #a69c8d, #645b50)">
-<div class="site-bar"><i></i><i></i><i></i><b></b></div>
 <div class="site-shot"><div class="site-nav"><span class="site-logo">YOUR LANDSCAPING CO.</span></div><div class="site-copy"><small>Landscaping &amp; pools · Brisbane</small><strong>Backyards you won't want to leave</strong><em>Get a quote</em></div></div>
 </div>
 <div class="lift site" data-tile="deck-view" style="position: absolute; left: 38%; bottom: 4%; width: 12%; aspect-ratio: 5 / 4; border-radius: 16px; --g: linear-gradient(150deg, #4a4540, #262421)">
-<div class="site-bar"><i></i><i></i><i></i><b></b></div>
 <div class="site-shot"><div class="site-nav"><span class="site-logo">YOUR DECKING CO.</span></div><div class="site-copy"><small>Elevated decks · Brisbane</small><strong>Decks that make the most of the view</strong><em>Get a quote</em></div></div>
 </div>
 <div class="lift site" data-tile="garden" style="position: absolute; right: 14%; bottom: 10%; width: 13%; aspect-ratio: 1; border-radius: 16px; --g: linear-gradient(150deg, #bdb5a8, #7a7166)">
-<div class="site-bar"><i></i><i></i><i></i><b></b></div>
 <div class="site-shot"><div class="site-nav"><span class="site-logo">YOUR LANDSCAPING CO.</span></div><div class="site-copy"><small>Garden design · Brisbane</small><strong>Front gardens that lift the street</strong><em>Get a quote</em></div></div>
 </div>
 </div>
