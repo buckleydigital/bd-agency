@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D House Concept | Buckley Digital</title>
+<meta name="description" content="A modern Australian home, built and rendered live in the browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gilda+Display&amp;family=Geist:wght@300;400;500;600&amp;display=swap">
+<style>
+:root{--bg:#ebe8e2;--ink:#0b0b0a;--mute:#6b665e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Geist,Inter,system-ui,sans-serif;font-weight:300}
+.wrap{max-width:1200px;margin:0 auto;padding:40px 24px 64px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:24px}
+.tag{display:inline-flex;padding:7px 14px;border:1px solid rgba(11,11,10,.15);border-radius:999px;font-size:13px;font-weight:400;color:#3d3a35}
+h1{margin:18px 0 0;font-weight:400;font-size:clamp(34px,4.4vw,60px);letter-spacing:-.04em;line-height:1.02}
+h1 span{color:#9a958c}
+.top p{margin:0;max-width:380px;font-size:16px;line-height:1.6;color:var(--mute)}
+.card{position:relative;border-radius:26px;overflow:hidden;background:#dfe7ea;box-shadow:0 50px 100px -50px rgba(11,11,10,.45),0 0 0 1px rgba(11,11,10,.06);aspect-ratio:16/9.5}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+.pill{position:absolute;top:16px;left:16px;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(11,11,10,.8);color:#ede9e1;font-size:13px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.pill i{width:7px;height:7px;border-radius:50%;background:#7ee08a}
+.hint{position:absolute;top:16px;right:16px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.75);font-size:12px;color:#3d3a35;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:opacity .4s}
+.bar{position:absolute;left:16px;right:16px;bottom:16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+.grp{display:flex;align-items:center;gap:6px;padding:6px;border-radius:999px;background:rgba(255,255,255,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 8px 24px -12px rgba(11,11,10,.35)}
+.grp>span{padding:0 6px 0 8px;font-size:12px;color:var(--mute)}
+.sw{width:28px;height:28px;border:0;border-radius:50%;background:var(--c);cursor:pointer;box-shadow:0 0 0 1px rgba(11,11,10,.15) inset}
+.sw[aria-pressed="true"]{box-shadow:0 0 0 1px rgba(11,11,10,.15) inset,0 0 0 2px #fff,0 0 0 3.5px var(--ink)}
+.tg{min-height:30px;padding:0 13px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:inherit;font-size:13px;cursor:pointer}
+.tg[aria-pressed="true"]{background:var(--ink);color:#ede9e1}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.load{position:absolute;inset:0;display:grid;place-items:center;font-size:14px;color:var(--mute)}
+@media (max-width:700px){.wrap{padding:24px 16px 48px}.card{aspect-ratio:4/5;border-radius:20px}.hint{display:none}.bar{left:10px;right:10px;bottom:10px;gap:6px}.grp>span{display:none}.sw{width:26px;height:26px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top">
+<div><span class="tag">3D concept</span><h1>Let them see it<br><span>before it's built.</span></h1></div>
+<p>Customers spin the house, change the roof, add a pool and see it at golden hour, then send you the exact build they want. Drag to look around.</p>
+</div>
+<div class="card" id="card">
+<div class="load" id="load">Building the house…</div>
+<span class="pill"><i></i>live 3D</span>
+<span class="hint" id="hint">Drag to spin · scroll to zoom</span>
+<div class="bar">
+<div class="grp" role="group" aria-label="Roof colour"><span>roof</span>
+<button class="sw" data-roof="#3a3b3d" style="--c:#3a3b3d" aria-label="Charcoal" aria-pressed="true"></button>
+<button class="sw" data-roof="#e4e2d8" style="--c:#e4e2d8" aria-label="Surf white" aria-pressed="false"></button>
+<button class="sw" data-roof="#4c4e47" style="--c:#4c4e47" aria-label="Woodland grey" aria-pressed="false"></button>
+<button class="sw" data-roof="#6e2b22" style="--c:#6e2b22" aria-label="Heritage red" aria-pressed="false"></button>
+</div>
+<div class="grp" role="group" aria-label="Options">
+<button class="tg" id="t-pool" aria-pressed="true">pool</button>
+<button class="tg" id="t-solar" aria-pressed="true">solar</button>
+<button class="tg" id="t-gold" aria-pressed="false">golden hour</button>
+</div>
+</div>
+</div>
+</div>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const card = document.getElementById('card');
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+card.prepend(renderer.domElement);
+renderer.domElement.setAttribute('aria-label', 'A 3D model of a modern single-storey Australian home with a pool. Drag to rotate.');
+renderer.domElement.setAttribute('role', 'img');
+
+const scene = new THREE.Scene();
+const DAY = { bg: '#dce8ee', sun: '#fff4e2', sunI: 2.3, hemi: 0.85, sky: '#e6f0ff', gnd: '#b9ad8f', pos: [22, 30, -14], exp: 1.05 };
+const GOLD = { bg: '#f1d2b0', sun: '#ffb070', sunI: 2.9, hemi: 0.55, sky: '#ffd7b0', gnd: '#7d6a55', pos: [30, 9, -20], exp: 1.0 };
+scene.background = new THREE.Color(DAY.bg);
+scene.fog = new THREE.Fog(DAY.bg, 55, 120);
+
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 300);
+camera.position.set(26, 14, -26);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(1, 1.2, -3);
+controls.enableDamping = true;
+controls.dampingFactor = 0.06;
+controls.minDistance = 14; controls.maxDistance = 70;
+controls.maxPolarAngle = 1.38; controls.minPolarAngle = 0.35;
+controls.enablePan = false;
+controls.autoRotate = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+controls.autoRotateSpeed = 0.55;
+controls.addEventListener('start', () => { controls.autoRotate = false; document.getElementById('hint').style.opacity = 0; });
+
+const hemi = new THREE.HemisphereLight(DAY.sky, DAY.gnd, DAY.hemi);
+scene.add(hemi);
+const sun = new THREE.DirectionalLight(DAY.sun, DAY.sunI);
+sun.position.set(...DAY.pos);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -26, right: 26, top: 26, bottom: -26, near: 1, far: 90 });
+sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03;
+scene.add(sun);
+
+/* ---------- procedural textures ---------- */
+function canvasTex(w, h, draw, rx = 1, ry = 1) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry);
+  t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  return t;
+}
+const rnd = (() => { let s = 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; })();
+const grassTex = canvasTex(256, 256, (g, w, h) => {
+  g.fillStyle = '#8fb35f'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 2600; i++) { g.fillStyle = `rgba(${60 + rnd() * 60},${110 + rnd() * 60},${40 + rnd() * 30},.35)`; g.fillRect(rnd() * w, rnd() * h, 2, 2); }
+}, 12, 12);
+const timberTex = canvasTex(256, 64, (g, w, h) => {
+  g.fillStyle = '#b07a4c'; g.fillRect(0, 0, w, h);
+  for (let x = 0; x < w; x += 16) { g.fillStyle = `hsl(28,${38 + rnd() * 12}%,${38 + rnd() * 10}%)`; g.fillRect(x, 0, 13, h); g.fillStyle = 'rgba(40,20,5,.55)'; g.fillRect(x + 13, 0, 3, h); }
+}, 2, 1);
+const deckTex = canvasTex(64, 256, (g, w, h) => {
+  g.fillStyle = '#a5714a'; g.fillRect(0, 0, w, h);
+  for (let y = 0; y < h; y += 16) { g.fillStyle = `hsl(26,${34 + rnd() * 10}%,${42 + rnd() * 9}%)`; g.fillRect(0, y, w, 14); }
+}, 1, 4);
+const ribTex = canvasTex(64, 64, (g, w, h) => {
+  g.fillStyle = '#fff'; g.fillRect(0, 0, w, h);
+  for (let x = 0; x < w; x += 8) { g.fillStyle = 'rgba(0,0,0,.18)'; g.fillRect(x, 0, 2, h); g.fillStyle = 'rgba(255,255,255,.5)'; g.fillRect(x + 3, 0, 1, h); }
+}, 1, 1);
+const solarTex = canvasTex(128, 64, (g, w, h) => {
+  g.fillStyle = '#18233a'; g.fillRect(0, 0, w, h);
+  g.strokeStyle = 'rgba(160,180,220,.35)'; g.lineWidth = 1;
+  for (let x = 0; x <= w; x += 16) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); }
+  for (let y = 0; y <= h; y += 16) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
+});
+
+/* ---------- helpers ---------- */
+const M = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.85, ...o });
+function box(w, h, d, mat, x, y, z, parent = scene) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+  m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; parent.add(m); return m;
+}
+const mats = {
+  render: M('#f3f0ea', { roughness: 0.95 }),
+  renderGrey: M('#d9d6cf', { roughness: 0.95 }),
+  timber: M('#ffffff', { map: timberTex, roughness: 0.8 }),
+  roof: M('#3a3b3d', { roughness: 0.45, metalness: 0.35 }),
+  fascia: M('#2a2b2d', { roughness: 0.5, metalness: 0.3 }),
+  frame: M('#1d1e20', { roughness: 0.4, metalness: 0.4 }),
+  glass: new THREE.MeshPhysicalMaterial({ color: '#2d3d48', roughness: 0.04, metalness: 0.15, envMapIntensity: 1.6 }),
+  deck: M('#ffffff', { map: deckTex, roughness: 0.75 }),
+  concrete: M('#d6d3cc', { roughness: 0.95 }),
+  paver: M('#ece7dc', { roughness: 0.9 }),
+  fence: M('#4c4e47', { map: ribTex, roughness: 0.55, metalness: 0.3 }),
+  tank: M('#cfd2cf', { map: ribTex, roughness: 0.45, metalness: 0.45 }),
+  water: new THREE.MeshPhysicalMaterial({ color: '#1f9fc0', roughness: 0.12, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.2, envMapIntensity: 0.5 }),
+  solar: M('#ffffff', { map: solarTex, roughness: 0.2, metalness: 0.5 }),
+  asphalt: M('#5a5b5c', { roughness: 1 }),
+  bark: M('#d8d1c4', { roughness: 0.9 }),
+  leaf1: M('#7c9566', { flatShading: true, roughness: 0.9 }),
+  leaf2: M('#69845a', { flatShading: true, roughness: 0.9 }),
+  leaf3: M('#8fa46f', { flatShading: true, roughness: 0.9 }),
+  shrub: M('#55734a', { flatShading: true, roughness: 0.9 }),
+  white: M('#f7f6f2', { roughness: 0.6 }),
+  dark: M('#2b2c2e', { roughness: 0.7 }),
+  cushion: M('#e9e2d3', { roughness: 1 })
+};
+mats.fence.map = ribTex.clone(); mats.fence.map.repeat.set(30, 1); mats.fence.map.needsUpdate = true;
+mats.tank.map = ribTex.clone(); mats.tank.map.rotation = Math.PI / 2; mats.tank.map.repeat.set(1, 14); mats.tank.map.needsUpdate = true;
+
+/* ---------- ground, street, lot ---------- */
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(300, 300), M('#b9bf8f', { map: grassTex }));
+ground.material.map = grassTex.clone(); ground.material.map.repeat.set(60, 60); ground.material.map.needsUpdate = true;
+ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+const lawn = new THREE.Mesh(new THREE.PlaneGeometry(30, 34), M('#a9c77e', { map: grassTex }));
+lawn.rotation.x = -Math.PI / 2; lawn.position.y = 0.01; lawn.receiveShadow = true; scene.add(lawn);
+box(300, 0.04, 7, mats.asphalt, 0, 0.01, 22);           // street
+box(300, 0.08, 2.2, mats.concrete, 0, 0.03, 18.2);      // footpath
+box(300, 0.14, 0.25, mats.concrete, 0, 0.05, 19.3);     // kerb
+
+/* ---------- the house ---------- */
+const H = 3.1;
+// main living pavilion (rendered)
+box(14, H, 8, mats.render, 0, H / 2, 0);
+// front wing: garage + entry (timber)
+box(6.4, H + 0.3, 6.2, mats.timber, -3.8, (H + 0.3) / 2, 7.1);
+// entry link (darker render)
+box(2.2, H, 2.6, mats.renderGrey, 0.4, H / 2, 5.1);
+
+// skillion roofs (rise to the back for northern light) with fascia
+const roofs = [];
+function skillion(w, d, x, z, y, tilt) {
+  const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.x = tilt; scene.add(g);
+  roofs.push(box(w, 0.18, d, mats.roof, 0, 0, 0, g));
+  box(w + 0.02, 0.32, 0.08, mats.fascia, 0, -0.06, d / 2, g);
+  box(w + 0.02, 0.32, 0.08, mats.fascia, 0, -0.06, -d / 2, g);
+  return g;
+}
+const mainRoof = skillion(15.2, 9.6, 0, -0.1, H + 0.42, -0.075);
+skillion(7.4, 7.0, -3.8, 7.2, H + 0.62, 0.06);
+skillion(2.8, 3.4, 0.4, 5.1, H + 0.22, 0);
+
+// alfresco: deck + flat roof on posts
+const deck = box(8.6, 0.22, 4.6, mats.deck, 2.6, 0.11, -6.3);
+box(8.8, 0.16, 4.8, mats.fascia, 2.6, H + 0.02, -6.3).material = mats.roof;
+for (const [x, z] of [[-1.5, -8.5], [6.7, -8.5]]) box(0.14, H, 0.14, mats.frame, x, H / 2, z);
+// steps down from deck
+box(3, 0.1, 0.5, mats.deck, 2.6, 0.05, -8.85);
+
+// glazing helper: a run of sliding panels on a wall face
+function glazing(x0, x1, y0, y1, z, face = 1, n = 4) {
+  const w = x1 - x0, h = y1 - y0, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+  box(w, h, 0.06, mats.glass, cx, cy, z + 0.03 * face);
+  box(w + 0.1, 0.08, 0.12, mats.frame, cx, y1, z + 0.05 * face);
+  box(w + 0.1, 0.08, 0.12, mats.frame, cx, y0, z + 0.05 * face);
+  for (let i = 0; i <= n; i++) box(0.07, h, 0.12, mats.frame, x0 + (w * i) / n, cy, z + 0.05 * face);
+}
+function glazingX(z0, z1, y0, y1, x, face = 1, n = 3) {
+  const w = z1 - z0, h = y1 - y0, cz = (z0 + z1) / 2, cy = (y0 + y1) / 2;
+  box(0.06, h, w, mats.glass, x + 0.03 * face, cy, cz);
+  box(0.12, 0.08, w + 0.1, mats.frame, x + 0.05 * face, y1, cz);
+  box(0.12, 0.08, w + 0.1, mats.frame, x + 0.05 * face, y0, cz);
+  for (let i = 0; i <= n; i++) box(0.12, h, 0.07, mats.frame, x + 0.05 * face, cy, z0 + (w * i) / n);
+}
+// back: big stacking doors onto the deck + a bedroom window
+glazing(-0.8, 6.4, 0.22, 2.75, -4, -1, 4);
+glazing(-6.2, -2.4, 0.9, 2.5, -4, -1, 2);
+// side clerestory + window
+glazingX(-3, 2.5, 1.9, 2.7, 7, 1, 3);
+glazingX(-2.4, 2.4, 0.9, 2.5, -7, -1, 2);
+// front of main pavilion
+glazing(2.0, 6.0, 0.9, 2.5, 4, 1, 2);
+// front wing: garage door + pivot entry door + slot window
+box(4.6, 2.5, 0.08, mats.dark, -4.4, 1.25, 10.22);
+for (let i = 1; i < 6; i++) box(4.6, 0.03, 0.1, mats.frame, -4.4, i * 0.42, 10.24);
+box(1.1, 2.6, 0.08, mats.timber, 0.4, 1.3, 6.43);
+box(0.06, 0.5, 0.1, mats.frame, 0.75, 1.2, 6.5);
+glazingX(4.8, 9.3, 1.2, 2.6, -7.0, -1, 2);
+
+// solar panels on the main roof
+const solar = new THREE.Group(); mainRoof.add(solar);
+for (let r = 0; r < 2; r++) for (let c = 0; c < 6; c++) {
+  const p = box(1.72, 0.05, 1.08, mats.solar, -5.4 + c * 1.8 + 3.2, 0.14, -2.6 + r * 1.16, solar); p.castShadow = true;
+}
+
+/* ---------- pool, paving, landscaping ---------- */
+const pool = new THREE.Group(); scene.add(pool);
+box(10.4, 0.06, 5.6, mats.paver, 1.4, 0.03, -12.4, pool);
+box(8.4, 0.16, 0.36, mats.white, 1.4, 0.1, -10.6, pool);
+box(8.4, 0.16, 0.36, mats.white, 1.4, 0.1, -14.2, pool);
+box(0.36, 0.16, 3.96, mats.white, -2.62, 0.1, -12.4, pool);
+box(0.36, 0.16, 3.96, mats.white, 5.42, 0.1, -12.4, pool);
+const water = new THREE.Mesh(new THREE.BoxGeometry(7.7, 0.1, 3.25), mats.water);
+water.position.set(1.4, 0.08, -12.4); water.receiveShadow = true; pool.add(water);
+for (const x of [-0.6, 0.6]) {          // sun loungers
+  box(0.7, 0.18, 1.9, mats.white, 7.0 + x, 0.25, -12.2, pool);
+  box(0.7, 0.1, 0.7, mats.cushion, 7.0 + x, 0.45, -12.9, pool).rotation.x = -0.5;
+}
+// deck furniture: dining table, bench, bbq
+box(2.2, 0.08, 1.0, mats.timber, 4.4, 0.95, -6.6);
+for (const x of [3.6, 5.2]) for (const z of [-6.2, -7.0]) box(0.07, 0.75, 0.07, mats.frame, x, 0.6, z);
+box(2.2, 0.06, 0.4, mats.timber, 4.4, 0.66, -5.75);
+box(2.2, 0.06, 0.4, mats.timber, 4.4, 0.66, -7.45);
+box(1.4, 0.9, 0.6, mats.frame, -0.4, 0.67, -4.6);
+// driveway + path
+box(4.6, 0.06, 7.8, mats.concrete, -4.4, 0.03, 14.2);
+box(1.2, 0.06, 7.6, mats.paver, 0.4, 0.03, 10.2);
+for (let i = 0; i < 6; i++) box(1.2, 0.07, 0.06, mats.concrete, 0.4, 0.035, 7 + i * 1.3);
+// water tank + side
+const tank = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 0.95, 2.2, 32), mats.tank);
+tank.position.set(8.4, 1.1, 2.2); tank.castShadow = tank.receiveShadow = true; scene.add(tank);
+box(0.15, 0.15, 3.2, mats.frame, 7.6, 1.8, 2.2).visible = false;
+
+// fences: colorbond sides/back, low rendered wall at the front
+function fence(x0, z0, x1, z1) {
+  const len = Math.hypot(x1 - x0, z1 - z0);
+  const f = box(len, 1.8, 0.06, mats.fence, (x0 + x1) / 2, 0.9, (z0 + z1) / 2);
+  f.rotation.y = -Math.atan2(z1 - z0, x1 - x0);
+  for (let i = 0; i <= Math.round(len / 2.4); i++) {
+    const t = i / Math.round(len / 2.4);
+    box(0.08, 1.85, 0.08, mats.fascia, x0 + (x1 - x0) * t, 0.92, z0 + (z1 - z0) * t);
+  }
+}
+fence(-15, -17, 15, -17); fence(-15, -17, -15, 16); fence(15, -17, 15, 16);
+box(9.4, 0.9, 0.3, mats.render, 10.3, 0.45, 16.9);
+box(6.4, 0.9, 0.3, mats.render, -11.8, 0.45, 16.9);
+box(5.2, 0.9, 0.3, mats.render, 3.5, 0.45, 16.9);
+
+// gum trees + shrubs
+function gum(x, z, s = 1, lean = 0) {
+  const g = new THREE.Group(); g.position.set(x, 0, z); g.scale.setScalar(s); g.rotation.y = rnd() * 6; scene.add(g);
+  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.3, 5.2, 7), mats.bark);
+  trunk.position.y = 2.6; trunk.rotation.z = lean; trunk.castShadow = true; g.add(trunk);
+  for (let i = 0; i < 3; i++) {
+    const b = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.12, 2.2, 5), mats.bark);
+    b.position.set(Math.sin(i * 2.1) * 0.5, 4.4 + i * 0.4, Math.cos(i * 2.1) * 0.5);
+    b.rotation.set(Math.cos(i * 2.1) * 0.6, 0, -Math.sin(i * 2.1) * 0.6); b.castShadow = true; g.add(b);
+  }
+  const leaves = [mats.leaf1, mats.leaf2, mats.leaf3];
+  for (let i = 0; i < 7; i++) {
+    const r = 0.9 + rnd() * 0.9;
+    const f = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 0), leaves[i % 3]);
+    const a = rnd() * Math.PI * 2, d = rnd() * 1.6;
+    f.position.set(Math.cos(a) * d + lean * -3, 5.6 + rnd() * 1.8, Math.sin(a) * d);
+    f.scale.set(1.2, 0.7, 1.1); f.rotation.set(rnd(), rnd(), rnd());
+    f.castShadow = true; g.add(f);
+  }
+}
+function shrub(x, z, r = 0.6) {
+  const s = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 0), mats.shrub);
+  s.position.set(x, r * 0.6, z); s.scale.y = 0.75; s.rotation.set(rnd(), rnd(), rnd()); s.castShadow = true; scene.add(s);
+}
+gum(-11.5, -13.5, 1.15, 0.08); gum(11.8, -4, 0.95, -0.06); gum(-12, 4, 1.0, 0.05); gum(12, 12.5, 0.85, -0.04);
+gum(-22, 25, 1.2); gum(24, 26, 1.1); gum(-30, -10, 1.3); gum(32, -6, 1.1); gum(-8, -26, 1.3); gum(14, -27, 1.0);
+for (let i = 0; i < 7; i++) shrub(-14 + i * 0.95, -16.2, 0.55 + rnd() * 0.25);
+for (let i = 0; i < 6; i++) shrub(14.1, -15 + i * 1.1, 0.5 + rnd() * 0.25);
+for (const [x, z] of [[2.4, 4.6], [3.4, 4.7], [4.4, 4.6], [5.4, 4.7], [6.4, 4.6], [-1.6, 16.2], [-0.9, 16.3], [7, 16.2], [8, 16.3]]) shrub(x, z, 0.42);
+
+/* ---------- controls ---------- */
+const lerpColor = (a, b, t) => a.clone().lerp(b, t);
+let mood = 0, moodTarget = 0;
+document.querySelectorAll('[data-roof]').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('[data-roof]').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+  roofTarget.set(b.dataset.roof);
+}));
+const roofTarget = new THREE.Color('#3a3b3d');
+function toggle(id, fn) {
+  const b = document.getElementById(id);
+  b.addEventListener('click', () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); fn(on); });
+}
+toggle('t-pool', on => { pool.visible = on; });
+toggle('t-solar', on => { solar.visible = on; });
+toggle('t-gold', on => { moodTarget = on ? 1 : 0; });
+
+function applyMood(t) {
+  const c = k => lerpColor(new THREE.Color(DAY[k]), new THREE.Color(GOLD[k]), t);
+  scene.background.copy(c('bg')); scene.fog.color.copy(c('bg'));
+  sun.color.copy(c('sun')); sun.intensity = DAY.sunI + (GOLD.sunI - DAY.sunI) * t;
+  hemi.color.copy(c('sky')); hemi.groundColor.copy(c('gnd')); hemi.intensity = DAY.hemi + (GOLD.hemi - DAY.hemi) * t;
+  sun.position.set(...DAY.pos.map((v, i) => v + (GOLD.pos[i] - v) * t));
+}
+
+function resize() {
+  const w = card.clientWidth, h = card.clientHeight;
+  renderer.setSize(w, h, false); camera.aspect = w / h;
+  camera.position.sub(controls.target).setLength(w < 600 ? 54 : 36).add(controls.target);
+  camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(card); resize();
+
+renderer.setAnimationLoop(() => {
+  if (Math.abs(mood - moodTarget) > 0.001) { mood += (moodTarget - mood) * 0.06; applyMood(mood); }
+  for (const r of roofs) r.material.color.lerp(roofTarget, 0.12);
+  controls.update();
+  renderer.render(scene, camera);
+});
+document.getElementById('load').remove();
+</script>
+</body>
+</html>
