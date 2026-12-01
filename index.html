@@ -274,9 +274,64 @@ html,body{overflow-x:clip;max-width:100%}
 @media (max-width:1000px){.ls{grid-template-columns:1fr;padding:12px;border-radius:22px}.sv{min-height:0}}
 @media (max-width:560px){.sv{padding:16px}.sv-opt{min-height:100px;font-size:13px}.pl-node{grid-template-columns:1fr;padding:14px}.pl-node:not(:last-child):after{display:none}.pl-num{width:36px;height:36px}.pl-crm{grid-template-columns:1fr 1fr}.pl-crm .pl-col:last-child{display:none}.cc-in{padding:18px 16px 16px}}
 @media (prefers-reduced-motion:reduce){.sv-step,.pl-card.new{animation:none}.pl-typing i{animation:none}}
+
+/* ---------- intro ---------- */
+#intro{position:fixed;inset:0;z-index:200;background:#0b0b0a;transition:transform 1s cubic-bezier(.77,0,.18,1)}
+#intro.out{transform:translateY(-100%)}
+#intro .intro-line{position:absolute;left:50%;bottom:18%;width:min(220px,46vw);height:1px;background:rgba(237,233,225,.14);transform:translateX(-50%);overflow:hidden}
+#intro .intro-line i{display:block;height:100%;width:100%;background:#ede9e1;transform:scaleX(0);transform-origin:0 50%;transition:transform .5s ease}
+#intro .intro-meta{position:absolute;left:24px;right:24px;bottom:24px;display:flex;justify-content:space-between;font-family:Geist,Inter,system-ui,sans-serif;font-size:12px;font-weight:300;letter-spacing:.08em;color:rgba(237,233,225,.4);text-transform:uppercase}
+#intro-mark{position:fixed;left:0;top:0;z-index:201;transform-origin:0 0;pointer-events:none;will-change:transform;opacity:0}
+#intro-mark.ready{opacity:1}
+#intro-mark .wm-1 b{display:inline-block;font-weight:400;transform:translateY(105%)}
+#intro-mark.ready .wm-1 b{animation:introUp .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--n) * 55ms + 120ms)}
+#intro-mark .wm-1{overflow:hidden;padding-bottom:.06em}
+#intro-mark .wm-2{opacity:0}
+#intro-mark.ready .wm-2{animation:introFade .8s .65s ease forwards}
+#intro-mark.fly{transition:transform 1s cubic-bezier(.77,0,.18,1)}
+@keyframes introUp{to{transform:none}}
+@keyframes introFade{to{opacity:1}}
+html.intro-on,html.intro-on body{overflow:hidden}
+html.intro-on header .wordmark{opacity:0}
+
+/* ---------- headline + block reveals ---------- */
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+.w>i{display:inline-block;font-style:normal;transform:translateY(108%);transition:transform 1s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i) * 45ms)}
+.split.in .w>i{transform:none}
+.rv{opacity:0;transform:translateY(32px);transition:opacity .9s ease,transform 1s cubic-bezier(.2,.8,.2,1)!important;transition-delay:calc(var(--d,0) * 90ms)!important}
+.rv.in{opacity:1;transform:none}
+
+/* ---------- featured work: whole site scrolls on hover ---------- */
+.shot{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:18px;border:1px solid rgba(11,11,10,.1);background:#d9d5cd}
+.shot img{display:block;width:100%;height:auto;transform:translateY(0);transition:transform 1.2s cubic-bezier(.4,0,.2,1)}
+.shot:after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 -60px 50px -50px rgba(11,11,10,.18);pointer-events:none}
+@media (hover:hover){.shot-card:hover .shot img{transform:translateY(var(--scroll,0));transition-duration:var(--dur,6s);transition-timing-function:cubic-bezier(.45,0,.55,1)}}
+
+/* ---------- cursor ---------- */
+#cur{position:fixed;left:0;top:0;z-index:150;pointer-events:none;opacity:0;transition:opacity .3s ease}
+#cur.on{opacity:1}
+#cur span{position:absolute;left:0;top:0;display:flex;align-items:center;justify-content:center;width:30px;height:30px;border:1.5px solid rgba(237,233,225,.9);border-radius:999px;transform:translate(-50%,-50%);mix-blend-mode:difference;font-family:Geist,Inter,system-ui,sans-serif;font-size:13px;font-weight:500;white-space:nowrap;color:transparent;transition:width .35s cubic-bezier(.2,.8,.2,1),height .35s cubic-bezier(.2,.8,.2,1),background .3s ease,border-color .3s ease,color .2s ease}
+#cur.link span{width:54px;height:54px;background:rgba(237,233,225,.12)}
+#cur.label span{width:auto;height:44px;padding:0 18px;background:#ede9e1;border-color:#ede9e1;color:#0b0b0a;mix-blend-mode:normal;box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}
+#cur.down span{transform:translate(-50%,-50%) scale(.85)}
+@media (hover:none),(pointer:coarse){#cur{display:none}}
+
+/* ---------- trades marquee ---------- */
+.mq{position:relative;overflow:hidden;padding:44px 0;border-bottom:1px solid rgba(237,233,225,.08);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq-t{display:flex;width:max-content;animation:mq 48s linear infinite}
+.mq:hover .mq-t{animation-play-state:paused}
+.mq-t span{display:inline-flex;align-items:center;gap:40px;padding-right:40px;font-size:clamp(40px,6vw,88px);font-weight:300;letter-spacing:-.04em;line-height:1;color:#ede9e1;white-space:nowrap}
+.mq-t span:nth-child(even){font-family:'Gilda Display',Georgia,serif;letter-spacing:-.01em;color:#9a958c}
+.mq-t em{font-style:normal;font-size:.35em;color:#5e5a53}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+@media (prefers-reduced-motion:reduce){.mq-t{animation:none}.w>i{transform:none;transition:none}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<div id="intro" aria-hidden="true"><div class="intro-line"><i></i></div><div class="intro-meta"><span>Websites for trades</span><span>Since 2020</span></div></div>
+<div id="intro-mark" class="wordmark" aria-hidden="true"><span class="wm-1"><b style="--n:0">B</b><b style="--n:1">U</b><b style="--n:2">C</b><b style="--n:3">K</b><b style="--n:4">L</b><b style="--n:5">E</b><b style="--n:6">Y</b></span><span class="wm-2">DIGITAL</span></div>
+<script>(function(){var seen=false;try{seen=!!sessionStorage.getItem('bd-intro')}catch(e){}if(seen||window.matchMedia('(prefers-reduced-motion: reduce)').matches){var a=document.getElementById('intro'),b=document.getElementById('intro-mark');if(a)a.remove();if(b)b.remove()}else document.documentElement.classList.add('intro-on')})();</script>
 <div style="position: relative; color: #ede9e1; font-family: Geist, Inter, system-ui, sans-serif; font-weight: 300; background: #0b0b0a; overflow-x: clip; max-width: 100%">
 
 <svg class="grain" aria-hidden="true" style="position: fixed; inset: -10%; width: 120%; height: 120%; pointer-events: none; opacity: .06; z-index: 50">
@@ -364,24 +419,24 @@ html,body{overflow-x:clip;max-width:100%}
 <a href="#work" style="font-size: 16px; color: #3d3a35; text-decoration: none">All projects →</a>
 </div>
 <div style="margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 20px">
-<a class="lift" href="https://oztechbathrooms.com.au" target="_blank" rel="noopener" style="text-decoration: none; display: block">
-<img src="work-oz.webp" alt="Oztech Bathrooms website homepage" width="1200" height="900" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; border-radius: 18px; border: 1px solid rgba(11,11,10,.1); background: #d9d5cd">
+<a class="lift" data-cursor="Visit ↗" href="https://oztechbathrooms.com.au" target="_blank" rel="noopener" style="text-decoration: none; display: block">
+<div class="shot"><img src="images/work-oz-full.webp" alt="Oztech Bathrooms website homepage" width="800" height="3333" loading="lazy" decoding="async"></div>
 <div style="margin-top: 18px; display: flex; justify-content: space-between; gap: 12px; align-items: baseline">
 <span style="font-size: 20px; font-weight: 400">Oztech Bathrooms</span>
 <span style="font-size: 15px; color: #0b0b0a">Visit site →</span>
 </div>
 <div style="margin-top: 4px; font-size: 15px; color: #5e5a53">Bathroom renovations, Sydney</div>
 </a>
-<a class="lift" href="https://www.stanleyspainting.com.au" target="_blank" rel="noopener" style="text-decoration: none; display: block">
-<img src="work-sps.webp" alt="Stanley's Painting Services website homepage" width="1200" height="900" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; border-radius: 18px; border: 1px solid rgba(11,11,10,.1); background: #d9d5cd">
+<a class="lift" data-cursor="Visit ↗" href="https://www.stanleyspainting.com.au" target="_blank" rel="noopener" style="text-decoration: none; display: block">
+<div class="shot"><img src="images/work-sps-full.webp" alt="Stanley's Painting Services website homepage" width="800" height="2186" loading="lazy" decoding="async"></div>
 <div style="margin-top: 18px; display: flex; justify-content: space-between; gap: 12px; align-items: baseline">
 <span style="font-size: 20px; font-weight: 400">Stanley's Painting</span>
 <span style="font-size: 15px; color: #0b0b0a">Visit site →</span>
 </div>
 <div style="margin-top: 4px; font-size: 15px; color: #5e5a53">House painting, Gold Coast</div>
 </a>
-<a class="lift" href="https://quoteleads.com.au" target="_blank" rel="noopener" style="text-decoration: none; display: block">
-<img src="work-ql.webp" alt="QuoteLeads website homepage" width="1200" height="900" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; border-radius: 18px; border: 1px solid rgba(11,11,10,.1); background: #d9d5cd">
+<a class="lift" data-cursor="Visit ↗" href="https://quoteleads.com.au" target="_blank" rel="noopener" style="text-decoration: none; display: block">
+<div class="shot"><img src="images/work-ql-full.webp" alt="QuoteLeads website homepage" width="800" height="3333" loading="lazy" decoding="async"></div>
 <div style="margin-top: 18px; display: flex; justify-content: space-between; gap: 12px; align-items: baseline">
 <span style="font-size: 20px; font-weight: 400">QuoteLeads</span>
 <span style="font-size: 15px; color: #0b0b0a">Visit site →</span>
@@ -397,7 +452,7 @@ html,body{overflow-x:clip;max-width:100%}
 <section style="padding: 0 24px 140px; background: #ebe8e2; color: #0b0b0a">
 <div style="max-width: 1360px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); border-top: 1px solid rgba(11,11,10,.12); border-bottom: 1px solid rgba(11,11,10,.12)">
 <div style="padding: 48px 24px 48px 0">
-<div style="font-weight: 300; font-size: clamp(48px, 5vw, 72px); letter-spacing: -.04em; line-height: 1">Since 2020</div>
+<div style="font-weight: 300; font-size: clamp(48px, 5vw, 72px); letter-spacing: -.04em; line-height: 1" data-count="2020" data-from="1990">Since 2020</div>
 <div style="margin-top: 12px; font-size: 16px; color: #5e5a53">helping trades win more work</div>
 </div>
 <div style="padding: 48px 24px 48px 0">
@@ -405,7 +460,7 @@ html,body{overflow-x:clip;max-width:100%}
 <div style="margin-top: 12px; font-size: 16px; color: #5e5a53">for your website, Google and ads</div>
 </div>
 <div style="padding: 48px 24px 48px 0">
-<div style="font-weight: 300; font-size: clamp(48px, 5vw, 72px); letter-spacing: -.04em; line-height: 1">100% yours</div>
+<div style="font-weight: 300; font-size: clamp(48px, 5vw, 72px); letter-spacing: -.04em; line-height: 1" data-count="100">100% yours</div>
 <div style="margin-top: 12px; font-size: 16px; color: #5e5a53">your site, domain and content</div>
 </div>
 
@@ -414,6 +469,7 @@ html,body{overflow-x:clip;max-width:100%}
 
 <!-- CLOUD (dark) -->
 <section style="background: #0b0b0a; color: #ede9e1">
+<div class="mq" aria-hidden="true"><div class="mq-t"><span>Kitchens<em>✦</em></span><span>Bathrooms<em>✦</em></span><span>Roofing<em>✦</em></span><span>Solar<em>✦</em></span><span>Painting<em>✦</em></span><span>Air con<em>✦</em></span><span>Ensuites<em>✦</em></span><span>Driveways<em>✦</em></span><span>New homes<em>✦</em></span><span>Renovations<em>✦</em></span><span>Kitchens<em>✦</em></span><span>Bathrooms<em>✦</em></span><span>Roofing<em>✦</em></span><span>Solar<em>✦</em></span><span>Painting<em>✦</em></span><span>Air con<em>✦</em></span><span>Ensuites<em>✦</em></span><span>Driveways<em>✦</em></span><span>New homes<em>✦</em></span><span>Renovations<em>✦</em></span></div></div>
 <div class="cloud" style="position: relative; max-width: 1400px; margin: 0 auto; min-height: 880px; display: flex; align-items: center; justify-content: center; padding: 120px 24px; box-sizing: border-box">
 <div aria-hidden="true">
 <div class="lift site" data-tile="kitchen" style="position: absolute; left: 6%; top: 10%; width: 15%; aspect-ratio: 1; border-radius: 16px; --g: linear-gradient(150deg, #9c9283, #5b5247)">
@@ -498,7 +554,7 @@ html,body{overflow-x:clip;max-width:100%}
 </div>
 
 <div class="rd" id="rd">
-<div class="rd-stage" id="rd-stage">
+<div class="rd-stage" id="rd-stage" data-cursor="Try a colour">
 <canvas id="rd-canvas" width="1200" height="630" role="img" aria-label="A house at sunset. The metal roof changes to the colour you pick."></canvas>
 <span class="rd-pill rd-you"><i></i><span id="rd-you-txt">you designed this</span></span>
 <div class="rd-chips" id="rd-chips" aria-hidden="true">
@@ -1323,7 +1379,7 @@ html,body{overflow-x:clip;max-width:100%}
     if (st.i < Q.length) {
       var q = Q[st.i];
       html += '<div class="sv-body"><div class="' + cls + '"><h3 class="sv-q">' + q.q + '</h3><p class="sv-sub">' + q.s + '</p><div class="sv-opts' + (q.three ? ' three' : '') + '">' +
-        q.o.map(function (o, n) { return '<button type="button" class="sv-opt' + (st.a[q.k] === o[0] ? ' sel' : '') + '" data-n="' + n + '"><span class="sv-ico">' + ICON[o[1]] + '</span><span>' + o[0] + (o[2] ? '<small>' + o[2] + '</small>' : '') + '</span></button>'; }).join('') +
+        q.o.map(function (o, n) { return '<button type="button" class="sv-opt' + (st.a[q.k] === o[0] ? ' sel' : '') + '" data-cursor="Tap" data-n="' + n + '"><span class="sv-ico">' + ICON[o[1]] + '</span><span>' + o[0] + (o[2] ? '<small>' + o[2] + '</small>' : '') + '</span></button>'; }).join('') +
         '</div></div>' + trust + '</div>';
     } else if (st.i === Q.length) {
       html += '<div class="sv-body"><div class="' + cls + '"><h3 class="sv-q">Last step. Where should we send your price range?</h3><p class="sv-sub">A local specialist will text you, no call centre.</p>' +
@@ -1413,6 +1469,168 @@ html,body{overflow-x:clip;max-width:100%}
   }
   resetPipeline();
   draw();
+})();
+
+/* ---------- character: intro, reveals, cursor, magnetic buttons, count-ups ---------- */
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var html = document.documentElement;
+  var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  /* split headings into words that slide up */
+  function split(el) {
+    var n = 0, walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function (t) {
+      if (!t.nodeValue.trim()) return;
+      var frag = document.createDocumentFragment();
+      t.nodeValue.split(/(\s+)/).forEach(function (part) {
+        if (!part) return;
+        if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+        var w = document.createElement('span'); w.className = 'w';
+        var i = document.createElement('i'); i.textContent = part; i.style.setProperty('--i', n++);
+        w.appendChild(i); frag.appendChild(w);
+      });
+      t.parentNode.replaceChild(frag, t);
+    });
+    el.classList.add('split');
+  }
+  var heroH1 = document.querySelector('#hero-copy h1');
+  var heads = [].slice.call(document.querySelectorAll('section h2')).filter(function (h) { return !h.closest('.sv, .rd, .cc, .ls'); });
+  var blocks = [];
+  ['#work .lift', '#work + section [style*="padding: 48px"]', '#services [style*="border-bottom"]', '.rd', '.rd-3d', '.cc', '.ls-flow', '.ls', '#process [style*="border-radius: 18px"]', '#faq .faq'].forEach(function (sel) {
+    [].forEach.call(document.querySelectorAll(sel), function (el, i) { if (blocks.indexOf(el) < 0) { el.style.setProperty('--d', i % 4); blocks.push(el); } });
+  });
+  if (!reduce) {
+    if (heroH1) split(heroH1);
+    heads.forEach(split);
+    blocks.forEach(function (el) { el.classList.add('rv'); });
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var el = e.target; el.classList.add('in'); io.unobserve(el);
+        if (el.classList.contains('rv')) setTimeout(function () { el.classList.remove('rv', 'in'); el.style.removeProperty('--d'); }, 1600);
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
+    heads.concat(blocks).forEach(function (el) { io.observe(el); });
+  }
+  function heroIn() { if (heroH1) heroH1.classList.add('in'); }
+
+  /* intro: wordmark rises, line fills while the hero loads, curtain lifts, wordmark flies into the header */
+  var intro = document.getElementById('intro'), mark = document.getElementById('intro-mark');
+  if (intro && mark && html.classList.contains('intro-on')) {
+    var target = document.querySelector('header .wordmark'), line = intro.querySelector('.intro-line i');
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    window.scrollTo(0, 0);
+    var w = mark.offsetWidth, h = mark.offsetHeight;
+    var S = Math.min(3.4, (innerWidth * 0.72) / w);
+    mark.style.transform = 'translate(' + (innerWidth - w * S) / 2 + 'px,' + (innerHeight - h * S) / 2 + 'px) scale(' + S + ')';
+    mark.classList.add('ready');
+    var t0 = performance.now(), ready = false, done = false;
+    var video = document.getElementById('hero-video');
+    function markReady() { ready = true; }
+    if (!video || video.readyState >= 3) markReady();
+    else { video.addEventListener('canplay', markReady, { once: true }); video.addEventListener('error', markReady, { once: true }); }
+    setTimeout(markReady, 2600);
+    (function tick() {
+      if (done) return;
+      var el = performance.now() - t0;
+      line.style.transform = 'scaleX(' + Math.min(ready ? 1 : 0.85, el / 1400) + ')';
+      if (ready && el > 1300) return leave();
+      requestAnimationFrame(tick);
+    })();
+    function leave() {
+      done = true; line.style.transform = 'scaleX(1)';
+      setTimeout(function () {
+        var r = target.getBoundingClientRect();
+        mark.classList.add('fly');
+        mark.style.transform = 'translate(' + r.left + 'px,' + r.top + 'px) scale(1)';
+        intro.classList.add('out');
+        setTimeout(heroIn, 450);
+        setTimeout(function () {
+          html.classList.remove('intro-on');
+          intro.remove(); mark.remove();
+          try { sessionStorage.setItem('bd-intro', '1'); } catch (e) {}
+        }, 1050);
+      }, 250);
+    }
+  } else {
+    if (intro) intro.remove(); if (mark) mark.remove();
+    html.classList.remove('intro-on');
+    requestAnimationFrame(heroIn);
+  }
+
+  /* featured work: scroll each full-page screenshot on hover */
+  [].forEach.call(document.querySelectorAll('.shot'), function (s) {
+    var img = s.querySelector('img');
+    function set() {
+      var dist = img.offsetHeight - s.offsetHeight;
+      if (dist > 0) { s.style.setProperty('--scroll', -dist + 'px'); img.style.setProperty('--dur', Math.min(9, Math.max(3, dist / 320)) + 's'); }
+    }
+    if (img.complete) set(); else img.addEventListener('load', set);
+    window.addEventListener('resize', set);
+    var card = s.closest('a'); if (card) card.classList.add('shot-card');
+  });
+
+  /* stats count up */
+  var counters = [].slice.call(document.querySelectorAll('[data-count]'));
+  if (!reduce && counters.length) {
+    var cio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return; cio.unobserve(e.target);
+        var el = e.target, to = +el.dataset.count, from = +(el.dataset.from || 0), tpl = el.textContent, t0 = performance.now();
+        (function step(now) {
+          var t = Math.min(1, (now - t0) / 1400), v = Math.round(from + (to - from) * (1 - Math.pow(1 - t, 4)));
+          el.textContent = tpl.replace(String(to), String(v));
+          if (t < 1) requestAnimationFrame(step);
+        })(t0);
+      });
+    }, { threshold: 0.6 });
+    counters.forEach(function (el) { cio.observe(el); });
+  }
+
+  if (!fine || reduce) return;
+
+  /* magnetic buttons */
+  [].forEach.call(document.querySelectorAll('.btn, .rd-cta, .cc-cta, .sv-go'), function (b) {
+    b.addEventListener('pointermove', function (e) {
+      var r = b.getBoundingClientRect();
+      b.style.transform = 'translate(' + ((e.clientX - r.left - r.width / 2) * 0.22) + 'px,' + ((e.clientY - r.top - r.height / 2) * 0.3) + 'px)';
+    });
+    b.addEventListener('pointerleave', function () { b.style.transform = ''; });
+  });
+
+  /* cursor: a soft ring that grows over links and turns into a label over the demos */
+  var cur = document.createElement('div'); cur.id = 'cur'; cur.setAttribute('aria-hidden', 'true');
+  var dot = document.createElement('span'); cur.appendChild(dot); document.body.appendChild(cur);
+  var mx = -100, my = -100, x = -100, y = -100, label = '';
+  function setState(lbl, link) {
+    if (lbl !== label) { label = lbl; dot.textContent = lbl; }
+    cur.classList.toggle('label', !!lbl); cur.classList.toggle('link', !lbl && link);
+  }
+  document.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    mx = e.clientX; my = e.clientY; cur.classList.add('on');
+    var t = e.target.closest ? e.target.closest('[data-cursor], a, button, input[type=range], label') : null;
+    setState(t && t.dataset.cursor ? t.dataset.cursor : '', !!t);
+  });
+  document.addEventListener('pointerdown', function () { cur.classList.add('down'); });
+  document.addEventListener('pointerup', function () { cur.classList.remove('down'); });
+  document.addEventListener('mouseout', function (e) { if (!e.relatedTarget) cur.classList.remove('on'); });
+  // the 3D house lives in an iframe, so it reports the pointer back to us
+  var frame = document.querySelector('.rd-3d iframe');
+  window.addEventListener('message', function (e) {
+    if (!frame || e.source !== frame.contentWindow || !e.data || !('bdCursor' in e.data)) return;
+    if (!e.data.bdCursor) { cur.classList.remove('on'); return; }
+    var r = frame.getBoundingClientRect();
+    mx = r.left + e.data.bdCursor[0]; my = r.top + e.data.bdCursor[1];
+    cur.classList.add('on'); setState('Drag', true);
+  });
+  (function loop() {
+    x += (mx - x) * 0.2; y += (my - y) * 0.2;
+    cur.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+    requestAnimationFrame(loop);
+  })();
 })();
 </script>
 </body>

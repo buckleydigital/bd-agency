@@ -131,6 +131,10 @@ if (EMBED) {
   controls.enableZoom = false;
   renderer.domElement.style.touchAction = 'pan-y';
   document.getElementById('hint').textContent = 'Drag to spin';
+  // tell the homepage where the pointer is so its custom cursor can follow into the 3D view
+  const say = (v) => { try { parent.postMessage({ bdCursor: v }, '*'); } catch (e) {} };
+  renderer.domElement.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') say([e.clientX, e.clientY]); });
+  renderer.domElement.addEventListener('pointerleave', () => say(null));
 }
 controls.autoRotate = !matchMedia('(prefers-reduced-motion: reduce)').matches;
 controls.autoRotateSpeed = 0.5;
