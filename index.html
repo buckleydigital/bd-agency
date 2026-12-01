@@ -17,6 +17,20 @@ a{color:inherit}
 .btn:hover{transform:translateY(-2px)}
 .lift{transition:transform .5s ease}
 .lift:hover{transform:translateY(-6px)}
+.site{container-type:inline-size;display:flex;flex-direction:column;overflow:hidden;border-radius:clamp(8px,1vw,14px)!important;background:#1b1a18;border:1px solid rgba(237,233,225,.12);box-shadow:0 24px 48px -24px rgba(0,0,0,.7)}
+.site-bar{display:flex;align-items:center;gap:2cqw;padding:3.2cqw 4cqw;background:#1b1a18}
+.site-bar i{width:2.6cqw;height:2.6cqw;border-radius:50%;background:rgba(237,233,225,.22)}
+.site-bar b{margin-left:3cqw;flex:1;height:5cqw;border-radius:99px;background:rgba(237,233,225,.07)}
+.site-shot{position:relative;flex:1;background:var(--img,none) center/cover no-repeat,var(--g)}
+.site-shot:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,10,.45) 0%,rgba(11,11,10,0) 28%,rgba(11,11,10,0) 42%,rgba(11,11,10,.8) 100%)}
+.site-nav{position:absolute;top:5cqw;left:6cqw;right:6cqw;display:flex;justify-content:space-between;align-items:center;gap:3cqw;color:#ede9e1}
+.site-logo{font-family:'Gilda Display',Georgia,serif;font-size:4.6cqw;letter-spacing:.1em;white-space:nowrap}
+.site-copy{position:absolute;left:6cqw;right:6cqw;bottom:6.5cqw;color:#ede9e1}
+.site-copy small{display:block;margin-bottom:2.2cqw;font-size:4cqw;color:#cfcac1}
+.site-copy strong{display:block;font-weight:400;font-size:8.6cqw;line-height:1.05;letter-spacing:-.02em}
+.site-copy em{display:inline-block;margin-top:4.5cqw;padding:2.2cqw 4.6cqw;border-radius:99px;background:#ede9e1;color:#0b0b0a;font-style:normal;font-size:4cqw}
+@container (max-width:150px){.site-copy small{display:none}.site-copy strong{font-size:10cqw}}
+@container (max-width:80px){.site-nav,.site-copy,.site-bar{display:none}}
 .faq:hover{opacity:.75}
 .seg{position:absolute;bottom:14px;z-index:2;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 10px;border:0;background:none;color:rgba(237,233,225,.55);font:inherit;font-size:13px;font-weight:400;letter-spacing:.01em;white-space:nowrap;cursor:pointer;transition:color .25s ease}
 .seg-l{left:12px}.seg-r{right:12px}
@@ -183,22 +197,49 @@ html,body{overflow-x:clip;max-width:100%}
 <section style="background: #0b0b0a; color: #ede9e1">
 <div class="cloud" style="position: relative; max-width: 1400px; margin: 0 auto; min-height: 880px; display: flex; align-items: center; justify-content: center; padding: 120px 24px; box-sizing: border-box">
 <div aria-hidden="true">
-<div class="lift" style="position: absolute; left: 6%; top: 10%; width: 15%; aspect-ratio: 1; border-radius: 16px; background: linear-gradient(150deg, #9c9283, #5b5247)"></div>
-<div class="lift" style="position: absolute; left: 27%; top: 4%; width: 11%; aspect-ratio: 4 / 5; border-radius: 16px; background: linear-gradient(150deg, #c8c2b8, #8c857a)"></div>
-<div class="lift" style="position: absolute; right: 30%; top: 6%; width: 9%; aspect-ratio: 1; border-radius: 14px; background: linear-gradient(150deg, #3d3a35, #1b1a18)"></div>
-<div class="lift" style="position: absolute; right: 8%; top: 14%; width: 13%; aspect-ratio: 4 / 3; border-radius: 16px; background: linear-gradient(150deg, #b3a998, #6f665a)"></div>
-<div class="lift hide-sm" style="position: absolute; left: 3%; top: 48%; width: 12%; aspect-ratio: 4 / 3; border-radius: 16px; background: linear-gradient(150deg, #7d746a, #403a33)"></div>
-<div class="lift hide-sm" style="position: absolute; right: 4%; top: 52%; width: 8%; aspect-ratio: 1; border-radius: 14px; background: linear-gradient(150deg, #d6d1c8, #a09a90)"></div>
-<div class="lift" style="position: absolute; left: 12%; bottom: 8%; width: 14%; aspect-ratio: 1; border-radius: 16px; background: linear-gradient(150deg, #a69c8d, #645b50)"></div>
-<div class="lift" style="position: absolute; left: 38%; bottom: 4%; width: 12%; aspect-ratio: 5 / 4; border-radius: 16px; background: linear-gradient(150deg, #4a4540, #262421)"></div>
-<div class="lift" style="position: absolute; right: 14%; bottom: 10%; width: 13%; aspect-ratio: 1; border-radius: 16px; background: linear-gradient(150deg, #bdb5a8, #7a7166)"></div>
+<div class="lift site" data-tile="kitchen" style="position: absolute; left: 6%; top: 10%; width: 15%; aspect-ratio: 1; border-radius: 16px; --g: linear-gradient(150deg, #9c9283, #5b5247)">
+<div class="site-bar"><i></i><i></i><i></i><b></b></div>
+<div class="site-shot"><div class="site-nav"><span class="site-logo">YOUR KITCHEN CO.</span></div><div class="site-copy"><small>Kitchen renovations · Brisbane</small><strong>Kitchens built around how you live</strong><em>Get a quote</em></div></div>
+</div>
+<div class="lift site" data-tile="bathroom" style="position: absolute; left: 27%; top: 4%; width: 11%; aspect-ratio: 4 / 5; border-radius: 16px; --g: linear-gradient(150deg, #c8c2b8, #8c857a)">
+<div class="site-bar"><i></i><i></i><i></i><b></b></div>
+<div class="site-shot"><div class="site-nav"><span class="site-logo">YOUR BATHROOM CO.</span></div><div class="site-copy"><small>Bathroom renovations · Brisbane</small><strong>Bathrooms that feel like a day spa</strong><em>Get a quote</em></div></div>
+</div>
+<div class="lift site" data-tile="ensuite" style="position: absolute; right: 30%; top: 6%; width: 9%; aspect-ratio: 1; border-radius: 14px; --g: linear-gradient(150deg, #3d3a35, #1b1a18)">
+<div class="site-bar"><i></i><i></i><i></i><b></b></div>
+<div class="site-shot"><div class="site-nav"><span class="site-logo">YOUR BATHROOM CO.</span></div><div class="site-copy"><small>Ensuites · Brisbane</small><strong>Ensuites, done properly</strong><em>Get a quote</em></div></div>
+</div>
+<div class="lift site" data-tile="roof" style="position: absolute; right: 8%; top: 14%; width: 13%; aspect-ratio: 4 / 3; border-radius: 16px; --g: linear-gradient(150deg, #b3a998, #6f665a)">
+<div class="site-bar"><i></i><i></i><i></i><b></b></div>
+<div class="site-shot"><div class="site-nav"><span class="site-logo">YOUR ROOFING CO.</span></div><div class="site-copy"><small>Roof restorations · Brisbane</small><strong>Roofs restored to last decades</strong><em>Get a quote</em></div></div>
+</div>
+<div class="lift hide-sm site" data-tile="deck" style="position: absolute; left: 3%; top: 48%; width: 12%; aspect-ratio: 4 / 3; border-radius: 16px; --g: linear-gradient(150deg, #7d746a, #403a33)">
+<div class="site-bar"><i></i><i></i><i></i><b></b></div>
+<div class="site-shot"><div class="site-nav"><span class="site-logo">YOUR DECKING CO.</span></div><div class="site-copy"><small>Decks &amp; pergolas · Brisbane</small><strong>Decks made for long weekends</strong><em>Get a quote</em></div></div>
+</div>
+<div class="lift hide-sm site" data-tile="solar" style="position: absolute; right: 4%; top: 52%; width: 8%; aspect-ratio: 1; border-radius: 14px; --g: linear-gradient(150deg, #d6d1c8, #a09a90)">
+<div class="site-bar"><i></i><i></i><i></i><b></b></div>
+<div class="site-shot"><div class="site-nav"><span class="site-logo">YOUR SOLAR CO.</span></div><div class="site-copy"><small>Solar &amp; batteries · Brisbane</small><strong>Solar, installed neatly</strong><em>Get a quote</em></div></div>
+</div>
+<div class="lift site" data-tile="pool" style="position: absolute; left: 12%; bottom: 8%; width: 14%; aspect-ratio: 1; border-radius: 16px; --g: linear-gradient(150deg, #a69c8d, #645b50)">
+<div class="site-bar"><i></i><i></i><i></i><b></b></div>
+<div class="site-shot"><div class="site-nav"><span class="site-logo">YOUR LANDSCAPING CO.</span></div><div class="site-copy"><small>Landscaping &amp; pools · Brisbane</small><strong>Backyards you won't want to leave</strong><em>Get a quote</em></div></div>
+</div>
+<div class="lift site" data-tile="deck-view" style="position: absolute; left: 38%; bottom: 4%; width: 12%; aspect-ratio: 5 / 4; border-radius: 16px; --g: linear-gradient(150deg, #4a4540, #262421)">
+<div class="site-bar"><i></i><i></i><i></i><b></b></div>
+<div class="site-shot"><div class="site-nav"><span class="site-logo">YOUR DECKING CO.</span></div><div class="site-copy"><small>Elevated decks · Brisbane</small><strong>Decks that make the most of the view</strong><em>Get a quote</em></div></div>
+</div>
+<div class="lift site" data-tile="garden" style="position: absolute; right: 14%; bottom: 10%; width: 13%; aspect-ratio: 1; border-radius: 16px; --g: linear-gradient(150deg, #bdb5a8, #7a7166)">
+<div class="site-bar"><i></i><i></i><i></i><b></b></div>
+<div class="site-shot"><div class="site-nav"><span class="site-logo">YOUR LANDSCAPING CO.</span></div><div class="site-copy"><small>Garden design · Brisbane</small><strong>Front gardens that lift the street</strong><em>Get a quote</em></div></div>
+</div>
 </div>
 <div style="position: relative; text-align: center; max-width: 760px">
 <h2 style="margin: 0; font-weight: 400; font-size: clamp(40px, 5.6vw, 84px); letter-spacing: -.04em; line-height: 1.02">Your best work, finally online</h2>
 <p style="margin: 24px auto 0; max-width: 520px; font-size: 18px; line-height: 1.6; color: #cfcac1">Kitchens, bathrooms, roofs, decks and landscaping. We turn your best jobs into a website that does them justice.</p>
 <a class="btn" href="#book" style="margin-top: 36px; display: inline-flex; padding: 16px 28px; border-radius: 999px; background: #ede9e1; color: #0b0b0a; text-decoration: none; font-size: 16px; font-weight: 400">Book a call</a>
 </div>
-<span style="position: absolute; left: 24px; bottom: 20px; font-size: 13px; color: #9a958c">[ Floating tiles: photos of client jobs and site screenshots ]</span>
+<span style="position: absolute; right: 24px; bottom: 20px; font-size: 12px; color: rgba(237,233,225,.45)">Concept imagery</span>
 </div>
 </section>
 
