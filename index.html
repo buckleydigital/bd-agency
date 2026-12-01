@@ -48,6 +48,70 @@ html,body{overflow-x:clip;max-width:100%}
 @keyframes grain{0%{transform:translate(0,0)}33%{transform:translate(-2%,2%)}66%{transform:translate(2%,-1%)}100%{transform:translate(0,0)}}
 .grain{animation:grain .9s steps(3) infinite}
 @media (max-width:700px){.hero{height:auto!important;min-height:calc(100svh - 176px)!important}.concept{bottom:52px!important}#hero-copy{position:relative!important;inset:auto!important;min-height:calc(100svh - 176px);padding:64px 22px 120px!important}#hero-copy h1{margin-top:28px!important;font-size:clamp(34px,10vw,44px)!important}#hero-copy p{margin-top:22px!important;font-size:16px!important}#hero-copy .btn{margin-top:32px!important}#hero-copy>span{font-size:13px!important;padding:7px 14px!important}.mbar{display:flex}.hide-sm{display:none!important}.sec{padding-top:80px!important;padding-bottom:80px!important}.cloud{min-height:520px!important}}
+/* roof designer demo */
+.rd{max-width:1360px;margin:64px auto 0;display:grid;grid-template-columns:minmax(0,1.62fr) minmax(320px,1fr);gap:14px;padding:14px;border-radius:28px;background:#f7f5f1;box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 60px 120px -60px rgba(11,11,10,.45),0 0 0 1px rgba(11,11,10,.06);font-weight:400}
+.rd-stage{position:relative;min-height:0;border-radius:18px;overflow:hidden;background:#1b1a18;align-self:stretch}
+.rd-stage{min-height:480px}.rd-stage canvas{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:62% 60%;touch-action:manipulation}
+.rd-stage.picking canvas{cursor:crosshair}
+.rd-stage.demo canvas{transform:scale(1.3);transform-origin:66% 100%}
+.rd-pill{position:absolute;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;font-size:13px;line-height:1;white-space:nowrap}
+.rd-you{top:16px;left:16px;background:rgba(11,11,10,.82);color:#ede9e1;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.rd-you i{width:7px;height:7px;border-radius:50%;background:#7ee08a;box-shadow:0 0 0 0 rgba(126,224,138,.6);animation:rdPulse 2s infinite}
+@keyframes rdPulse{70%{box-shadow:0 0 0 8px rgba(126,224,138,0)}100%{box-shadow:0 0 0 0 rgba(126,224,138,0)}}
+.rd-note{position:absolute;top:16px;right:16px;max-width:230px;padding:12px 14px;border-radius:14px;background:rgba(247,245,241,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#0b0b0a;font-size:12px;line-height:1.45}
+.rd-note b{display:block;margin-bottom:3px;font-weight:500;font-size:13px}
+.rd-note span{color:#6b665e}
+.rd-chips{position:absolute;left:16px;right:16px;bottom:16px;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none}
+.rd-chips .rd-pill{position:static;background:rgba(247,245,241,.9);color:#0b0b0a;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:transform .35s ease}
+.rd-chips .rd-pill i{width:12px;height:12px;border-radius:50%;box-shadow:0 0 0 1px rgba(11,11,10,.2) inset}
+.rd-chips .rd-pill.pop{animation:rdPop .45s ease}
+@keyframes rdPop{40%{transform:translateY(-4px)}}
+.rd-tools{position:absolute;right:16px;bottom:16px;display:flex;gap:6px}
+.rd-tool{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border:0;border-radius:999px;background:rgba(11,11,10,.82);color:#ede9e1;font:inherit;font-size:13px;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);user-select:none;-webkit-user-select:none;transition:background .2s ease}
+.rd-tool:hover{background:#0b0b0a}
+.rd-tool:focus-visible,.rd-sw:focus-visible,.rd-opt:focus-visible,.rd-cta:focus-visible{outline:2px solid #0b0b0a;outline-offset:2px}
+.rd-hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:12px 18px;border-radius:999px;background:rgba(11,11,10,.85);color:#ede9e1;font-size:14px;pointer-events:none;transition:opacity .3s ease;white-space:nowrap}
+.rd-panel{display:flex;flex-direction:column;padding:22px 22px 18px;border-radius:18px;background:#fff;color:#0b0b0a;min-width:0}
+.rd-top{display:flex;justify-content:space-between;align-items:baseline;font-size:13px}
+.rd-top b{font-family:'Gilda Display',Georgia,serif;font-weight:400;font-size:17px;letter-spacing:.02em}
+.rd-top span{color:#9a958c}
+.rd-h{margin:18px 0 4px;font-size:clamp(24px,2.3vw,30px);font-weight:500;letter-spacing:-.035em;line-height:1.08}
+.rd-h span{color:#b3aea5;font-weight:400}
+.rd-row{margin-top:20px}
+.rd-lab{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;font-size:12px;color:#9a958c;letter-spacing:.02em}
+.rd-lab output{color:#0b0b0a;font-size:13px}
+.rd-sws{display:flex;flex-wrap:wrap;gap:8px}
+.rd-sw{position:relative;width:34px;height:34px;padding:0;border:0;border-radius:50%;background:var(--c);cursor:pointer;box-shadow:0 0 0 1px rgba(11,11,10,.14) inset,0 2px 6px -2px rgba(11,11,10,.35);transition:transform .2s ease}
+.rd-sw:hover{transform:scale(1.08)}
+.rd-sw[aria-pressed="true"]{box-shadow:0 0 0 1px rgba(11,11,10,.14) inset,0 0 0 3px #fff,0 0 0 4.5px #0b0b0a}
+.rd-sw.sm{width:26px;height:26px}
+.rd-sw.match{background:conic-gradient(from 45deg,var(--c) 0 50%,#fff 0 100%)}
+.rd-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.rd-opts.dates{grid-template-columns:repeat(4,1fr)}
+.rd-opt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;padding:8px 6px;border:1px solid rgba(11,11,10,.1);border-radius:12px;background:#faf9f7;color:#0b0b0a;font:inherit;font-size:13px;line-height:1.2;text-align:center;cursor:pointer;transition:border-color .2s ease,background .2s ease}
+.rd-opt small{font-size:11px;color:#9a958c}
+.rd-opt strong{font-weight:500;font-size:18px;letter-spacing:-.02em}
+.rd-opt:hover{border-color:rgba(11,11,10,.3)}
+.rd-opt[aria-pressed="true"]{border-color:#0b0b0a;background:#fff;box-shadow:0 0 0 1px #0b0b0a inset}
+.rd-desc{margin:10px 0 0;min-height:34px;font-size:12px;line-height:1.45;color:#6b665e}
+.rd-foot{margin-top:auto;padding-top:22px}
+.rd-price{display:flex;justify-content:space-between;align-items:flex-end;padding-top:18px;border-top:1px solid rgba(11,11,10,.08)}
+.rd-price span{font-size:12px;color:#9a958c}
+.rd-price strong{font-size:clamp(36px,3.4vw,46px);font-weight:500;letter-spacing:-.05em;line-height:.9;font-variant-numeric:tabular-nums}
+.rd-sum{margin:10px 0 14px;font-size:12px;line-height:1.5;color:#9a958c}
+.rd-sum b{color:#0b0b0a;font-weight:500}
+.rd-cta{width:100%;min-height:52px;border:0;border-radius:999px;background:#0b0b0a;color:#ede9e1;font:inherit;font-size:15px;font-weight:500;cursor:pointer;transition:transform .25s ease}
+.rd-cta:hover{transform:translateY(-2px)}
+.rd-form{display:grid;gap:8px}
+.rd-form input{min-height:48px;padding:0 16px;border:1px solid rgba(11,11,10,.15);border-radius:12px;font:inherit;font-size:16px;color:#0b0b0a;background:#faf9f7}
+.rd-form input:focus{outline:none;border-color:#0b0b0a}
+.rd-done{padding:16px;border-radius:14px;background:#eef6ee;font-size:14px;line-height:1.5}
+.rd-fine{margin:10px 0 0;text-align:center;font-size:11px;color:#b3aea5}
+.rd-tol{display:flex;align-items:center;gap:10px;font-size:12px;color:#6b665e}
+.rd-tol input{flex:1;accent-color:#0b0b0a}
+@media (max-width:900px){.rd{grid-template-columns:1fr;padding:10px;border-radius:22px;margin-top:44px}.rd-stage{aspect-ratio:1200/630;min-height:0}.rd-note{display:none}.rd-panel{padding:20px 16px 16px}.rd-stage{position:sticky;top:78px;z-index:3;box-shadow:0 18px 30px -18px rgba(11,11,10,.5)}.rd-stage.demo canvas{transform:none}.rd-sws{gap:4px;flex-wrap:nowrap;justify-content:space-between}#rd-trim{justify-content:flex-start;gap:8px}.rd-sw{width:auto;height:auto;flex:0 1 32px;aspect-ratio:1}.rd-sw.sm{flex-basis:28px}}
+@media (max-width:560px){.rd-stage{aspect-ratio:4/3}.rd-chips{display:none}.rd-you{top:10px;left:10px}.rd-tools{right:10px;bottom:10px}.rd-tool{min-height:34px;padding:0 12px;font-size:12px}}
+@media (prefers-reduced-motion:reduce){.rd-you i{animation:none}.rd-chips .rd-pill.pop{animation:none}}
 </style>
 </head>
 <body>
@@ -65,6 +129,7 @@ html,body{overflow-x:clip;max-width:100%}
 <nav aria-label="Main" class="hide-md" style="display: flex; gap: 6px; padding: 6px; border: 1px solid rgba(237,233,225,.12); border-radius: 999px; font-size: 15px; font-weight: 400">
 <a href="#work" style="padding: 8px 16px; text-decoration: none">Work</a>
 <a href="#services" style="padding: 8px 16px; text-decoration: none">Services</a>
+<a href="#demo" style="padding: 8px 16px; text-decoration: none">Demo</a>
 <a href="#process" style="padding: 8px 16px; text-decoration: none">Process</a>
 <a href="#faq" style="padding: 8px 16px; text-decoration: none">FAQ</a>
 </nav>
@@ -79,6 +144,7 @@ html,body{overflow-x:clip;max-width:100%}
 <nav aria-label="Mobile" style="display: flex; flex-direction: column">
 <a href="#work" style="padding: 14px 0; border-bottom: 1px solid rgba(237,233,225,.1); text-decoration: none; font-size: 22px; font-weight: 400">Work</a>
 <a href="#services" style="padding: 14px 0; border-bottom: 1px solid rgba(237,233,225,.1); text-decoration: none; font-size: 22px; font-weight: 400">Services</a>
+<a href="#demo" style="padding: 14px 0; border-bottom: 1px solid rgba(237,233,225,.1); text-decoration: none; font-size: 22px; font-weight: 400">Demo</a>
 <a href="#process" style="padding: 14px 0; border-bottom: 1px solid rgba(237,233,225,.1); text-decoration: none; font-size: 22px; font-weight: 400">Process</a>
 <a href="#faq" style="padding: 14px 0; border-bottom: 1px solid rgba(237,233,225,.1); text-decoration: none; font-size: 22px; font-weight: 400">FAQ</a>
 </nav>
@@ -268,6 +334,73 @@ html,body{overflow-x:clip;max-width:100%}
 <span style="flex: 1 1 280px; font-size: 17px; line-height: 1.6; color: #5e5a53">Missed-call text back, quote reminders and review requests, so no lead goes cold.</span>
 </div>
 
+</div>
+</div>
+</section>
+
+<!-- INTERACTIVE DEMO: roof designer -->
+<section id="demo" class="sec" style="padding: 40px 24px 140px; background: #ebe8e2; color: #0b0b0a">
+<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px 80px">
+<div style="flex: 1 1 520px">
+<span style="display: inline-flex; padding: 7px 14px; border: 1px solid rgba(11,11,10,.15); border-radius: 999px; font-size: 13px; font-weight: 400; color: #3d3a35">Interactive quote forms</span>
+<h2 style="margin: 24px 0 0; font-weight: 400; font-size: clamp(40px, 5vw, 72px); letter-spacing: -.04em; line-height: 1">Let them design it.<br><span style="color: #9a958c">They'll want to buy it.</span></h2>
+</div>
+<p style="flex: 1 1 340px; max-width: 440px; margin: 0; font-size: 18px; line-height: 1.6; color: #5e5a53">A quote form people actually play with. Pick a colour, watch their own roof change, see a fixed price. Go on, have a go. Then try it on a photo of your house.</p>
+</div>
+
+<div class="rd" id="rd">
+<div class="rd-stage" id="rd-stage">
+<canvas id="rd-canvas" width="1200" height="630" role="img" aria-label="A house at sunset with solar panels. The metal roof changes to the colour you pick."></canvas>
+<span class="rd-pill rd-you"><i></i><span id="rd-you-txt">you designed this</span></span>
+<div class="rd-note"><b>the IKEA effect</b><span>people value things more when they helped make them. Norton, Mochon &amp; Ariely, Harvard Business School, 2011.</span></div>
+<div class="rd-chips" id="rd-chips" aria-hidden="true">
+<span class="rd-pill" data-chip="roof"><i></i><span></span></span>
+<span class="rd-pill" data-chip="trim"><i></i><span></span></span>
+<span class="rd-pill" data-chip="pkg"><span></span></span>
+</div>
+<div class="rd-tools">
+<button type="button" class="rd-tool" id="rd-compare" aria-label="Hold to see the original roof">Hold: before</button>
+<button type="button" class="rd-tool" id="rd-upload-btn">Try your house</button>
+<input type="file" id="rd-file" accept="image/*" hidden>
+</div>
+<div class="rd-hint" id="rd-hint" style="opacity: 0">Tap your roof to select it</div>
+</div>
+
+<div class="rd-panel">
+<div class="rd-top"><b>ridge &amp; co.</b><span>roofing · estimate</span></div>
+<h3 class="rd-h">design your roof. <span>see it live.</span></h3>
+
+<div id="rd-pick-row" class="rd-row" hidden>
+<div class="rd-lab"><span>your photo</span><output id="rd-pick-status">tap the roof</output></div>
+<div class="rd-tol"><span>selection</span><input type="range" id="rd-tol" min="4" max="40" value="12" aria-label="Selection tolerance"><button type="button" class="rd-opt" id="rd-undo" style="min-height: 34px; padding: 0 12px">undo</button><button type="button" class="rd-opt" id="rd-reset" style="min-height: 34px; padding: 0 12px">demo house</button></div>
+</div>
+
+<div class="rd-row">
+<div class="rd-lab"><span>roof colour</span><output id="rd-roof-name"></output></div>
+<div class="rd-sws" id="rd-roof" role="group" aria-label="Roof colour"></div>
+</div>
+<div class="rd-row" id="rd-trim-row">
+<div class="rd-lab"><span>gutters &amp; trim</span><output id="rd-trim-name"></output></div>
+<div class="rd-sws" id="rd-trim" role="group" aria-label="Gutter and trim colour"></div>
+</div>
+<div class="rd-row">
+<div class="rd-lab"><span>the job</span><output id="rd-pkg-name"></output></div>
+<div class="rd-opts" id="rd-pkg" role="group" aria-label="Package"></div>
+<p class="rd-desc" id="rd-pkg-desc"></p>
+</div>
+<div class="rd-row" style="margin-top: 8px">
+<div class="rd-lab"><span>start week</span><output id="rd-date-name"></output></div>
+<div class="rd-opts dates" id="rd-date" role="group" aria-label="Start week"></div>
+</div>
+
+<div class="rd-foot">
+<div class="rd-price"><span>your fixed price<br>inc. GST</span><strong id="rd-price" aria-live="polite">$0</strong></div>
+<p class="rd-sum" id="rd-sum"></p>
+<div id="rd-action">
+<button type="button" class="rd-cta" id="rd-cta">lock in my design</button>
+</div>
+<p class="rd-fine">demo for a made-up roofer. nothing is sent.</p>
+</div>
 </div>
 </div>
 </section>
@@ -524,6 +657,347 @@ html,body{overflow-x:clip;max-width:100%}
   }
   new ResizeObserver(size).observe(canvas);
   requestAnimationFrame(tick);
+})();
+
+/* Roof designer: recolours only the metal roof (and gutters) of the demo photo.
+   roof-golden-mask.png: red channel = roof sheeting, green = gutters/fascia. Solar panels are left out of both. */
+(function () {
+  var root = document.getElementById('rd');
+  if (!root) return;
+  var $ = function (id) { return document.getElementById(id); };
+  var canvas = $('rd-canvas'), ctx = canvas.getContext('2d', { willReadFrequently: true });
+  var stage = $('rd-stage'), hint = $('rd-hint');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var ROOF = [
+    ['charcoal', '#3b3c3e'], ['night sky', '#1f2023'], ['basalt', '#6d6e70'], ['woodland grey', '#4c4e47'],
+    ['pale eucalypt', '#7c8670'], ['deep ocean', '#35435a'], ['heritage red', '#6e2b22'], ['dune', '#b3ae9f'], ['surf white', '#e6e4da']
+  ];
+  var TRIM = [['match roof', null], ['surf white', '#e6e4da'], ['charcoal', '#3b3c3e'], ['night sky', '#1f2023'], ['dune', '#b3ae9f'], ['heritage red', '#6e2b22']];
+  var PKG = [
+    { n: 'restore', s: 'clean & coat', p: 9800, d: 'Pressure clean, treat rust, two coats of roof membrane in your colour. 10-year warranty.' },
+    { n: 're-sheet', s: 'new metal', p: 19400, d: 'Strip the old sheets, new sheeting, sarking and screws. We lift and refit your solar. 25-year warranty.' },
+    { n: 're-sheet+', s: '+ insulation', p: 23900, d: 'Everything in re-sheet, plus roof blanket insulation and a whirlybird. Cooler summers, quieter rain.' }
+  ];
+  var MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
+  var DATES = (function () {
+    var d = new Date(); d.setHours(0, 0, 0, 0);
+    d.setDate(d.getDate() + ((8 - d.getDay()) % 7 || 7)); // next Monday
+    return [[2, 650, 'priority +$650'], [3, 0, ''], [5, 0, ''], [7, -500, 'flexible, save $500']].map(function (w) {
+      var x = new Date(d); x.setDate(d.getDate() + (w[0] - 1) * 7);
+      return { day: x.getDate(), mon: MONTHS[x.getMonth()], adj: w[1], note: w[2] };
+    });
+  })();
+
+  var state = { roof: 1, trim: 0, pkg: 1, date: 1, mode: 'demo' };
+
+  /* ---------- colour maths ---------- */
+  var S2L = new Float32Array(256);
+  for (var i = 0; i < 256; i++) { var c = i / 255; S2L[i] = c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }
+  var L2S = new Uint8ClampedArray(4097);
+  for (i = 0; i <= 4096; i++) { var l = i / 4096; L2S[i] = Math.round(255 * (l <= 0.0031308 ? l * 12.92 : 1.055 * Math.pow(l, 1 / 2.4) - 0.055)); }
+  function hexLin(h) { return [S2L[parseInt(h.substr(1, 2), 16)], S2L[parseInt(h.substr(3, 2), 16)], S2L[parseInt(h.substr(5, 2), 16)]]; }
+
+  var W = 0, H = 0, base = null, out = null, layers = { roof: null, trim: null };
+  var cur = { roof: null, trim: null }, compare = false;
+
+  // A layer stores, per masked pixel, how much light it gets relative to the layer's average colour.
+  // Swapping the paint colour = average shading x new colour, so reflections, ribs and sunset glow survive.
+  function makeLayer(alpha, gentle) {
+    var n = 0, k, sr = 0, sg = 0, sb = 0, sw = 0;
+    for (k = 0; k < alpha.length; k++) if (alpha[k] > 0.01) n++;
+    if (!n) return null;
+    var idx = new Uint32Array(n), a = new Float32Array(n), lr = new Float32Array(n), lg = new Float32Array(n), lb = new Float32Array(n), j = 0;
+    for (k = 0; k < alpha.length; k++) {
+      var w = alpha[k]; if (w <= 0.01) continue;
+      var p = k * 4, r = S2L[base[p]], g = S2L[base[p + 1]], b = S2L[base[p + 2]];
+      idx[j] = p; a[j] = w; lr[j] = r; lg[j] = g; lb[j] = b; j++;
+      if (w > 0.6) { sr += r; sg += g; sb += b; sw++; }
+    }
+    sw = sw || 1;
+    var mr = sr / sw, mg = sg / sw, mb = sb / sw;
+    var ml = 0.2126 * mr + 0.7152 * mg + 0.0722 * mb;
+    for (j = 0; j < n; j++) {
+      if (gentle) {
+        // unknown photo: squash the light range so sunlit tiles don't blow out, keep a hint of the original tint
+        var lum = (0.2126 * lr[j] + 0.7152 * lg[j] + 0.0722 * lb[j]) / ml || 0, s = Math.pow(lum, 0.6), q = lum || 1;
+        lr[j] = s * Math.pow(lr[j] / mr / q, 0.3); lg[j] = s * Math.pow(lg[j] / mg / q, 0.3); lb[j] = s * Math.pow(lb[j] / mb / q, 0.3);
+      } else { lr[j] /= mr; lg[j] /= mg; lb[j] /= mb; }
+    }
+    return { idx: idx, a: a, r: lr, g: lg, b: lb, n: n };
+  }
+  function paint(layer, col) {
+    if (!layer || !col) return;
+    var cr = col[0] * 4096, cg = col[1] * 4096, cb = col[2] * 4096;
+    for (var j = 0; j < layer.n; j++) {
+      var p = layer.idx[j], w = layer.a[j];
+      var r = L2S[Math.min(4096, (layer.r[j] * cr) | 0)], g = L2S[Math.min(4096, (layer.g[j] * cg) | 0)], b = L2S[Math.min(4096, (layer.b[j] * cb) | 0)];
+      out[p] = base[p] + (r - base[p]) * w; out[p + 1] = base[p + 1] + (g - base[p + 1]) * w; out[p + 2] = base[p + 2] + (b - base[p + 2]) * w;
+    }
+  }
+  var img = null;
+
+  /* ---------- tweening between colours ---------- */
+  var tw = null;
+  function targetCols() {
+    var r = hexLin(ROOF[state.roof][1]);
+    var t = TRIM[state.trim][1] ? hexLin(TRIM[state.trim][1]) : r;
+    return { roof: r, trim: t };
+  }
+  function animateTo(instant) {
+    var to = targetCols();
+    if (instant || reduce || !cur.roof) { cur.roof = to.roof; cur.trim = to.trim; draw(); return; }
+    var from = { roof: cur.roof.slice(), trim: cur.trim.slice() }, t0 = performance.now(), dur = 420;
+    if (tw) cancelAnimationFrame(tw);
+    (function step(now) {
+      var t = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - t, 3);
+      cur.roof = from.roof.map(function (v, i) { return v + (to.roof[i] - v) * e; });
+      cur.trim = from.trim.map(function (v, i) { return v + (to.trim[i] - v) * e; });
+      draw();
+      tw = t < 1 ? requestAnimationFrame(step) : null;
+    })(t0);
+  }
+  function draw() {
+    if (!base) return;
+    var d = img.data; d.set(base);
+    if (!compare) { out = d; paint(layers.roof, cur.roof); paint(layers.trim, cur.trim); }
+    ctx.putImageData(img, 0, 0);
+  }
+
+  /* ---------- loading ---------- */
+  function load(src) { return new Promise(function (res, rej) { var im = new Image(); im.onload = function () { res(im); }; im.onerror = rej; im.src = src; }); }
+  function setImage(im, maxW) {
+    var s = Math.min(1, maxW / im.naturalWidth);
+    W = canvas.width = Math.round(im.naturalWidth * s); H = canvas.height = Math.round(im.naturalHeight * s);
+    ctx.drawImage(im, 0, 0, W, H);
+    img = ctx.getImageData(0, 0, W, H); base = new Uint8ClampedArray(img.data);
+  }
+  var demoAlpha = null;
+  function loadDemo() {
+    return Promise.all([load('roof-golden-bd.png'), load('roof-golden-mask.png')]).then(function (r) {
+      setImage(r[0], 1200);
+      var mc = document.createElement('canvas'); mc.width = W; mc.height = H;
+      var mx = mc.getContext('2d'); mx.drawImage(r[1], 0, 0, W, H);
+      var md = mx.getImageData(0, 0, W, H).data, n = W * H, ar = new Float32Array(n), at = new Float32Array(n);
+      for (var k = 0; k < n; k++) { ar[k] = md[k * 4] / 255; at[k] = md[k * 4 + 1] / 255; }
+      demoAlpha = { roof: ar, trim: at };
+      layers.roof = makeLayer(ar); layers.trim = makeLayer(at);
+      state.mode = 'demo'; stage.classList.remove('picking'); stage.classList.add('demo'); canvas.style.objectFit = '';
+      $('rd-pick-row').hidden = true; $('rd-trim-row').hidden = false; $('rd-you-txt').textContent = 'you designed this';
+      cur.roof = null; animateTo(true);
+    });
+  }
+
+  /* ---------- your own photo: tap-to-select the roof ---------- */
+  var seeds = [], soft = null;
+  // flood fill runs on a softened copy so tile texture and gaps don't stop it
+  function softCopy(r) {
+    var n = W * H, a = new Float32Array(n * 3), b = new Float32Array(n * 3), x, y, c, d, k;
+    for (k = 0; k < n; k++) { a[k * 3] = base[k * 4]; a[k * 3 + 1] = base[k * 4 + 1]; a[k * 3 + 2] = base[k * 4 + 2]; }
+    for (y = 0; y < H; y++) for (x = 0; x < W; x++) for (c = 0; c < 3; c++) {
+      var s = 0, m = 0; for (d = -r; d <= r; d++) { var xx = x + d; if (xx >= 0 && xx < W) { s += a[(y * W + xx) * 3 + c]; m++; } } b[(y * W + x) * 3 + c] = s / m;
+    }
+    for (y = 0; y < H; y++) for (x = 0; x < W; x++) for (c = 0; c < 3; c++) {
+      var s2 = 0, m2 = 0; for (d = -r; d <= r; d++) { var yy = y + d; if (yy >= 0 && yy < H) { s2 += b[(yy * W + x) * 3 + c]; m2++; } } a[(y * W + x) * 3 + c] = s2 / m2;
+    }
+    return a;
+  }
+  function setHint(t) { hint.textContent = t; hint.style.opacity = t ? 1 : 0; }
+  $('rd-upload-btn').addEventListener('click', function () { stopAuto(); $('rd-file').click(); });
+  $('rd-file').addEventListener('change', function (e) {
+    var f = e.target.files && e.target.files[0]; if (!f) return;
+    var url = URL.createObjectURL(f);
+    load(url).then(function (im) {
+      setImage(im, 1400); URL.revokeObjectURL(url); soft = softCopy(4);
+      state.mode = 'upload'; seeds = []; layers.roof = null; layers.trim = null; stage.classList.remove('demo');
+      stage.classList.add('picking'); canvas.style.objectFit = 'contain';
+      $('rd-pick-row').hidden = false; $('rd-trim-row').hidden = true; $('rd-you-txt').textContent = 'your house';
+      $('rd-pick-status').textContent = 'tap the roof';
+      setHint('Tap your roof to select it'); draw();
+    });
+    e.target.value = '';
+  });
+  function toCanvasXY(ev) {
+    var r = canvas.getBoundingClientRect(), fit = getComputedStyle(canvas).objectFit;
+    var sc = fit === 'contain' ? Math.min(r.width / W, r.height / H) : Math.max(r.width / W, r.height / H);
+    var pos = (getComputedStyle(canvas).objectPosition || '50% 50%').split(' ').map(parseFloat);
+    var ox = (r.width - W * sc) * (pos[0] / 100), oy = (r.height - H * sc) * ((isNaN(pos[1]) ? 50 : pos[1]) / 100);
+    return [Math.floor((ev.clientX - r.left - ox) / sc), Math.floor((ev.clientY - r.top - oy) / sc)];
+  }
+  canvas.addEventListener('click', function (ev) {
+    if (state.mode !== 'upload') return;
+    var p = toCanvasXY(ev); if (p[0] < 0 || p[1] < 0 || p[0] >= W || p[1] >= H) return;
+    seeds.push(p); rebuildSelection();
+  });
+  $('rd-tol').addEventListener('input', function () { if (seeds.length) rebuildSelection(); });
+  $('rd-undo').addEventListener('click', function () { seeds.pop(); rebuildSelection(); });
+  $('rd-reset').addEventListener('click', function () { setHint(''); loadDemo(); });
+
+  function rebuildSelection() {
+    var n = W * H, m = new Uint8Array(n), tol = +$('rd-tol').value, t2 = tol * tol * 3;
+    seeds.forEach(function (s) {
+      // seed colour = average of a 7x7 patch, so one dark tile gap doesn't skew it
+      var R = 0, G = 0, B = 0, c = 0;
+      for (var dy = -3; dy <= 3; dy++) for (var dx = -3; dx <= 3; dx++) {
+        var x = s[0] + dx, y = s[1] + dy; if (x < 0 || y < 0 || x >= W || y >= H) continue;
+        var q = (y * W + x) * 3; R += soft[q]; G += soft[q + 1]; B += soft[q + 2]; c++;
+      }
+      R /= c; G /= c; B /= c;
+      var sL = (R + G + B) / 3, s1 = R - G, s2 = (R + G) / 2 - B;
+      // grow from the tap while the colour stays close to it. Brightness counts for less than hue,
+      // because one roof runs from sunlit tile tops to shadowed gaps but stays the same colour.
+      var stack = new Int32Array(n), sp = 0, start = s[1] * W + s[0], seen = new Uint8Array(n), far = tol * tol;
+      stack[sp++] = start; seen[start] = 1;
+      while (sp) {
+        var k = stack[--sp], p = k * 3, r = soft[p], g = soft[p + 1], b = soft[p + 2];
+        var dL = (r + g + b) / 3 - sL, d1 = r - g - s1, d2 = (r + g) / 2 - b - s2;
+        if (dL * dL * 0.015 + d1 * d1 + d2 * d2 > far) continue;
+        m[k] = 1;
+        var x = k % W, y = (k / W) | 0;
+        if (x > 0 && !seen[k - 1]) { seen[k - 1] = 1; stack[sp++] = k - 1; }
+        if (x < W - 1 && !seen[k + 1]) { seen[k + 1] = 1; stack[sp++] = k + 1; }
+        if (y > 0 && !seen[k - W]) { seen[k - W] = 1; stack[sp++] = k - W; }
+        if (y < H - 1 && !seen[k + W]) { seen[k + W] = 1; stack[sp++] = k + W; }
+      }
+    });
+    // close small gaps (tile shadows, screws) then feather the edge
+    m = erode(dilate(m, 3), 3);
+    var a = new Float32Array(n), r1 = blur(m);
+    for (var k = 0; k < n; k++) a[k] = r1[k];
+    layers.roof = seeds.length ? makeLayer(a, true) : null;
+    $('rd-pick-status').textContent = seeds.length ? 'tap any bits it missed' : 'tap the roof';
+    setHint(seeds.length ? '' : 'Tap your roof to select it');
+    if (!cur.roof) cur.roof = targetCols().roof;
+    draw();
+  }
+  function morph(m, r, isMax) {
+    var n = W * H, t = new Uint8Array(n), o = new Uint8Array(n), x, y, k, v, d;
+    for (y = 0; y < H; y++) for (x = 0; x < W; x++) {
+      v = isMax ? 0 : 1;
+      for (d = -r; d <= r; d++) { var xx = x + d; if (xx < 0 || xx >= W) continue; var s = m[y * W + xx]; if (isMax ? s : !s) { v = isMax ? 1 : 0; break; } }
+      t[y * W + x] = v;
+    }
+    for (y = 0; y < H; y++) for (x = 0; x < W; x++) {
+      v = isMax ? 0 : 1;
+      for (d = -r; d <= r; d++) { var yy = y + d; if (yy < 0 || yy >= H) continue; var s2 = t[yy * W + x]; if (isMax ? s2 : !s2) { v = isMax ? 1 : 0; break; } }
+      o[y * W + x] = v;
+    }
+    return o;
+  }
+  function dilate(m, r) { return morph(m, r, true); }
+  function erode(m, r) { return morph(m, r, false); }
+  function blur(m) {
+    var o = new Float32Array(W * H);
+    for (var y = 1; y < H - 1; y++) for (var x = 1; x < W - 1; x++) {
+      var k = y * W + x;
+      o[k] = (m[k] * 4 + m[k - 1] + m[k + 1] + m[k - W] + m[k + W]) / 8;
+    }
+    return o;
+  }
+
+  /* ---------- hold to compare ---------- */
+  var cmp = $('rd-compare');
+  function setCompare(v) { compare = v; cmp.textContent = v ? 'original' : 'Hold: before'; draw(); }
+  cmp.addEventListener('pointerdown', function (e) { e.preventDefault(); stopAuto(); setCompare(true); });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (t) { cmp.addEventListener(t, function () { if (compare) setCompare(false); }); });
+  cmp.addEventListener('keydown', function (e) { if ((e.key === ' ' || e.key === 'Enter') && !compare) { e.preventDefault(); setCompare(true); } });
+  cmp.addEventListener('keyup', function () { if (compare) setCompare(false); });
+  cmp.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+
+  /* ---------- controls ---------- */
+  function money(v) { return '$' + Math.round(v).toLocaleString('en-AU'); }
+  function price() {
+    var p = PKG[state.pkg].p + DATES[state.date].adj;
+    if (TRIM[state.trim][1] && TRIM[state.trim][1] !== ROOF[state.roof][1]) p += 480;
+    return p;
+  }
+  var shown = 0, ptw = null;
+  function tweenPrice() {
+    var to = price(), from = shown, t0 = performance.now(), el = $('rd-price');
+    if (ptw) cancelAnimationFrame(ptw);
+    if (reduce || !from) { shown = to; el.textContent = money(to); return; }
+    (function step(now) {
+      var t = Math.min(1, (now - t0) / 600), e = 1 - Math.pow(1 - t, 3);
+      shown = from + (to - from) * e; el.textContent = money(shown);
+      ptw = t < 1 ? requestAnimationFrame(step) : null;
+    })(t0);
+  }
+  function pop(name) { var el = root.querySelector('[data-chip="' + name + '"]'); el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
+  function trimName() { return TRIM[state.trim][1] ? TRIM[state.trim][0] : ROOF[state.roof][0]; }
+  function sync(changed) {
+    var r = ROOF[state.roof], t = TRIM[state.trim], k = PKG[state.pkg], d = DATES[state.date];
+    $('rd-roof-name').textContent = r[0];
+    $('rd-trim-name').textContent = t[1] ? t[0] + (t[1] !== r[1] ? ' · +$480' : '') : 'matches roof';
+    $('rd-pkg-name').textContent = k.n;
+    $('rd-pkg-desc').textContent = k.d;
+    $('rd-date-name').textContent = 'w/c ' + d.day + ' ' + d.mon + (d.note ? ' · ' + d.note : '');
+    [['rd-roof', state.roof], ['rd-trim', state.trim], ['rd-pkg', state.pkg], ['rd-date', state.date]].forEach(function (g) {
+      [].forEach.call($(g[0]).children, function (b, i) { b.setAttribute('aria-pressed', i === g[1] ? 'true' : 'false'); });
+    });
+    [].forEach.call($('rd-trim').children, function (b, i) { if (!TRIM[i][1]) b.style.setProperty('--c', r[1]); });
+    var chips = root.querySelectorAll('[data-chip]');
+    chips[0].querySelector('i').style.background = r[1]; chips[0].querySelector('span').textContent = r[0] + ' roof';
+    chips[1].querySelector('i').style.background = t[1] || r[1]; chips[1].querySelector('span').textContent = trimName() + ' gutters';
+    chips[2].querySelector('span').textContent = k.n + ' package';
+    if (changed) pop(changed === 'trim' ? 'trim' : changed === 'pkg' ? 'pkg' : 'roof');
+    $('rd-sum').innerHTML = 'Your roof: <b>' + r[0] + '</b> with <b>' + trimName() + '</b> gutters, <b>' + k.n + '</b> package, starting <b>w/c ' + d.day + ' ' + d.mon + '</b>. Solar stays put. No surprises.';
+    tweenPrice();
+  }
+  function choose(key, i, user) {
+    if (user) stopAuto();
+    state[key] = i; sync(key);
+    if (key === 'roof' || key === 'trim') animateTo();
+  }
+  function build(id, list, key, make) {
+    var g = $(id);
+    list.forEach(function (it, i) {
+      var b = document.createElement('button'); b.type = 'button'; make(b, it, i);
+      b.addEventListener('click', function () { choose(key, i, true); });
+      g.appendChild(b);
+    });
+  }
+  build('rd-roof', ROOF, 'roof', function (b, c) { b.className = 'rd-sw'; b.style.setProperty('--c', c[1]); b.setAttribute('aria-label', c[0]); b.title = c[0]; });
+  build('rd-trim', TRIM, 'trim', function (b, c) { b.className = 'rd-sw sm' + (c[1] ? '' : ' match'); if (c[1]) b.style.setProperty('--c', c[1]); b.setAttribute('aria-label', c[0]); b.title = c[0]; });
+  build('rd-pkg', PKG, 'pkg', function (b, p) { b.className = 'rd-opt'; b.innerHTML = '<span>' + p.n + '</span><small>' + p.s + '</small>'; });
+  build('rd-date', DATES, 'date', function (b, d) { b.className = 'rd-opt'; b.innerHTML = '<small>w/c</small><strong>' + d.day + '</strong><small>' + d.mon + '</small>'; b.setAttribute('aria-label', 'week commencing ' + d.day + ' ' + d.mon + (d.note ? ', ' + d.note : '')); });
+
+  /* ---------- lock in ---------- */
+  $('rd-cta').addEventListener('click', function () {
+    stopAuto();
+    var a = $('rd-action');
+    a.innerHTML = '<form class="rd-form" id="rd-form"><input name="n" autocomplete="given-name" placeholder="first name" aria-label="First name" required><input name="p" type="tel" autocomplete="tel" placeholder="mobile" aria-label="Mobile" required><button class="rd-cta" type="submit">send me this quote</button></form>';
+    a.querySelector('input').focus();
+    $('rd-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var n = (this.n.value || '').trim().split(' ')[0];
+      var done = document.createElement('div'); done.className = 'rd-done';
+      done.innerHTML = '<b style="font-weight:500"></b><br>Ridge &amp; Co. would ring you within the hour, already knowing the exact roof you want. <span style="color:#6b665e">That’s the lead your current form isn’t getting.</span>';
+      done.firstChild.textContent = 'Locked in' + (n ? ', ' + n : '') + '. ' + money(price()) + '.';
+      a.innerHTML = ''; a.appendChild(done);
+    });
+  });
+
+  /* ---------- a short show-off loop the first time it scrolls into view ---------- */
+  var auto = null, touched = false;
+  function stopAuto() { touched = true; if (auto) { clearTimeout(auto); auto = null; } }
+  function runAuto() {
+    if (touched || reduce) return;
+    var seq = [8, 6, 5, 4, 7, 1], i = 0;
+    (function next() {
+      if (touched) return;
+      choose('roof', seq[i]); i++;
+      if (i < seq.length) auto = setTimeout(next, 1300); else auto = null;
+    })();
+  }
+
+  sync(); tweenPrice();
+  loadDemo().then(function () {
+    if (!('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (en) {
+      if (en[0].isIntersecting) { io.disconnect(); setTimeout(runAuto, 500); }
+    }, { threshold: 0.5 });
+    io.observe(stage);
+  }).catch(function () { stage.style.background = '#2a2825'; });
 })();
 </script>
 </body>
