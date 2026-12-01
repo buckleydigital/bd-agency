@@ -112,6 +112,34 @@ html,body{overflow-x:clip;max-width:100%}
 @media (max-width:900px){.rd{grid-template-columns:1fr;padding:10px;border-radius:22px;margin-top:44px}.rd-stage{aspect-ratio:1200/630;min-height:0}.rd-note{display:none}.rd-panel{padding:20px 16px 16px}.rd-stage{position:sticky;top:78px;z-index:3;box-shadow:0 18px 30px -18px rgba(11,11,10,.5)}.rd-stage.demo canvas{transform:none}.rd-sws{gap:4px;flex-wrap:nowrap;justify-content:space-between}#rd-trim{justify-content:flex-start;gap:8px}.rd-sw{width:auto;height:auto;flex:0 1 32px;aspect-ratio:1}.rd-sw.sm{flex-basis:28px}}
 @media (max-width:560px){.rd-stage{aspect-ratio:4/3}.rd-chips{display:none}.rd-you{top:10px;left:10px}.rd-tools{right:10px;bottom:10px}.rd-tool{min-height:34px;padding:0 12px;font-size:12px}}
 @media (prefers-reduced-motion:reduce){.rd-you i{animation:none}.rd-chips .rd-pill.pop{animation:none}}
+
+/* compact layout */
+.rd-wrap{max-width:1360px;margin:0 auto;padding-top:100px;border-top:1px solid rgba(11,11,10,.12);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px 72px;align-items:center}
+.rd-list{margin:26px 0 0;padding:0;list-style:none;display:grid;gap:10px;font-size:15px;color:#3d3a35}
+.rd-list li{display:flex;align-items:center;gap:10px}
+.rd-list li:before{content:"";width:6px;height:6px;border-radius:50%;background:#0b0b0a}
+.rd{display:block;max-width:none;margin:0;padding:10px;border-radius:24px}
+.rd-stage{min-height:0;aspect-ratio:1200/630}
+.rd-stage.demo canvas{transform:none}
+.rd-panel{padding:16px 16px 12px;margin-top:10px;border-radius:16px}
+.rd-panel .rd-row{margin-top:0}
+.rd-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:12px 24px;margin-top:16px}
+.rd-split .rd-opt{min-height:40px;font-size:12px}
+.rd-split .rd-opt small{display:none}
+.rd-foot{display:flex;align-items:center;gap:16px;margin-top:16px;padding-top:14px;border-top:1px solid rgba(11,11,10,.08)}
+.rd-foot .rd-price{flex:1;padding:0;border:0;align-items:center;gap:12px;justify-content:flex-start}
+.rd-foot .rd-price strong{font-size:clamp(28px,2.6vw,36px);order:-1}
+.rd-foot #rd-action{flex:0 0 auto}
+.rd-foot .rd-cta{width:auto;min-height:46px;padding:0 24px;font-size:14px}
+.rd-foot .rd-form{grid-template-columns:1fr 1fr auto;gap:6px}
+.rd-foot .rd-form input{min-height:44px;width:100%;min-width:0;box-sizing:border-box;font-size:15px}
+.rd-foot .rd-done{padding:10px 14px;font-size:13px}
+.rd-fine{margin-top:8px}
+.rd-chips{display:none}
+.rd-foot{flex-wrap:wrap}.rd-foot.open #rd-action{flex:1 1 100%}.rd-foot.open .rd-cta{width:auto}
+@media (max-width:1000px){.rd-wrap{grid-template-columns:1fr;padding-top:72px}}
+@media (max-width:900px){.rd-stage{position:relative;top:auto;box-shadow:none}.rd-foot .rd-form{grid-template-columns:1fr}}
+@media (max-width:560px){.rd-stage{aspect-ratio:1200/630}.rd-split{grid-template-columns:1fr}.rd-foot{flex-wrap:wrap}.rd-foot #rd-action{flex:1 1 100%}.rd-foot .rd-cta{width:100%}}
 </style>
 </head>
 <body>
@@ -338,21 +366,25 @@ html,body{overflow-x:clip;max-width:100%}
 </div>
 </section>
 
-<!-- INTERACTIVE DEMO: roof designer -->
-<section id="demo" class="sec" style="padding: 40px 24px 140px; background: #ebe8e2; color: #0b0b0a">
-<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px 80px">
-<div style="flex: 1 1 520px">
-<span style="display: inline-flex; padding: 7px 14px; border: 1px solid rgba(11,11,10,.15); border-radius: 999px; font-size: 13px; font-weight: 400; color: #3d3a35">Interactive quote forms</span>
-<h2 style="margin: 24px 0 0; font-weight: 400; font-size: clamp(40px, 5vw, 72px); letter-spacing: -.04em; line-height: 1">Let them design it.<br><span style="color: #9a958c">They'll want to buy it.</span></h2>
-</div>
-<p style="flex: 1 1 340px; max-width: 440px; margin: 0; font-size: 18px; line-height: 1.6; color: #5e5a53">A quote form people actually play with. Pick a colour, watch their own roof change, see a fixed price. Go on, have a go. Then try it on a photo of your house.</p>
+<!-- CUSTOM BUILDS + compact roof designer demo -->
+<section id="demo" class="sec" style="padding: 0 24px 140px; background: #ebe8e2; color: #0b0b0a">
+<div class="rd-wrap">
+<div class="rd-copy">
+<span style="display: inline-flex; padding: 7px 14px; border: 1px solid rgba(11,11,10,.15); border-radius: 999px; font-size: 13px; font-weight: 400; color: #3d3a35">Custom builds</span>
+<h2 style="margin: 24px 0 0; font-weight: 400; font-size: clamp(34px, 3.6vw, 52px); letter-spacing: -.04em; line-height: 1.04">Not a template.<br><span style="color: #9a958c">Built for your trade.</span></h2>
+<p style="margin: 22px 0 0; max-width: 440px; font-size: 17px; line-height: 1.6; color: #5e5a53">Colour pickers on real photos, instant prices from your own rate card, quote forms people actually want to finish. If your customers need to see it before they call, we can build it.</p>
+<ul class="rd-list">
+<li>Live colour and material pickers</li>
+<li>Instant fixed prices from your rates</li>
+<li>Every choice lands in the lead</li>
+</ul>
+<p style="margin: 24px 0 0; font-size: 14px; color: #9a958c">Have a go with the roof. →</p>
 </div>
 
 <div class="rd" id="rd">
 <div class="rd-stage" id="rd-stage">
-<canvas id="rd-canvas" width="1200" height="630" role="img" aria-label="A house at sunset with solar panels. The metal roof changes to the colour you pick."></canvas>
+<canvas id="rd-canvas" width="1200" height="630" role="img" aria-label="A house at sunset. The metal roof changes to the colour you pick."></canvas>
 <span class="rd-pill rd-you"><i></i><span id="rd-you-txt">you designed this</span></span>
-<div class="rd-note"><b>the IKEA effect</b><span>people value things more when they helped make them. Norton, Mochon &amp; Ariely, Harvard Business School, 2011.</span></div>
 <div class="rd-chips" id="rd-chips" aria-hidden="true">
 <span class="rd-pill" data-chip="roof"><i></i><span></span></span>
 <span class="rd-pill" data-chip="trim"><i></i><span></span></span>
@@ -367,18 +399,15 @@ html,body{overflow-x:clip;max-width:100%}
 </div>
 
 <div class="rd-panel">
-<div class="rd-top"><b>ridge &amp; co.</b><span>roofing · estimate</span></div>
-<h3 class="rd-h">design your roof. <span>see it live.</span></h3>
-
 <div id="rd-pick-row" class="rd-row" hidden>
 <div class="rd-lab"><span>your photo</span><output id="rd-pick-status">tap the roof</output></div>
 <div class="rd-tol"><span>selection</span><input type="range" id="rd-tol" min="4" max="40" value="12" aria-label="Selection tolerance"><button type="button" class="rd-opt" id="rd-undo" style="min-height: 34px; padding: 0 12px">undo</button><button type="button" class="rd-opt" id="rd-reset" style="min-height: 34px; padding: 0 12px">demo house</button></div>
 </div>
-
 <div class="rd-row">
 <div class="rd-lab"><span>roof colour</span><output id="rd-roof-name"></output></div>
 <div class="rd-sws" id="rd-roof" role="group" aria-label="Roof colour"></div>
 </div>
+<div class="rd-split">
 <div class="rd-row" id="rd-trim-row">
 <div class="rd-lab"><span>gutters &amp; trim</span><output id="rd-trim-name"></output></div>
 <div class="rd-sws" id="rd-trim" role="group" aria-label="Gutter and trim colour"></div>
@@ -386,18 +415,11 @@ html,body{overflow-x:clip;max-width:100%}
 <div class="rd-row">
 <div class="rd-lab"><span>the job</span><output id="rd-pkg-name"></output></div>
 <div class="rd-opts" id="rd-pkg" role="group" aria-label="Package"></div>
-<p class="rd-desc" id="rd-pkg-desc"></p>
 </div>
-<div class="rd-row" style="margin-top: 8px">
-<div class="rd-lab"><span>start week</span><output id="rd-date-name"></output></div>
-<div class="rd-opts dates" id="rd-date" role="group" aria-label="Start week"></div>
 </div>
-
 <div class="rd-foot">
-<div class="rd-price"><span>your fixed price<br>inc. GST</span><strong id="rd-price" aria-live="polite">$0</strong></div>
-<p class="rd-sum" id="rd-sum"></p>
-<div id="rd-action">
-<button type="button" class="rd-cta" id="rd-cta">lock in my design</button>
+<div class="rd-price"><span>fixed price<br>inc. GST</span><strong id="rd-price" aria-live="polite">$0</strong></div>
+<div id="rd-action"><button type="button" class="rd-cta" id="rd-cta">lock in my design</button></div>
 </div>
 <p class="rd-fine">demo for a made-up roofer. nothing is sent.</p>
 </div>
@@ -679,17 +701,8 @@ html,body{overflow-x:clip;max-width:100%}
     { n: 're-sheet', s: 'new metal', p: 19400, d: 'Strip the old sheets, new sheeting, sarking and screws. 25-year warranty.' },
     { n: 're-sheet+', s: '+ insulation', p: 23900, d: 'Everything in re-sheet, plus roof blanket insulation and a whirlybird. Cooler summers, quieter rain.' }
   ];
-  var MONTHS = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
-  var DATES = (function () {
-    var d = new Date(); d.setHours(0, 0, 0, 0);
-    d.setDate(d.getDate() + ((8 - d.getDay()) % 7 || 7)); // next Monday
-    return [[2, 650, 'priority +$650'], [3, 0, ''], [5, 0, ''], [7, -500, 'flexible, save $500']].map(function (w) {
-      var x = new Date(d); x.setDate(d.getDate() + (w[0] - 1) * 7);
-      return { day: x.getDate(), mon: MONTHS[x.getMonth()], adj: w[1], note: w[2] };
-    });
-  })();
 
-  var state = { roof: 1, trim: 0, pkg: 1, date: 1, mode: 'demo' };
+  var state = { roof: 1, trim: 0, pkg: 1, mode: 'demo' };
 
   /* ---------- colour maths ---------- */
   var S2L = new Float32Array(256);
@@ -907,7 +920,7 @@ html,body{overflow-x:clip;max-width:100%}
   /* ---------- controls ---------- */
   function money(v) { return '$' + Math.round(v).toLocaleString('en-AU'); }
   function price() {
-    var p = PKG[state.pkg].p + DATES[state.date].adj;
+    var p = PKG[state.pkg].p;
     if (TRIM[state.trim][1] && TRIM[state.trim][1] !== ROOF[state.roof][1]) p += 480;
     return p;
   }
@@ -925,13 +938,11 @@ html,body{overflow-x:clip;max-width:100%}
   function pop(name) { var el = root.querySelector('[data-chip="' + name + '"]'); el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
   function trimName() { return TRIM[state.trim][1] ? TRIM[state.trim][0] : ROOF[state.roof][0]; }
   function sync(changed) {
-    var r = ROOF[state.roof], t = TRIM[state.trim], k = PKG[state.pkg], d = DATES[state.date];
+    var r = ROOF[state.roof], t = TRIM[state.trim], k = PKG[state.pkg];
     $('rd-roof-name').textContent = r[0];
     $('rd-trim-name').textContent = t[1] ? t[0] + (t[1] !== r[1] ? ' · +$480' : '') : 'matches roof';
     $('rd-pkg-name').textContent = k.n;
-    $('rd-pkg-desc').textContent = k.d;
-    $('rd-date-name').textContent = 'w/c ' + d.day + ' ' + d.mon + (d.note ? ' · ' + d.note : '');
-    [['rd-roof', state.roof], ['rd-trim', state.trim], ['rd-pkg', state.pkg], ['rd-date', state.date]].forEach(function (g) {
+    [['rd-roof', state.roof], ['rd-trim', state.trim], ['rd-pkg', state.pkg]].forEach(function (g) {
       [].forEach.call($(g[0]).children, function (b, i) { b.setAttribute('aria-pressed', i === g[1] ? 'true' : 'false'); });
     });
     [].forEach.call($('rd-trim').children, function (b, i) { if (!TRIM[i][1]) b.style.setProperty('--c', r[1]); });
@@ -940,7 +951,6 @@ html,body{overflow-x:clip;max-width:100%}
     chips[1].querySelector('i').style.background = t[1] || r[1]; chips[1].querySelector('span').textContent = trimName() + ' gutters';
     chips[2].querySelector('span').textContent = k.n + ' package';
     if (changed) pop(changed === 'trim' ? 'trim' : changed === 'pkg' ? 'pkg' : 'roof');
-    $('rd-sum').innerHTML = 'Your roof: <b>' + r[0] + '</b> with <b>' + trimName() + '</b> gutters, <b>' + k.n + '</b> package, starting <b>w/c ' + d.day + ' ' + d.mon + '</b>. No surprises.';
     tweenPrice();
   }
   function choose(key, i, user) {
@@ -959,12 +969,11 @@ html,body{overflow-x:clip;max-width:100%}
   build('rd-roof', ROOF, 'roof', function (b, c) { b.className = 'rd-sw'; b.style.setProperty('--c', c[1]); b.setAttribute('aria-label', c[0]); b.title = c[0]; });
   build('rd-trim', TRIM, 'trim', function (b, c) { b.className = 'rd-sw sm' + (c[1] ? '' : ' match'); if (c[1]) b.style.setProperty('--c', c[1]); b.setAttribute('aria-label', c[0]); b.title = c[0]; });
   build('rd-pkg', PKG, 'pkg', function (b, p) { b.className = 'rd-opt'; b.innerHTML = '<span>' + p.n + '</span><small>' + p.s + '</small>'; });
-  build('rd-date', DATES, 'date', function (b, d) { b.className = 'rd-opt'; b.innerHTML = '<small>w/c</small><strong>' + d.day + '</strong><small>' + d.mon + '</small>'; b.setAttribute('aria-label', 'week commencing ' + d.day + ' ' + d.mon + (d.note ? ', ' + d.note : '')); });
 
   /* ---------- lock in ---------- */
   $('rd-cta').addEventListener('click', function () {
     stopAuto();
-    var a = $('rd-action');
+    var a = $('rd-action'); a.parentNode.classList.add('open');
     a.innerHTML = '<form class="rd-form" id="rd-form"><input name="n" autocomplete="given-name" placeholder="first name" aria-label="First name" required><input name="p" type="tel" autocomplete="tel" placeholder="mobile" aria-label="Mobile" required><button class="rd-cta" type="submit">send me this quote</button></form>';
     a.querySelector('input').focus();
     $('rd-form').addEventListener('submit', function (e) {
