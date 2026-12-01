@@ -141,6 +141,138 @@ html,body{overflow-x:clip;max-width:100%}
 .rd-wrap-2 .rd-copy{order:2}
 .rd-3d iframe{display:block;width:100%;aspect-ratio:16/11;border:0;border-radius:18px;background:#f1d2b0}
 @media (max-width:1000px){.rd-wrap-2{grid-template-columns:1fr;margin-top:72px}.rd-wrap-2 .rd-copy{order:0}.rd-3d iframe{aspect-ratio:4/5}}
+
+/* ---- cost calculator example ---- */
+.rd-wrap-3{margin-top:120px;padding-top:0;border-top:0}
+.cc{padding:10px;border-radius:24px;background:#f7f5f1;box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 60px 120px -60px rgba(11,11,10,.45),0 0 0 1px rgba(11,11,10,.06)}
+.cc-in{padding:22px 22px 18px;border-radius:18px;background:#fff;color:#0b0b0a;font-weight:400}
+.cc-top{display:flex;justify-content:space-between;align-items:baseline;font-size:13px}
+.cc-top b{font-family:'Gilda Display',Georgia,serif;font-weight:400;font-size:17px;letter-spacing:.02em}
+.cc-top span{color:#9a958c}
+.cc-h{margin:14px 0 0;font-size:clamp(22px,2vw,26px);font-weight:500;letter-spacing:-.03em}
+.cc-row{margin-top:20px}
+.cc-lab{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;font-size:12px;color:#9a958c}
+.cc-lab output{font-size:13px;color:#0b0b0a}
+.cc-range{width:100%;accent-color:#0b0b0a;height:28px;margin:0}
+.cc-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.cc-opt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:56px;padding:8px 6px;border:1px solid rgba(11,11,10,.1);border-radius:12px;background:#faf9f7;color:#0b0b0a;font:inherit;font-size:13px;line-height:1.2;text-align:center;cursor:pointer;transition:border-color .2s ease}
+.cc-opt small{font-size:11px;color:#9a958c}
+.cc-opt:hover{border-color:rgba(11,11,10,.3)}
+.cc-opt[aria-pressed="true"]{border-color:#0b0b0a;background:#fff;box-shadow:0 0 0 1px #0b0b0a inset}
+.cc-chips{display:flex;flex-wrap:wrap;gap:6px}
+.cc-chip{min-height:36px;padding:0 14px;border:1px solid rgba(11,11,10,.12);border-radius:999px;background:#faf9f7;color:#0b0b0a;font:inherit;font-size:13px;cursor:pointer}
+.cc-chip[aria-pressed="true"]{background:#0b0b0a;border-color:#0b0b0a;color:#ede9e1}
+.cc-chip:focus-visible,.cc-opt:focus-visible,.cc-cta:focus-visible{outline:2px solid #0b0b0a;outline-offset:2px}
+.cc-out{margin-top:22px;padding-top:18px;border-top:1px solid rgba(11,11,10,.08)}
+.cc-out>span{font-size:12px;color:#9a958c}
+.cc-price{display:block;margin-top:6px;font-size:clamp(30px,3vw,40px);font-weight:500;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
+.cc-bar{display:flex;height:8px;margin-top:16px;border-radius:99px;overflow:hidden;background:#f1eee8}
+.cc-bar i{display:block;height:100%;transition:width .5s ease}
+.cc-key{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:12px;color:#6b665e}
+.cc-key span{display:inline-flex;align-items:center;gap:6px}
+.cc-key b{width:8px;height:8px;border-radius:50%}
+.cc-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px}
+.cc-foot small{font-size:11px;color:#b3aea5}
+.cc-cta{min-height:46px;padding:0 22px;border:0;border-radius:999px;background:#0b0b0a;color:#ede9e1;font:inherit;font-size:14px;font-weight:500;cursor:pointer;transition:transform .25s ease}
+.cc-cta:hover{transform:translateY(-2px)}
+.cc-done{font-size:13px;line-height:1.5;color:#3d3a35}
+
+/* ---- lead system ---- */
+.ls-flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:28px}
+.ls-flow span{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:#fff;border:1px solid rgba(11,11,10,.08);font-size:14px;font-weight:400;color:#0b0b0a}
+.ls-flow span svg{width:16px;height:16px}
+.ls-flow em{font-style:normal;color:#9a958c}
+.ls{max-width:1360px;margin:48px auto 0;display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:20px;padding:20px;border-radius:28px;background:#0b0b0a;color:#ede9e1;box-shadow:0 60px 120px -60px rgba(11,11,10,.6)}
+.ls-note{margin:12px 4px 0;font-size:12px;color:#7d786f;text-align:center}
+
+/* survey */
+.sv{position:relative;display:flex;flex-direction:column;min-height:560px;padding:20px;border-radius:20px;background:#f7f5f1;color:#0b0b0a;font-weight:400;overflow:hidden}
+.sv-head{display:flex;align-items:center;gap:12px}
+.sv-back{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;border:0;border-radius:50%;background:#fff;color:#0b0b0a;cursor:pointer;box-shadow:0 0 0 1px rgba(11,11,10,.08) inset;transition:opacity .2s}
+.sv-back[disabled]{opacity:0;pointer-events:none}
+.sv-prog{flex:1}
+.sv-prog small{display:flex;justify-content:space-between;font-size:12px;color:#9a958c;margin-bottom:6px}
+.sv-track{height:6px;border-radius:99px;background:#e6e2da;overflow:hidden}
+.sv-track i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#2f7d5a,#46a374);transition:width .45s cubic-bezier(.2,.8,.2,1)}
+.sv-brand{display:flex;align-items:center;gap:8px;margin-top:18px;font-size:12px;color:#6b665e}
+.sv-brand b{display:grid;place-items:center;width:22px;height:22px;border-radius:6px;background:#0b0b0a;color:#ede9e1;font-family:'Gilda Display',Georgia,serif;font-size:13px;font-weight:400}
+.sv-body{flex:1;display:flex;flex-direction:column}
+.sv-step{animation:svIn .35s cubic-bezier(.2,.8,.2,1)}
+.sv-step.back{animation-name:svBack}
+@keyframes svIn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+@keyframes svBack{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+.sv-q{margin:14px 0 4px;font-size:24px;font-weight:500;letter-spacing:-.03em;line-height:1.15}
+.sv-sub{margin:0 0 16px;font-size:13px;color:#6b665e}
+.sv-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sv-opt{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:112px;padding:14px 10px;border:1.5px solid transparent;border-radius:16px;background:#fff;color:#0b0b0a;font:inherit;font-size:14px;line-height:1.25;text-align:center;cursor:pointer;box-shadow:0 1px 2px rgba(11,11,10,.06),0 0 0 1px rgba(11,11,10,.06) inset;transition:transform .15s ease,border-color .2s ease,box-shadow .2s ease}
+.sv-opt:hover{transform:translateY(-2px);box-shadow:0 10px 20px -12px rgba(11,11,10,.35),0 0 0 1px rgba(11,11,10,.08) inset}
+.sv-opt:active{transform:scale(.97)}
+.sv-opt small{display:block;margin-top:2px;font-size:11px;color:#9a958c}
+.sv-ico{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:#eef5f0;color:#2f7d5a}
+.sv-ico svg{width:28px;height:28px}
+.sv-opt.sel{border-color:#2f7d5a;box-shadow:0 0 0 3px rgba(47,125,90,.15)}
+.sv-opt.sel:after{content:"";position:absolute;top:10px;right:10px;width:18px;height:18px;border-radius:50%;background:#2f7d5a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/12px no-repeat}
+.sv-opts.three{grid-template-columns:1fr}
+.sv-opts.three .sv-opt{flex-direction:row;justify-content:flex-start;min-height:68px;gap:14px;text-align:left;padding:10px 14px}
+.sv-opts.three .sv-ico{width:44px;height:44px}
+.sv-form{display:grid;gap:10px}
+.sv-form label{display:grid;gap:6px;font-size:12px;color:#6b665e}
+.sv-form input{min-height:50px;padding:0 16px;border:1.5px solid rgba(11,11,10,.12);border-radius:14px;background:#fff;font:inherit;font-size:16px;color:#0b0b0a}
+.sv-form input:focus{outline:none;border-color:#2f7d5a;box-shadow:0 0 0 3px rgba(47,125,90,.15)}
+.sv-form input[aria-invalid="true"]{border-color:#c0392b}
+.sv-go{margin-top:6px;min-height:54px;border:0;border-radius:14px;background:#2f7d5a;color:#fff;font:inherit;font-size:16px;font-weight:500;cursor:pointer;box-shadow:0 12px 24px -12px rgba(47,125,90,.8);transition:transform .2s ease}
+.sv-go:hover{transform:translateY(-2px)}
+.sv-trust{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:auto;padding-top:16px;font-size:11px;color:#9a958c}
+.sv-trust span{display:inline-flex;align-items:center;gap:5px}
+.sv-trust svg{width:13px;height:13px;color:#2f7d5a}
+.sv-done{text-align:center;padding-top:20px}
+.sv-done .sv-ico{margin:0 auto;width:64px;height:64px;border-radius:50%}
+.sv-done ul{margin:18px 0 0;padding:14px 16px;list-style:none;border-radius:14px;background:#fff;text-align:left;font-size:13px;line-height:1.9;color:#3d3a35}
+.sv-done ul b{font-weight:500;color:#0b0b0a}
+.sv-again{margin-top:14px;border:0;background:none;color:#6b665e;font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
+.sv button:focus-visible,.sv input:focus-visible{outline:2px solid #2f7d5a;outline-offset:2px}
+
+/* pipeline */
+.pl{position:relative;display:grid;gap:12px;align-content:start}
+.pl-node{position:relative;display:grid;grid-template-columns:44px 1fr;gap:16px;padding:18px;border-radius:18px;background:#161514;border:1px solid rgba(237,233,225,.08);transition:border-color .4s ease,background .4s ease}
+.pl-node.on{border-color:rgba(126,224,138,.45);background:#1a1c19}
+.pl-node:not(:last-child):after{content:"";position:absolute;left:39px;top:62px;bottom:-14px;width:2px;background:rgba(237,233,225,.1)}
+.pl-node.on:not(:last-child):after{background:linear-gradient(#7ee08a,rgba(126,224,138,.15))}
+.pl-num{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:rgba(237,233,225,.06);color:#cfcac1}
+.pl-num svg{width:22px;height:22px}
+.pl-node.on .pl-num{background:rgba(126,224,138,.14);color:#7ee08a}
+.pl-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.pl-head b{font-weight:500;font-size:16px;color:#ede9e1}
+.pl-head span{font-size:12px;color:#7d786f;white-space:nowrap}
+.pl-node.on .pl-head span{color:#7ee08a}
+.pl-p{margin:4px 0 0;font-size:13px;line-height:1.5;color:#9a958c}
+.pl-ui{margin-top:12px;transition:opacity .4s ease}
+.pl-ui.sample{opacity:.45}
+.pl-push{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:start;padding:12px;border-radius:14px;background:rgba(237,233,225,.94);color:#0b0b0a}
+.pl-push i{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:#2f7d5a;color:#fff;font-style:normal;font-size:12px;font-weight:600}
+.pl-push b{display:block;font-size:13px;font-weight:600}
+.pl-push p{margin:2px 0 0;font-size:13px;line-height:1.35;color:#3d3a35}
+.pl-push small{font-size:11px;color:#6b665e}
+.pl-crm{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:11px;color:#7d786f}
+.pl-col{display:grid;gap:6px;align-content:start;padding:8px;border-radius:12px;background:rgba(237,233,225,.04);min-height:96px}
+.pl-col>span{text-transform:uppercase;letter-spacing:.06em;font-size:10px}
+.pl-card{padding:8px 9px;border-radius:9px;background:#24221f;color:#cfcac1;font-size:12px;line-height:1.35}
+.pl-card b{display:block;color:#ede9e1;font-weight:500}
+.pl-card em{display:inline-block;margin-top:4px;padding:2px 7px;border-radius:99px;background:rgba(126,224,138,.15);color:#7ee08a;font-style:normal;font-size:10px}
+.pl-card.ghost{opacity:.5}
+.pl-card.new{animation:plDrop .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes plDrop{from{opacity:0;transform:translateY(-10px) scale(.96)}to{opacity:1;transform:none}}
+.pl-sms{display:grid;gap:8px}
+.pl-msg{max-width:88%;padding:10px 13px;border-radius:16px 16px 16px 4px;background:#2c2a27;color:#ede9e1;font-size:13px;line-height:1.45}
+.pl-msg.me{justify-self:end;border-radius:16px 16px 4px 16px;background:#2f7d5a;color:#fff}
+.pl-msg small{display:block;margin-top:4px;font-size:10px;opacity:.6}
+.pl-typing{justify-self:end;display:inline-flex;gap:4px;padding:12px 14px;border-radius:16px;background:#2f7d5a}
+.pl-typing i{width:6px;height:6px;border-radius:50%;background:#fff;opacity:.5;animation:plDot 1s infinite}
+.pl-typing i:nth-child(2){animation-delay:.15s}.pl-typing i:nth-child(3){animation-delay:.3s}
+@keyframes plDot{50%{opacity:1;transform:translateY(-2px)}}
+@media (max-width:1000px){.ls{grid-template-columns:1fr;padding:12px;border-radius:22px}.sv{min-height:0}}
+@media (max-width:560px){.sv{padding:16px}.sv-opt{min-height:100px;font-size:13px}.pl-node{grid-template-columns:1fr;padding:14px}.pl-node:not(:last-child):after{display:none}.pl-num{width:36px;height:36px}.pl-crm{grid-template-columns:1fr 1fr}.pl-crm .pl-col:last-child{display:none}.cc-in{padding:18px 16px 16px}}
+@media (prefers-reduced-motion:reduce){.sv-step,.pl-card.new{animation:none}.pl-typing i{animation:none}}
 </style>
 </head>
 <body>
@@ -434,7 +566,101 @@ html,body{overflow-x:clip;max-width:100%}
 <iframe src="house-3d.html?embed" title="Interactive 3D model of a modern Australian home" loading="lazy"></iframe>
 </div>
 </div>
+<div class="rd-wrap rd-wrap-3">
+<div class="rd-copy">
+<span style="display: inline-flex; padding: 7px 14px; border: 1px solid rgba(11,11,10,.15); border-radius: 999px; font-size: 13px; font-weight: 400; color: #3d3a35">Instant pricing</span>
+<h2 style="margin: 24px 0 0; font-weight: 400; font-size: clamp(34px, 3.6vw, 52px); letter-spacing: -.04em; line-height: 1.04">Give them a number.<br><span style="color: #9a958c">Get a better lead.</span></h2>
+<p style="margin: 22px 0 0; max-width: 440px; font-size: 17px; line-height: 1.6; color: #5e5a53">A cost calculator built on your own rates. Customers get a ballpark straight away, and you get the size, materials and budget before you pick up the phone.</p>
+<ul class="rd-list">
+<li>Your rates, your ranges</li>
+<li>Ballpark now, exact quote later</li>
+<li>Every input lands in the lead</li>
+</ul>
+<p style="margin: 24px 0 0; font-size: 14px; color: #9a958c">Try a deck. →</p>
+</div>
+<div class="cc" id="cc">
+<div class="cc-in">
+<div class="cc-top"><b>harbour decks</b><span>cost calculator</span></div>
+<h3 class="cc-h">What will my deck cost?</h3>
+<div class="cc-row">
+<div class="cc-lab"><span>deck size</span><output id="cc-size-out">24 m²</output></div>
+<input class="cc-range" id="cc-size" type="range" min="10" max="80" step="1" value="24" aria-label="Deck size in square metres">
+</div>
+<div class="cc-row">
+<div class="cc-lab"><span>boards</span><output id="cc-wood-out"></output></div>
+<div class="cc-opts" id="cc-wood" role="group" aria-label="Decking boards"></div>
+</div>
+<div class="cc-row">
+<div class="cc-lab"><span>height</span><output id="cc-height-out"></output></div>
+<div class="cc-opts" id="cc-height" role="group" aria-label="Deck height"></div>
+</div>
+<div class="cc-row">
+<div class="cc-lab"><span>extras</span><output id="cc-extra-out"></output></div>
+<div class="cc-chips" id="cc-extras" role="group" aria-label="Extras"></div>
+</div>
+<div class="cc-out">
+<span>estimated price range, inc. GST</span>
+<strong class="cc-price" id="cc-price" aria-live="polite">$0</strong>
+<div class="cc-bar" aria-hidden="true"><i id="cc-b1" style="background:#a5714a"></i><i id="cc-b2" style="background:#d8b08a"></i><i id="cc-b3" style="background:#0b0b0a"></i></div>
+<div class="cc-key"><span><b style="background:#a5714a"></b>deck</span><span><b style="background:#d8b08a"></b>height &amp; framing</span><span><b style="background:#0b0b0a"></b>extras</span></div>
+</div>
+<div class="cc-foot" id="cc-foot"><small>example rates · decking demo</small><button type="button" class="cc-cta" id="cc-cta">get my exact quote</button></div>
+</div>
+</div>
+</div>
 </section>
+
+<!-- LEAD SYSTEM: survey > alert > CRM > SMS -->
+<section id="lead-system" class="sec" style="padding: 0 24px 140px; background: #ebe8e2; color: #0b0b0a">
+<div style="max-width: 1360px; margin: 0 auto; padding-top: 100px; border-top: 1px solid rgba(11,11,10,.12)">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px 80px">
+<div style="flex: 1 1 520px">
+<span style="display: inline-flex; padding: 7px 14px; border: 1px solid rgba(11,11,10,.15); border-radius: 999px; font-size: 13px; font-weight: 400; color: #3d3a35">The lead system</span>
+<h2 style="margin: 24px 0 0; font-weight: 400; font-size: clamp(40px, 5vw, 72px); letter-spacing: -.04em; line-height: 1">Every lead, handled.<br><span style="color: #9a958c">In seconds, not hours.</span></h2>
+</div>
+<p style="flex: 1 1 340px; max-width: 440px; margin: 0; font-size: 18px; line-height: 1.6; color: #5e5a53">Behind every site we build: a survey that qualifies the lead, an instant alert to your phone, your CRM updated and an SMS reply before they've closed the tab. Fill in the survey and watch it run.</p>
+</div>
+<div class="ls-flow" aria-label="How a lead flows">
+<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h10M9 12h10M9 19h10M4 5h.01M4 12h.01M4 19h.01"/></svg>Lead survey</span><em>→</em>
+<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/></svg>Instant alert</span><em>→</em>
+<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v16H3zM14 4h7v9h-7z"/></svg>CRM</span><em>→</em>
+<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Automated SMS</span>
+</div>
+
+<div class="ls">
+<div>
+<div class="sv" id="sv" aria-live="polite"></div>
+<p class="ls-note">bathroom renovation demo · nothing is sent</p>
+</div>
+<div class="pl" id="pl">
+<div class="pl-node" data-node="1">
+<div class="pl-num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h10M9 12h10M9 19h10M4 5h.01M4 12h.01M4 19h.01"/></svg></div>
+<div><div class="pl-head"><b>Lead survey</b><span id="pl-s1">waiting</span></div>
+<p class="pl-p">One-tap questions qualify the job, budget and timing before anyone picks up the phone.</p></div>
+</div>
+<div class="pl-node" data-node="2">
+<div class="pl-num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/></svg></div>
+<div><div class="pl-head"><b>Instant alert</b><span id="pl-s2">example</span></div>
+<p class="pl-p">The full lead lands on your phone the second they hit submit.</p>
+<div class="pl-ui sample pl-push" id="pl-push"></div></div>
+</div>
+<div class="pl-node" data-node="3">
+<div class="pl-num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v16H3zM14 4h7v9h-7z"/></svg></div>
+<div><div class="pl-head"><b>CRM</b><span id="pl-s3">example</span></div>
+<p class="pl-p">Every answer saved against the lead, tagged and ready to quote.</p>
+<div class="pl-ui sample pl-crm" id="pl-crm"></div></div>
+</div>
+<div class="pl-node" data-node="4">
+<div class="pl-num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div>
+<div><div class="pl-head"><b>Automated SMS</b><span id="pl-s4">example</span></div>
+<p class="pl-p">A text goes out in your name within seconds and books the call.</p>
+<div class="pl-ui sample pl-sms" id="pl-sms"></div></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
 
 <!-- TESTIMONIALS -->
 <section class="sec" style="padding: 140px 24px; background: #0b0b0a; color: #ede9e1">
@@ -1016,6 +1242,214 @@ html,body{overflow-x:clip;max-width:100%}
     }, { threshold: 0.5 });
     io.observe(stage);
   }).catch(function () { stage.style.background = '#2a2825'; });
+})();
+
+/* ---------- deck cost calculator ---------- */
+(function () {
+  var root = document.getElementById('cc'); if (!root) return;
+  var $ = function (id) { return document.getElementById(id); };
+  var WOOD = [['treated pine', 380], ['merbau', 620], ['composite', 690]];
+  var HEIGHT = [['ground level', 1, 'under 30cm'], ['raised', 1.15, 'up to 1m'], ['elevated', 1.45, 'over 1m']];
+  var EXTRAS = [['stairs', function () { return 1800; }], ['balustrade', function (a) { return Math.round(Math.sqrt(a) * 2.2) * 240; }], ['lighting', function () { return 1400; }], ['pergola over', function (a) { return 6500 + a * 120; }]];
+  var st = { size: 24, wood: 1, height: 0, extras: { 0: false, 1: false, 2: true, 3: false } };
+  function money(v) { return '$' + Math.round(v).toLocaleString('en-AU'); }
+  function round100(v) { return Math.round(v / 100) * 100; }
+  function calc() {
+    var deck = st.size * WOOD[st.wood][1];
+    var height = deck * (HEIGHT[st.height][1] - 1);
+    var extras = 0; EXTRAS.forEach(function (e, i) { if (st.extras[i]) extras += e[1](st.size); });
+    return { deck: deck, height: height, extras: extras, total: deck + height + extras };
+  }
+  var shown = 0, tw = null, reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function render() {
+    var c = calc(), lo = round100(c.total * 0.92), hi = round100(c.total * 1.1);
+    $('cc-size-out').textContent = st.size + ' m²';
+    $('cc-wood-out').textContent = WOOD[st.wood][0];
+    $('cc-height-out').textContent = HEIGHT[st.height][0];
+    var ex = EXTRAS.filter(function (e, i) { return st.extras[i]; }).map(function (e) { return e[0]; });
+    $('cc-extra-out').textContent = ex.length ? ex.join(', ') : 'none';
+    [['cc-wood', st.wood], ['cc-height', st.height]].forEach(function (g) {
+      [].forEach.call($(g[0]).children, function (b, i) { b.setAttribute('aria-pressed', i === g[1] ? 'true' : 'false'); });
+    });
+    [].forEach.call($('cc-extras').children, function (b, i) { b.setAttribute('aria-pressed', st.extras[i] ? 'true' : 'false'); });
+    $('cc-b1').style.width = (c.deck / c.total * 100) + '%';
+    $('cc-b2').style.width = (c.height / c.total * 100) + '%';
+    $('cc-b3').style.width = (c.extras / c.total * 100) + '%';
+    var from = shown, t0 = performance.now(), el = $('cc-price');
+    if (tw) cancelAnimationFrame(tw);
+    if (reduce || !from) { shown = lo; el.textContent = money(lo) + ' – ' + money(hi); return; }
+    (function step(now) {
+      var t = Math.min(1, (now - t0) / 450), e = 1 - Math.pow(1 - t, 3), v = from + (lo - from) * e;
+      el.textContent = money(round100(v)) + ' – ' + money(round100(v * hi / lo));
+      shown = v; tw = t < 1 ? requestAnimationFrame(step) : null;
+    })(t0);
+  }
+  WOOD.forEach(function (w, i) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'cc-opt';
+    b.innerHTML = '<span>' + w[0] + '</span><small>$' + w[1] + '/m²</small>';
+    b.addEventListener('click', function () { st.wood = i; render(); }); $('cc-wood').appendChild(b);
+  });
+  HEIGHT.forEach(function (h, i) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'cc-opt';
+    b.innerHTML = '<span>' + h[0] + '</span><small>' + h[2] + '</small>';
+    b.addEventListener('click', function () { st.height = i; render(); }); $('cc-height').appendChild(b);
+  });
+  EXTRAS.forEach(function (e, i) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'cc-chip'; b.textContent = e[0];
+    b.addEventListener('click', function () { st.extras[i] = !st.extras[i]; render(); }); $('cc-extras').appendChild(b);
+  });
+  $('cc-size').addEventListener('input', function () { st.size = +this.value; render(); });
+  $('cc-cta').addEventListener('click', function () {
+    var f = $('cc-foot'), d = document.createElement('p'); d.className = 'cc-done';
+    d.textContent = 'Nice. Harbour Decks would get this lead with the size, boards, height and extras already filled in.';
+    f.innerHTML = ''; f.appendChild(d);
+  });
+  render();
+})();
+
+/* ---------- lead survey > alert > CRM > SMS ---------- */
+(function () {
+  var sv = document.getElementById('sv'); if (!sv) return;
+  var $ = function (id) { return document.getElementById(id); };
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var I = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>'; };
+  var ICON = {
+    bath: I('<path d="M3 12h18v2.5A4.5 4.5 0 0 1 16.5 19h-9A4.5 4.5 0 0 1 3 14.5z"/><path d="M6 12V6.5a2.5 2.5 0 0 1 5 0"/><path d="M7 19l-1 2M17 19l1 2"/>'),
+    ensuite: I('<path d="M3 18v-6.5h18V18"/><path d="M3 15h18"/><path d="M6 11.5V9a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 12 9v2.5"/><path d="M3 18v2M21 18v2"/>'),
+    shower: I('<path d="M5 21V9a4 4 0 0 1 8 0"/><path d="M10 9h6"/><path d="M11 13v.5M14 13v.5M17 13v.5M12.5 16v.5M15.5 16v.5M14 19v.5M17 19v.5"/>'),
+    laundry: I('<rect x="4.5" y="3" width="15" height="18" rx="2"/><path d="M4.5 7.5h15"/><circle cx="12" cy="14" r="4"/><path d="M7.5 5.2h.01M10 5.2h.01"/>'),
+    small: I('<rect x="8.5" y="8.5" width="7" height="7" rx="1"/><path d="M4 4l3 3M20 4l-3 3M4 20l3-3M20 20l-3-3" opacity=".4"/>'),
+    medium: I('<rect x="6" y="6" width="12" height="12" rx="1.5"/><path d="M3 3l2 2M21 3l-2 2M3 21l2-2M21 21l-2-2" opacity=".4"/>'),
+    large: I('<rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M8 3.5v17M3.5 8h17" opacity=".35"/>'),
+    unsure: I('<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.4"/><path d="M12 17h.01"/>'),
+    asap: I('<path d="M13 2.5L4.5 13.5H11l-1 8 8.5-11H12z"/>'),
+    soon: I('<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h3"/>'),
+    later: I('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>'),
+    planning: I('<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.3.3.5.7.5 1.1v.5h6V15c0-.4.2-.8.5-1.1A6 6 0 0 0 12 3z"/>'),
+    b1: I('<ellipse cx="12" cy="17" rx="7" ry="2.5"/><path d="M5 17v1.5c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V17"/>'),
+    b2: I('<ellipse cx="12" cy="13" rx="7" ry="2.5"/><path d="M5 13v5.5c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V13"/><path d="M5 16c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/>'),
+    b3: I('<ellipse cx="12" cy="9" rx="7" ry="2.5"/><path d="M5 9v9.5c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V9"/><path d="M5 12.5c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5M5 16c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/>'),
+    b4: I('<ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13"/><path d="M5 9c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5M5 12.5c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5M5 16c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/>'),
+    own: I('<path d="M3 11l9-7.5 9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><circle cx="12" cy="13.5" r="1.8"/><path d="M12 15.3V18"/>'),
+    buying: I('<path d="M20.5 12.5l-8 8-9-9V3.5h8z"/><circle cx="7.5" cy="7.5" r="1.2"/>'),
+    renting: I('<path d="M4 21V4.5h10V21M14 9.5h6V21M2.5 21h19"/><path d="M7.5 8h.01M10.5 8h.01M7.5 11.5h.01M10.5 11.5h.01M7.5 15h.01M10.5 15h.01M17 13h.01M17 16.5h.01"/>'),
+    check: I('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),
+    lock: I('<rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'),
+    clock: I('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>'),
+    back: I('<path d="M15 5l-7 7 7 7"/>')
+  };
+  var Q = [
+    { k: 'job', q: 'What are we renovating?', s: 'Tap one to continue.', o: [['Full bathroom', 'bath'], ['Ensuite', 'ensuite'], ['Shower only', 'shower'], ['Laundry', 'laundry']] },
+    { k: 'size', q: 'How big is the space?', s: 'A rough guess is fine.', o: [['Small', 'small', 'under 5m²'], ['Medium', 'medium', '5 to 8m²'], ['Large', 'large', 'over 8m²'], ['Not sure', 'unsure']] },
+    { k: 'when', q: 'When would you like to start?', s: 'This helps us check availability.', o: [['As soon as possible', 'asap'], ['In 1 to 3 months', 'soon'], ['In 3 to 6 months', 'later'], ['Just planning', 'planning']] },
+    { k: 'budget', q: 'What budget are you working with?', s: 'So we only show options that fit.', o: [['Under $15k', 'b1'], ['$15k to $25k', 'b2'], ['$25k to $40k', 'b3'], ['$40k+', 'b4']] },
+    { k: 'own', q: 'Do you own the property?', s: 'Almost done.', three: true, o: [['Yes, I own it', 'own'], ['Buying soon', 'buying'], ['Renting', 'renting']] }
+  ];
+  var TOTAL = Q.length + 1;
+  var st = { i: 0, a: {}, t0: 0, dir: 1 };
+
+  function head() {
+    var pct = st.i >= TOTAL ? 100 : Math.round((st.i / TOTAL) * 100);
+    return '<div class="sv-head"><button type="button" class="sv-back" id="sv-back" aria-label="Previous question"' + (st.i === 0 || st.i >= TOTAL ? ' disabled' : '') + '>' + ICON.back + '</button>' +
+      '<div class="sv-prog"><small><span>' + (st.i >= TOTAL ? 'Done' : 'Step ' + (st.i + 1) + ' of ' + TOTAL) + '</span><span>' + pct + '%</span></small><div class="sv-track"><i style="width:' + pct + '%"></i></div></div></div>' +
+      '<div class="sv-brand"><b>c</b>Coastline Bathrooms · free quote</div>';
+  }
+  var trust = '<div class="sv-trust"><span>' + ICON.clock + 'Takes 30 seconds</span><span>' + ICON.lock + 'Your details stay private</span><span>' + ICON.check + 'No obligation</span></div>';
+  function draw() {
+    var html = head(), cls = 'sv-step' + (st.dir < 0 ? ' back' : '');
+    if (st.i < Q.length) {
+      var q = Q[st.i];
+      html += '<div class="sv-body"><div class="' + cls + '"><h3 class="sv-q">' + q.q + '</h3><p class="sv-sub">' + q.s + '</p><div class="sv-opts' + (q.three ? ' three' : '') + '">' +
+        q.o.map(function (o, n) { return '<button type="button" class="sv-opt' + (st.a[q.k] === o[0] ? ' sel' : '') + '" data-n="' + n + '"><span class="sv-ico">' + ICON[o[1]] + '</span><span>' + o[0] + (o[2] ? '<small>' + o[2] + '</small>' : '') + '</span></button>'; }).join('') +
+        '</div></div>' + trust + '</div>';
+    } else if (st.i === Q.length) {
+      html += '<div class="sv-body"><div class="' + cls + '"><h3 class="sv-q">Last step. Where should we send your price range?</h3><p class="sv-sub">A local specialist will text you, no call centre.</p>' +
+        '<form class="sv-form" id="sv-form" novalidate><label>First name<input name="name" autocomplete="given-name" required></label><label>Mobile<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required></label><label>Suburb<input name="suburb" autocomplete="address-level2" required></label><button class="sv-go" type="submit">Get my price range</button></form></div>' + trust + '</div>';
+    } else {
+      var a = st.a;
+      html += '<div class="sv-body"><div class="sv-step sv-done"><span class="sv-ico">' + ICON.check + '</span><h3 class="sv-q">Thanks ' + esc(a.name) + ', you\'re all set.</h3><p class="sv-sub">Now see what happened behind the scenes.</p>' +
+        '<ul><li>Job: <b>' + esc(a.job) + '</b></li><li>Size: <b>' + esc(a.size) + '</b></li><li>Start: <b>' + esc(a.when) + '</b></li><li>Budget: <b>' + esc(a.budget) + '</b></li><li>Suburb: <b>' + esc(a.suburb) + '</b></li></ul>' +
+        '<button type="button" class="sv-again" id="sv-again">Start again</button></div></div>';
+    }
+    sv.innerHTML = html;
+    var back = $('sv-back'); if (back) back.addEventListener('click', function () { if (st.i > 0) { st.i--; st.dir = -1; draw(); } });
+    [].forEach.call(sv.querySelectorAll('.sv-opt'), function (b) {
+      b.addEventListener('click', function () {
+        if (!st.t0) st.t0 = performance.now();
+        var q = Q[st.i]; st.a[q.k] = q.o[+b.dataset.n][0];
+        [].forEach.call(sv.querySelectorAll('.sv-opt'), function (x) { x.classList.toggle('sel', x === b); });
+        sv.querySelector('.sv-track i').style.width = Math.round(((st.i + 1) / TOTAL) * 100) + '%';
+        setTimeout(function () { st.i++; st.dir = 1; draw(); focusFirst(); }, reduce ? 0 : 280);
+      });
+    });
+    var f = $('sv-form');
+    if (f) {
+      var E = f.elements;
+      if (st.a.name) { E.name.value = st.a.name; E.phone.value = st.a.phone || ''; E.suburb.value = st.a.suburb || ''; }
+      f.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var ok = true;
+        [['name', /\S/], ['phone', /^[\d\s+()-]{8,}$/], ['suburb', /\S/]].forEach(function (r) {
+          var bad = !r[1].test(E[r[0]].value.trim()); E[r[0]].setAttribute('aria-invalid', bad ? 'true' : 'false'); if (bad && ok) { E[r[0]].focus(); ok = false; }
+        });
+        if (!ok) return;
+        st.a.name = E.name.value.trim().split(/\s+/)[0]; st.a.phone = E.phone.value.trim(); st.a.suburb = E.suburb.value.trim();
+        st.secs = Math.max(8, Math.round((performance.now() - (st.t0 || performance.now())) / 1000));
+        st.i++; draw(); runPipeline();
+      });
+    }
+    var again = $('sv-again'); if (again) again.addEventListener('click', function () { st = { i: 0, a: {}, t0: 0, dir: 1 }; resetPipeline(); draw(); focusFirst(); });
+    status1();
+  }
+  function focusFirst() { var el = sv.querySelector('.sv-opt, input'); if (el && document.activeElement && sv.contains(document.activeElement)) el.focus({ preventScroll: true }); }
+  function esc(s) { return String(s || '').replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+  /* pipeline */
+  var SAMPLE = { name: 'James', job: 'Ensuite', size: 'Medium', when: 'In 1 to 3 months', budget: '$15k to $25k', own: 'Yes, I own it', suburb: 'Cronulla' };
+  function status1() {
+    var s = $('pl-s1'), n = document.querySelector('[data-node="1"]');
+    if (st.i >= TOTAL) { s.textContent = 'done in ' + st.secs + 's'; n.classList.add('on'); }
+    else if (st.i > 0) { s.textContent = 'question ' + (st.i + 1) + ' of ' + TOTAL; n.classList.add('on'); }
+    else { s.textContent = 'waiting'; n.classList.remove('on'); }
+  }
+  function budgetShort(b) { return b.replace(' to ', '–'); }
+  function fill(a, live) {
+    $('pl-push').innerHTML = '<i>CB</i><div><b>New quote-ready lead</b><p>' + esc(a.name) + ' · ' + esc(a.job) + ' · ' + esc(budgetShort(a.budget)) + ' · ' + esc(a.suburb) + '</p></div><small>now</small>';
+    $('pl-crm').innerHTML =
+      '<div class="pl-col"><span>New</span><div class="pl-card' + (live ? ' new' : '') + '"><b>' + esc(a.name) + ' · ' + esc(a.suburb) + '</b>' + esc(a.job) + ', ' + esc(a.size.toLowerCase()) + '<br>' + esc(budgetShort(a.budget)) + ' · ' + esc(a.when.toLowerCase()) + '<br><em>quote-ready</em></div></div>' +
+      '<div class="pl-col"><span>Contacted</span><div class="pl-card ghost"><b>Priya · Miranda</b>Full bathroom</div></div>' +
+      '<div class="pl-col"><span>Quoted</span><div class="pl-card ghost"><b>Mark · Kirrawee</b>Shower only</div><div class="pl-card ghost"><b>Leah · Caringbah</b>Laundry</div></div>';
+    $('pl-sms').innerHTML = '<div class="pl-msg">Hi ' + esc(a.name) + ', it\'s Dan from Coastline Bathrooms. Thanks for the details on your ' + esc(a.job.toLowerCase()) + '. I\'ve got a gap this afternoon to talk through your ' + esc(budgetShort(a.budget)) + ' budget. Does 3pm suit?<small>Delivered · 3s after enquiry</small></div>' +
+      (live ? '<div class="pl-typing" id="pl-typing"><i></i><i></i><i></i></div>' : '<div class="pl-msg me">3pm works, thanks!</div>');
+  }
+  var timers = [];
+  function resetPipeline() {
+    timers.forEach(clearTimeout); timers = [];
+    ['2', '3', '4'].forEach(function (n) { document.querySelector('[data-node="' + n + '"]').classList.remove('on'); $('pl-s' + n).textContent = 'example'; });
+    ['pl-push', 'pl-crm', 'pl-sms'].forEach(function (id) { $(id).classList.add('sample'); });
+    fill(SAMPLE, false);
+  }
+  function runPipeline() {
+    timers.forEach(clearTimeout); timers = [];
+    var a = st.a, step = reduce ? 0 : 1;
+    fill(a, true);
+    ['pl-push', 'pl-crm', 'pl-sms'].forEach(function (id) { $(id).style.opacity = 0; });
+    function on(n, label, id) {
+      document.querySelector('[data-node="' + n + '"]').classList.add('on'); $('pl-s' + n).textContent = label;
+      var el = $(id); el.classList.remove('sample'); el.style.opacity = '';
+    }
+    timers.push(setTimeout(function () { on(2, 'sent in 0.4s', 'pl-push'); }, 400 * step));
+    timers.push(setTimeout(function () { on(3, 'saved', 'pl-crm'); }, 1100 * step));
+    timers.push(setTimeout(function () { on(4, 'sent in 3s', 'pl-sms'); }, 1900 * step));
+    timers.push(setTimeout(function () {
+      var t = $('pl-typing'); if (!t) return;
+      var m = document.createElement('div'); m.className = 'pl-msg me'; m.textContent = '3pm works, thanks!';
+      t.replaceWith(m); $('pl-s4').textContent = 'call booked';
+    }, 4200 * step));
+    if (window.innerWidth < 1000) timers.push(setTimeout(function () { $('pl').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }, 700 * step));
+  }
+  resetPipeline();
+  draw();
 })();
 </script>
 </body>
