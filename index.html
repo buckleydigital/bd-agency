@@ -940,7 +940,7 @@ html,body{overflow-x:clip;max-width:100%}
     chips[1].querySelector('i').style.background = t[1] || r[1]; chips[1].querySelector('span').textContent = trimName() + ' gutters';
     chips[2].querySelector('span').textContent = k.n + ' package';
     if (changed) pop(changed === 'trim' ? 'trim' : changed === 'pkg' ? 'pkg' : 'roof');
-    $('rd-sum').innerHTML = 'Your roof: <b>' + r[0] + '</b> with <b>' + trimName() + '</b> gutters, <b>' + k.n + '</b> package, starting <b>w/c ' + d.day + ' ' + d.mon + '</b>. Solar stays put. No surprises.';
+    $('rd-sum').innerHTML = 'Your roof: <b>' + r[0] + '</b> with <b>' + trimName() + '</b> gutters, <b>' + k.n + '</b> package, starting <b>w/c ' + d.day + ' ' + d.mon + '</b>. No surprises.';
     tweenPrice();
   }
   function choose(key, i, user) {
