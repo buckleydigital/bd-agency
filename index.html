@@ -15,14 +15,22 @@ a{color:inherit}
 .lift{transition:transform .5s ease}
 .lift:hover{transform:translateY(-6px)}
 .faq:hover{opacity:.75}
+.seg{position:absolute;bottom:14px;z-index:2;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 10px;border:0;background:none;color:rgba(237,233,225,.55);font:inherit;font-size:13px;font-weight:400;letter-spacing:.01em;white-space:nowrap;cursor:pointer;transition:color .25s ease}
+.seg-l{left:12px}.seg-r{right:12px}
+.seg .dot{width:6px;height:6px;border-radius:50%;border:1px solid currentColor;transition:background .25s ease}
+.seg[aria-pressed="true"]{color:#ede9e1}
+.seg[aria-pressed="true"] .dot{background:#ede9e1;border-color:#ede9e1}
+.seg:hover{color:#ede9e1}
+.seg:focus-visible{outline:1px solid rgba(237,233,225,.6);outline-offset:2px;border-radius:999px}
+
 .mbar{display:none}
 .menu-btn{display:none}
 @media (max-width:1000px){.hide-md{display:none!important}.menu-btn{display:inline-flex}}
 @media (min-width:1001px){.menu-panel{display:none!important}}
-html,body{overflow-x:hidden;max-width:100%}
+html,body{overflow-x:clip;max-width:100%}
 @keyframes grain{0%{transform:translate(0,0)}33%{transform:translate(-2%,2%)}66%{transform:translate(2%,-1%)}100%{transform:translate(0,0)}}
 .grain{animation:grain .9s steps(3) infinite}
-@media (max-width:700px){.mbar{display:flex}.hide-sm{display:none!important}.sec{padding-top:80px!important;padding-bottom:80px!important}.hero{min-height:560px!important}.cloud{min-height:520px!important}}
+@media (max-width:700px){.hero{height:auto!important;min-height:calc(100svh - 176px)!important}.concept{bottom:52px!important}#hero-copy{position:relative!important;inset:auto!important;min-height:calc(100svh - 176px);padding:64px 22px 120px!important}#hero-copy h1{margin-top:28px!important;font-size:clamp(34px,10vw,44px)!important}#hero-copy p{margin-top:22px!important;font-size:16px!important}#hero-copy .btn{margin-top:32px!important}#hero-copy>span{font-size:13px!important;padding:7px 14px!important}.mbar{display:flex}.hide-sm{display:none!important}.sec{padding-top:80px!important;padding-bottom:80px!important}.cloud{min-height:520px!important}}
 </style>
 </head>
 <body>
@@ -62,17 +70,46 @@ html,body{overflow-x:hidden;max-width:100%}
 </div>
 </header>
 
-<!-- HERO -->
+<!-- HERO: video / scroll toggle -->
 <section id="top" style="padding: 8px 16px 0">
-<div class="hero" style="position: relative; max-width: 1400px; margin: 0 auto; min-height: 760px; border-radius: 24px; overflow: hidden; border: 1px solid rgba(237,233,225,.1); background: radial-gradient(ellipse at 75% 20%, #6b5f50 0%, transparent 45%), radial-gradient(ellipse at 15% 85%, #4a4038 0%, transparent 50%), linear-gradient(170deg, #2a2622 0%, #141210 60%, #0b0b0a 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 120px 24px; box-sizing: border-box">
-<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,11,10,.1), rgba(11,11,10,.55))" aria-hidden="true"></div>
-<div style="position: relative; display: flex; flex-direction: column; align-items: center">
-<span style="padding: 8px 16px; border: 1px solid rgba(237,233,225,.2); border-radius: 999px; font-size: 14px; color: #cfcac1; background: rgba(11,11,10,.3)">Since 2020 · [N]+ home improvement businesses</span>
-<h1 style="margin: 32px 0 0; max-width: 1000px; font-weight: 400; font-size: clamp(44px, 6.6vw, 96px); line-height: 1.02; letter-spacing: -.04em">Websites that win bigger home improvement jobs</h1>
+<div id="hero-track" style="position: relative">
+<div id="hero-pin" style="max-width: 1400px; margin: 0 auto">
+<div class="hero" style="position: relative; height: calc(100vh - 96px); height: calc(100svh - 96px); min-height: 520px; max-height: 900px; border-radius: 24px; overflow: hidden; border: 1px solid rgba(237,233,225,.1); background: #141210 url('hero.jpg') center / cover no-repeat">
+<video id="hero-video" autoplay muted loop playsinline preload="auto" poster="hero.jpg" aria-label="A dated kitchen stripped back to the frame and rebuilt as a dark stone and timber kitchen" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
+<source src="hero.mp4" type="video/mp4">
+</video>
+<canvas id="film" role="img" aria-label="A dated kitchen stripped back to the frame and rebuilt as a dark stone and timber kitchen, driven by scrolling" style="position: absolute; inset: 0; width: 100%; height: 100%; display: none"></canvas>
+<div id="hero-dim" aria-hidden="true" style="position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, rgba(11,11,10,.62) 0%, rgba(11,11,10,.4) 60%, rgba(11,11,10,.3) 100%)"></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(11,11,10,.6) 0%, transparent 35%)"></div>
+
+<div id="hero-copy" style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; box-sizing: border-box">
+<span style="padding: 8px 16px; border: 1px solid rgba(237,233,225,.2); border-radius: 999px; font-size: 14px; color: #cfcac1; background: rgba(11,11,10,.35)">Since 2020 · [N]+ home improvement businesses</span>
+<h1 style="margin: 32px 0 0; max-width: 1000px; font-weight: 400; font-size: clamp(40px, 6.6vw, 96px); line-height: 1.02; letter-spacing: -.04em">Websites that win bigger home improvement jobs</h1>
 <p style="margin: 28px 0 0; max-width: 600px; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.6; color: #cfcac1">We design and build websites, Google presence and ads for Australian home improvement businesses. Fixed price, from $10k.</p>
 <a class="btn" href="#book" style="margin-top: 40px; display: inline-flex; align-items: center; gap: 14px; padding: 8px 8px 8px 28px; border-radius: 999px; border: 1px solid rgba(237,233,225,.3); background: rgba(11,11,10,.45); text-decoration: none; font-size: 17px; font-weight: 400">Book a 15-min call<span style="width: 40px; height: 40px; border-radius: 50%; background: #ede9e1; display: inline-flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="12" viewBox="0 0 18 14" fill="none" stroke="#0b0b0a" stroke-width="1.6"><path d="M0 7h16M10 1l6 6-6 6"></path></svg></span></a>
 </div>
-<span style="position: absolute; left: 24px; bottom: 20px; font-size: 13px; color: rgba(237,233,225,.55)">[ Hero video: slow footage of a finished client build ]</span>
+
+<div class="hcap" data-in=".12" data-out=".3" style="position: absolute; left: clamp(20px,4vw,48px); bottom: 88px; max-width: 520px; opacity: 0; display: none">
+<div style="font-size: 14px; color: #cfcac1">Back to the frame</div>
+<div style="margin-top: 8px; font-size: clamp(26px, 3vw, 40px); line-height: 1.1; letter-spacing: -.03em">Your process, shown not told.</div>
+</div>
+<div class="hcap" data-in=".38" data-out=".6" style="position: absolute; left: clamp(20px,4vw,48px); bottom: 88px; max-width: 520px; opacity: 0; display: none">
+<div style="font-size: 14px; color: #cfcac1">The build</div>
+<div style="margin-top: 8px; font-size: clamp(26px, 3vw, 40px); line-height: 1.1; letter-spacing: -.03em">Clients see the finish before they call.</div>
+</div>
+<div class="hcap" data-in=".8" data-out="1.01" style="position: absolute; left: clamp(20px,4vw,48px); bottom: 88px; max-width: 560px; opacity: 0; display: none">
+<div style="font-size: 14px; color: #cfcac1">This is what we build</div>
+<div style="margin-top: 8px; font-size: clamp(26px, 3vw, 40px); line-height: 1.1; letter-spacing: -.03em">A website as good as your best job.</div>
+<a class="btn" href="#book" style="margin-top: 20px; display: inline-flex; padding: 12px 22px; border-radius: 999px; background: #ede9e1; color: #0b0b0a; text-decoration: none; font-size: 15px; font-weight: 500">Book a call</a>
+</div>
+
+<button class="seg seg-l" data-mode="video" aria-pressed="true" aria-label="Show as video"><span class="dot"></span>Video</button>
+<button class="seg seg-r" data-mode="scroll" aria-pressed="false" aria-label="Scroll it yourself"><span class="dot"></span>Scroll it yourself</button>
+<span class="concept" style="position: absolute; right: 24px; bottom: 58px; font-size: 12px; color: rgba(237,233,225,.45)">Concept render</span>
+<div id="hero-bar" style="position: absolute; left: 0; bottom: 0; height: 2px; width: 0; background: #ede9e1; opacity: .7"></div>
+<div id="hero-load" style="position: absolute; inset: 0; display: none; place-items: center; background: rgba(20,18,16,.85); font-size: 14px; color: #cfcac1">Loading</div>
+</div>
+</div>
 </div>
 </section>
 
@@ -333,6 +370,116 @@ html,body{overflow-x:hidden;max-width:100%}
       }
     });
   });
+})();
+
+(function () {
+  var video = document.getElementById('hero-video');
+  var canvas = document.getElementById('film'), ctx = canvas.getContext('2d');
+  var track = document.getElementById('hero-track'), pin = document.getElementById('hero-pin');
+  var copy = document.getElementById('hero-copy'), bar = document.getElementById('hero-bar'), load = document.getElementById('hero-load');
+  var caps = [].slice.call(document.querySelectorAll('.hcap'));
+  var segs = [].slice.call(document.querySelectorAll('.seg'));
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var mode = 'video';
+
+  function playVideo() { if (reduce.matches) { video.pause(); return; } var p = video.play(); if (p && p.catch) p.catch(function () {}); }
+  playVideo();
+
+  var N = 229, POSTER = 170, imgs = new Array(N), started = false;
+  var keys = [[0, 0], [0.13, 0], [0.32, 59], [0.53, 118], [0.7, 172], [0.97, 228], [1, 228]];
+  function frameAt(p) {
+    for (var k = 1; k < keys.length; k++) { var a = keys[k - 1], b = keys[k]; if (p <= b[0]) return a[1] + (b[1] - a[1]) * ((p - a[0]) / ((b[0] - a[0]) || 1)); }
+    return N - 1;
+  }
+  function src(i) { return 'frames/f' + String(i + 1).padStart(3, '0') + '.webp'; }
+  var dirty = true, loaded = 0, firstPass = Math.ceil(N / 8) + 1, shown = false;
+  function startLoading() {
+    if (started) return; started = true;
+    var order = [POSTER, 0], seen = {}; seen[POSTER] = 1; seen[0] = 1;
+    [16, 8, 4, 2, 1].forEach(function (st) { for (var i = 0; i < N; i += st) if (!seen[i]) { seen[i] = 1; order.push(i); } });
+    if (!seen[N - 1]) order.push(N - 1);
+    var qi = 0;
+    function next() {
+      if (qi >= order.length) return;
+      var i = order[qi++], im = new Image();
+      im.decoding = 'async';
+      im.onload = function () { imgs[i] = im; done(); };
+      im.onerror = done;
+      im.src = src(i);
+      function done() { loaded++; dirty = true; if (!shown && loaded >= firstPass) { shown = true; load.style.display = 'none'; } next(); }
+    }
+    for (var c = 0; c < 6; c++) next();
+  }
+  function nearest(f) {
+    if (imgs[f]) return imgs[f];
+    for (var d = 1; d < N; d++) { if (imgs[f - d]) return imgs[f - d]; if (imgs[f + d]) return imgs[f + d]; }
+    return null;
+  }
+  var W = 0, H = 0;
+  function size() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = canvas.clientWidth; H = canvas.clientHeight; if (!W) return;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); dirty = true;
+  }
+  function drawImg(im) {
+    if (!im) return;
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+    var s = Math.max(W / im.naturalWidth, H / im.naturalHeight), w = im.naturalWidth * s, h = im.naturalHeight * s;
+    ctx.drawImage(im, (W - w) / 2, (H - h) / 2, w, h);
+  }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+
+  function setMode(m) {
+    if (m === mode) return;
+    mode = m;
+    segs.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.mode === m ? 'true' : 'false'); });
+    var top = track.getBoundingClientRect().top + window.pageYOffset - 88;
+    if (m === 'scroll') {
+      video.pause(); video.style.display = 'none'; canvas.style.display = 'block';
+      track.style.height = '400vh'; pin.style.position = 'sticky'; pin.style.top = '80px';
+      caps.forEach(function (el) { el.style.display = 'block'; });
+      if (!shown) load.style.display = 'grid';
+      startLoading(); size();
+    } else {
+      canvas.style.display = 'none'; video.style.display = 'block'; playVideo();
+      track.style.height = ''; pin.style.position = ''; pin.style.top = '';
+      caps.forEach(function (el) { el.style.display = 'none'; el.style.opacity = 0; });
+      copy.style.opacity = 1; copy.style.transform = ''; copy.style.pointerEvents = 'auto'; bar.style.width = 0;
+    }
+    window.scrollTo(0, Math.max(0, top));
+  }
+  segs.forEach(function (b) { b.addEventListener('click', function () { setMode(b.dataset.mode); }); });
+
+  var cur = 0, last = '';
+  function tick() {
+    if (mode === 'scroll') {
+      var r = track.getBoundingClientRect(), pinH = canvas.clientHeight || 1;
+      var p = clamp(-r.top / Math.max(1, r.height - pinH - 88), 0, 1);
+      var t = frameAt(p); cur += (t - cur) * 0.18; if (Math.abs(t - cur) < 0.05) cur = t;
+      var f = clamp(Math.round(cur), 0, N - 1), mix = clamp(1 - (p - 0.05) / 0.07, 0, 1);
+      var key = f + ':' + mix.toFixed(2);
+      if (key !== last || dirty) {
+        drawImg(nearest(f));
+        if (mix > 0 && imgs[POSTER]) { ctx.globalAlpha = mix; drawImg(imgs[POSTER]); ctx.globalAlpha = 1; }
+        last = key; dirty = false;
+      }
+      var o = clamp(1 - p / 0.06, 0, 1);
+      copy.style.opacity = o; copy.style.transform = 'translateY(' + (-(1 - o) * 30) + 'px)';
+      copy.style.pointerEvents = o > 0.3 ? 'auto' : 'none';
+      bar.style.width = (p * 100) + '%';
+      caps.forEach(function (el) {
+        var a = +el.dataset.in, b = +el.dataset.out, fd = 0.03, v = 0;
+        if (p >= a && p <= b) v = Math.min(1, (p - a) / fd, (b - p) / fd);
+        v = clamp(v, 0, 1);
+        el.style.opacity = v; el.style.transform = 'translateY(' + ((1 - v) * 18) + 'px)';
+        el.style.pointerEvents = v > 0.5 ? 'auto' : 'none';
+      });
+    }
+    requestAnimationFrame(tick);
+  }
+  new ResizeObserver(size).observe(canvas);
+  requestAnimationFrame(tick);
 })();
 </script>
 </body>
