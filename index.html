@@ -10,6 +10,9 @@
 <style>
 body{margin:0;background:#0b0b0a}
 a{color:inherit}
+.wordmark{display:inline-flex;flex-direction:column;align-items:center;font-family:'Gilda Display',Georgia,serif;font-size:26px;font-weight:400;line-height:1;color:#ede9e1}
+.wordmark .wm-1{letter-spacing:.06em;margin-right:-.06em}
+.wordmark .wm-2{margin-top:.24em;font-size:.5em;letter-spacing:.38em;margin-right:-.38em}
 .btn{transition:transform .25s ease,background .25s ease}
 .btn:hover{transform:translateY(-2px)}
 .lift{transition:transform .5s ease}
@@ -44,7 +47,7 @@ html,body{overflow-x:clip;max-width:100%}
 <!-- HEADER -->
 <header style="position: sticky; top: 0; z-index: 40; background: rgba(11,11,10,.82); backdrop-filter: blur(12px)">
 <div style="max-width: 1360px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px">
-<a href="#top" style="text-decoration: none; display: flex; align-items: baseline; gap: 8px"><span style="font-family: 'Gilda Display', serif; font-size: 26px; letter-spacing: .08em">BUCKLEY</span><span style="font-size: 14px; color: #9a958c">digital</span></a>
+<a href="#top" class="wordmark" aria-label="Buckley Digital, back to top" style="text-decoration: none"><span class="wm-1">BUCKLEY</span><span class="wm-2">DIGITAL</span></a>
 <nav aria-label="Main" class="hide-md" style="display: flex; gap: 6px; padding: 6px; border: 1px solid rgba(237,233,225,.12); border-radius: 999px; font-size: 15px; font-weight: 400">
 <a href="#work" style="padding: 8px 16px; text-decoration: none">Work</a>
 <a href="#services" style="padding: 8px 16px; text-decoration: none">Services</a>
@@ -326,7 +329,7 @@ html,body{overflow-x:clip;max-width:100%}
 <footer id="reviews" style="padding: 0 24px">
 <div style="max-width: 1360px; margin: 0 auto; padding: 96px 0 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 40px; font-size: 16px; line-height: 1.9; font-weight: 300">
 <div>
-<div style="display: flex; align-items: baseline; gap: 8px"><span style="font-family: 'Gilda Display', serif; font-size: 26px; letter-spacing: .08em">BUCKLEY</span><span style="font-size: 14px; color: #9a958c">digital</span></div>
+<div class="wordmark" role="img" aria-label="Buckley Digital" style="font-size: 30px"><span class="wm-1">BUCKLEY</span><span class="wm-2">DIGITAL</span></div>
 <p style="margin: 12px 0 0; max-width: 260px; line-height: 1.6; color: #9a958c">Websites and marketing for Australian home improvement businesses. Since 2020.</p>
 </div>
 <div><h3 style="margin: 0 0 14px; font-size: 14px; font-weight: 400; color: #9a958c">Contact</h3><a href="tel:0400000000" style="display: block; text-decoration: none">[04XX XXX XXX]</a><a href="mailto:hello@yourdomain.com.au" style="display: block; text-decoration: none">[hello@yourdomain.com.au]</a><a href="#book" style="display: block; text-decoration: none">Book a call</a></div>
