@@ -388,8 +388,8 @@ html,body{overflow-x:clip;max-width:100%}
   function playVideo() { if (reduce.matches) { video.pause(); return; } var p = video.play(); if (p && p.catch) p.catch(function () {}); }
   playVideo();
 
-  var N = 229, POSTER = 170, imgs = new Array(N), started = false;
-  var keys = [[0, 0], [0.13, 0], [0.32, 59], [0.53, 118], [0.7, 172], [0.97, 228], [1, 228]];
+  var N = 277, POSTER = 218, imgs = new Array(N), started = false;
+  var keys = [[0, 0], [0.13, 0], [0.32, 59], [0.53, 165], [0.7, 219], [0.97, 276], [1, 276]];
   function frameAt(p) {
     for (var k = 1; k < keys.length; k++) { var a = keys[k - 1], b = keys[k]; if (p <= b[0]) return a[1] + (b[1] - a[1]) * ((p - a[0]) / ((b[0] - a[0]) || 1)); }
     return N - 1;
