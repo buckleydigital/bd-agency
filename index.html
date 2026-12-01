@@ -44,7 +44,7 @@ a{color:inherit}
 html,body{overflow-x:clip;max-width:100%}
 @keyframes grain{0%{transform:translate(0,0)}33%{transform:translate(-2%,2%)}66%{transform:translate(2%,-1%)}100%{transform:translate(0,0)}}
 .grain{animation:grain .9s steps(3) infinite}
-@media (max-width:700px){.hero{height:auto!important;min-height:calc(100svh - 176px)!important}.concept{bottom:52px!important}#hero-copy{position:relative!important;inset:auto!important;min-height:calc(100svh - 176px);padding:64px 22px 120px!important}#hero-copy h1{margin-top:28px!important;font-size:clamp(34px,10vw,44px)!important}#hero-copy p{margin-top:22px!important;font-size:16px!important}#hero-copy .btn{margin-top:32px!important}#hero-copy>span{font-size:13px!important;padding:7px 14px!important}.mbar{display:flex}.hide-sm{display:none!important}.sec{padding-top:80px!important;padding-bottom:80px!important}.cloud{min-height:520px!important}}
+@media (max-width:700px){.hero{height:auto!important;min-height:calc(100svh - 176px)!important}.concept{bottom:52px!important}#hero-copy{position:relative!important;inset:auto!important;min-height:calc(100svh - 176px);padding:64px 22px 120px!important}#hero-copy h1{margin-top:0!important;font-size:clamp(34px,10vw,44px)!important}#hero-copy p{margin-top:22px!important;font-size:16px!important}#hero-copy .btn{margin-top:32px!important}#hero-copy>span{font-size:13px!important;padding:7px 14px!important}.mbar{display:flex}.hide-sm{display:none!important}.sec{padding-top:80px!important;padding-bottom:80px!important}.cloud{min-height:520px!important}}
 /* roof designer demo */
 .rd{max-width:1360px;margin:64px auto 0;display:grid;grid-template-columns:minmax(0,1.62fr) minmax(320px,1fr);gap:14px;padding:14px;border-radius:28px;background:#f7f5f1;box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 60px 120px -60px rgba(11,11,10,.45),0 0 0 1px rgba(11,11,10,.06);font-weight:400}
 .rd-stage{position:relative;min-height:0;border-radius:18px;overflow:hidden;background:#1b1a18;align-self:stretch}
@@ -326,8 +326,7 @@ html,body{overflow-x:clip;max-width:100%}
 <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(11,11,10,.6) 0%, transparent 35%)"></div>
 
 <div id="hero-copy" style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; box-sizing: border-box">
-<span style="padding: 8px 16px; border: 1px solid rgba(237,233,225,.2); border-radius: 999px; font-size: 14px; color: #cfcac1; background: rgba(11,11,10,.35)">Since 2020 · [N]+ home improvement businesses</span>
-<h1 style="margin: 32px 0 0; max-width: 1000px; font-weight: 400; font-size: clamp(40px, 6.6vw, 96px); line-height: 1.02; letter-spacing: -.04em">Websites that win bigger home improvement jobs</h1>
+<h1 style="margin: 0; max-width: 1000px; font-weight: 400; font-size: clamp(40px, 6.6vw, 96px); line-height: 1.02; letter-spacing: -.04em">Websites that win bigger home improvement jobs</h1>
 <p style="margin: 28px 0 0; max-width: 600px; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.6; color: #cfcac1">We design and build websites, Google presence and ads for Australian home improvement businesses. Fixed price, from $10k.</p>
 <a class="btn" href="#book" style="margin-top: 40px; display: inline-flex; align-items: center; gap: 14px; padding: 8px 8px 8px 28px; border-radius: 999px; border: 1px solid rgba(237,233,225,.3); background: rgba(11,11,10,.45); text-decoration: none; font-size: 17px; font-weight: 400">Book a 15-min call<span style="width: 40px; height: 40px; border-radius: 50%; background: #ede9e1; display: inline-flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="12" viewBox="0 0 18 14" fill="none" stroke="#0b0b0a" stroke-width="1.6"><path d="M0 7h16M10 1l6 6-6 6"></path></svg></span></a>
 </div>
@@ -416,47 +415,6 @@ html,body{overflow-x:clip;max-width:100%}
 <div style="margin-top: 12px; font-size: 16px; color: #5e5a53">your site, domain and content</div>
 </div>
 
-</div>
-</section>
-
-<!-- CLOUD (dark) -->
-<section style="background: #0b0b0a; color: #ede9e1">
-<div class="cloud" style="position: relative; max-width: 1400px; margin: 0 auto; min-height: 880px; display: flex; align-items: center; justify-content: center; padding: 120px 24px; box-sizing: border-box">
-<div aria-hidden="true">
-<div class="lift site" data-tile="kitchen" style="position: absolute; left: 6%; top: 10%; width: 15%; aspect-ratio: 1; border-radius: 16px; --g: linear-gradient(150deg, #9c9283, #5b5247)">
-<div class="site-shot"><div class="site-nav"><span class="site-logo">YOUR KITCHEN CO.</span></div><div class="site-copy"><small>Kitchen renovations · Brisbane</small><strong>Kitchens built around how you live</strong><em>Get a quote</em></div></div>
-</div>
-<div class="lift site" data-tile="bathroom" style="position: absolute; left: 27%; top: 4%; width: 11%; aspect-ratio: 4 / 5; border-radius: 16px; --g: linear-gradient(150deg, #c8c2b8, #8c857a)">
-<div class="site-shot"><div class="site-nav"><span class="site-logo">YOUR BATHROOM CO.</span></div><div class="site-copy"><small>Bathroom renovations · Brisbane</small><strong>Bathrooms that feel like a day spa</strong><em>Get a quote</em></div></div>
-</div>
-<div class="lift site" data-tile="ensuite" style="position: absolute; right: 30%; top: 6%; width: 9%; aspect-ratio: 1; border-radius: 14px; --g: linear-gradient(150deg, #3d3a35, #1b1a18)">
-<div class="site-shot"><div class="site-nav"><span class="site-logo">YOUR BATHROOM CO.</span></div><div class="site-copy"><small>Ensuites · Brisbane</small><strong>Ensuites, done properly</strong><em>Get a quote</em></div></div>
-</div>
-<div class="lift site" data-tile="roof" style="position: absolute; right: 8%; top: 14%; width: 13%; aspect-ratio: 4 / 3; border-radius: 16px; --g: linear-gradient(150deg, #b3a998, #6f665a)">
-<div class="site-shot"><div class="site-nav"><span class="site-logo">YOUR ROOFING CO.</span></div><div class="site-copy"><small>Roof restorations · Brisbane</small><strong>Roofs restored to last decades</strong><em>Get a quote</em></div></div>
-</div>
-<div class="lift hide-sm site" data-tile="deck" style="position: absolute; left: 3%; top: 48%; width: 12%; aspect-ratio: 4 / 3; border-radius: 16px; --g: linear-gradient(150deg, #7d746a, #403a33)">
-<div class="site-shot"><div class="site-nav"><span class="site-logo">YOUR DECKING CO.</span></div><div class="site-copy"><small>Decks &amp; pergolas · Brisbane</small><strong>Decks made for long weekends</strong><em>Get a quote</em></div></div>
-</div>
-<div class="lift hide-sm site" data-tile="solar" style="position: absolute; right: 4%; top: 52%; width: 8%; aspect-ratio: 1; border-radius: 14px; --g: linear-gradient(150deg, #d6d1c8, #a09a90)">
-<div class="site-shot"><div class="site-nav"><span class="site-logo">YOUR SOLAR CO.</span></div><div class="site-copy"><small>Solar &amp; batteries · Brisbane</small><strong>Solar, installed neatly</strong><em>Get a quote</em></div></div>
-</div>
-<div class="lift site" data-tile="pool" style="position: absolute; left: 12%; bottom: 8%; width: 14%; aspect-ratio: 1; border-radius: 16px; --g: linear-gradient(150deg, #a69c8d, #645b50)">
-<div class="site-shot"><div class="site-nav"><span class="site-logo">YOUR LANDSCAPING CO.</span></div><div class="site-copy"><small>Landscaping &amp; pools · Brisbane</small><strong>Backyards you won't want to leave</strong><em>Get a quote</em></div></div>
-</div>
-<div class="lift site" data-tile="deck-view" style="position: absolute; left: 38%; bottom: 4%; width: 12%; aspect-ratio: 5 / 4; border-radius: 16px; --g: linear-gradient(150deg, #4a4540, #262421)">
-<div class="site-shot"><div class="site-nav"><span class="site-logo">YOUR DECKING CO.</span></div><div class="site-copy"><small>Elevated decks · Brisbane</small><strong>Decks that make the most of the view</strong><em>Get a quote</em></div></div>
-</div>
-<div class="lift site" data-tile="garden" style="position: absolute; right: 14%; bottom: 10%; width: 13%; aspect-ratio: 1; border-radius: 16px; --g: linear-gradient(150deg, #bdb5a8, #7a7166)">
-<div class="site-shot"><div class="site-nav"><span class="site-logo">YOUR LANDSCAPING CO.</span></div><div class="site-copy"><small>Garden design · Brisbane</small><strong>Front gardens that lift the street</strong><em>Get a quote</em></div></div>
-</div>
-</div>
-<div style="position: relative; text-align: center; max-width: 760px">
-<h2 style="margin: 0; font-weight: 400; font-size: clamp(40px, 5.6vw, 84px); letter-spacing: -.04em; line-height: 1.02">Your best work, finally online</h2>
-<p style="margin: 24px auto 0; max-width: 520px; font-size: 18px; line-height: 1.6; color: #cfcac1">Kitchens, bathrooms, roofs, decks and landscaping. We turn your best jobs into a website that does them justice.</p>
-<a class="btn" href="#book" style="margin-top: 36px; display: inline-flex; padding: 16px 28px; border-radius: 999px; background: #ede9e1; color: #0b0b0a; text-decoration: none; font-size: 16px; font-weight: 400">Book a call</a>
-</div>
-<span style="position: absolute; right: 24px; bottom: 20px; font-size: 12px; color: rgba(237,233,225,.45)">Concept imagery</span>
 </div>
 </section>
 
@@ -660,33 +618,6 @@ html,body{overflow-x:clip;max-width:100%}
 </div>
 </section>
 
-
-<!-- TESTIMONIALS -->
-<section class="sec" style="padding: 140px 24px; background: #0b0b0a; color: #ede9e1">
-<div style="max-width: 1360px; margin: 0 auto">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px">
-<h2 style="margin: 0; font-weight: 400; font-size: clamp(40px, 5vw, 72px); letter-spacing: -.04em; line-height: 1">What our clients say</h2>
-</div>
-<div style="margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 20px">
-<figure style="margin: 0; padding: 32px; border-radius: 18px; border: 1px solid rgba(237,233,225,.1); background: #151412; display: flex; flex-direction: column; gap: 24px">
-<span style="align-self: flex-start; padding: 6px 12px; border-radius: 999px; background: rgba(237,233,225,.08); font-size: 13px; color: #cfcac1">[Kitchen renovation website]</span>
-<blockquote style="margin: 0; font-size: 20px; line-height: 1.5; font-weight: 300">&quot;[A short, real quote about the jobs won since the new site went live.]&quot;</blockquote>
-<figcaption style="margin-top: auto; display: flex; align-items: center; gap: 12px"><span role="img" aria-label="Client photo placeholder" style="width: 44px; height: 44px; border-radius: 50%; background: #4a4640"></span><span><span style="display: block; font-size: 15px; font-weight: 400">[Name]</span><span style="display: block; font-size: 14px; color: #9a958c">[Business], [Suburb, State]</span></span></figcaption>
-</figure>
-<figure style="margin: 0; padding: 32px; border-radius: 18px; border: 1px solid rgba(237,233,225,.1); background: #151412; display: flex; flex-direction: column; gap: 24px">
-<span style="align-self: flex-start; padding: 6px 12px; border-radius: 999px; background: rgba(237,233,225,.08); font-size: 13px; color: #cfcac1">[Landscaping, Google &amp; Maps]</span>
-<blockquote style="margin: 0; font-size: 20px; line-height: 1.5; font-weight: 300">&quot;[Second short quote, one or two lines.]&quot;</blockquote>
-<figcaption style="margin-top: auto; display: flex; align-items: center; gap: 12px"><span role="img" aria-label="Client photo placeholder" style="width: 44px; height: 44px; border-radius: 50%; background: #4a4640"></span><span><span style="display: block; font-size: 15px; font-weight: 400">[Name]</span><span style="display: block; font-size: 14px; color: #9a958c">[Business], [Suburb, State]</span></span></figcaption>
-</figure>
-<figure style="margin: 0; padding: 32px; border-radius: 18px; border: 1px solid rgba(237,233,225,.1); background: #151412; display: flex; flex-direction: column; gap: 24px">
-<span style="align-self: flex-start; padding: 6px 12px; border-radius: 999px; background: rgba(237,233,225,.08); font-size: 13px; color: #cfcac1">[Roofing, ads + follow-up]</span>
-<blockquote style="margin: 0; font-size: 20px; line-height: 1.5; font-weight: 300">&quot;[Third short quote, one or two lines.]&quot;</blockquote>
-<figcaption style="margin-top: auto; display: flex; align-items: center; gap: 12px"><span role="img" aria-label="Client photo placeholder" style="width: 44px; height: 44px; border-radius: 50%; background: #4a4640"></span><span><span style="display: block; font-size: 15px; font-weight: 400">[Name]</span><span style="display: block; font-size: 14px; color: #9a958c">[Business], [Suburb, State]</span></span></figcaption>
-</figure>
-
-</div>
-</div>
-</section>
 
 <!-- PROCESS -->
 <section id="process" style="padding: 140px 24px 120px; background: #ebe8e2; color: #0b0b0a">
