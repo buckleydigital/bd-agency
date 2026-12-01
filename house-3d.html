@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en-AU">
+<script>if (/[?&]embed\b/.test(location.search)) document.documentElement.classList.add('embed');</script>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -32,6 +33,7 @@ canvas:active{cursor:grabbing}
 .tg[aria-pressed="true"]{background:var(--ink);color:#ede9e1}
 button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .load{position:absolute;inset:0;display:grid;place-items:center;font-size:14px;color:var(--mute)}
+.embed body{background:transparent}.embed .wrap{max-width:none;padding:0}.embed .top{display:none}.embed .card{aspect-ratio:auto;height:100vh;border-radius:0;box-shadow:none}.embed .hint{display:inline-flex}
 @media (max-width:700px){.wrap{padding:24px 16px 48px}.card{aspect-ratio:4/5;border-radius:20px}.hint{display:none}.bar{left:10px;right:10px;bottom:10px;gap:6px}.grp>span{display:none}.sw{width:26px;height:26px}}
 </style>
 </head>
@@ -97,6 +99,13 @@ controls.dampingFactor = 0.06;
 controls.minDistance = 14; controls.maxDistance = 70;
 controls.maxPolarAngle = 1.38; controls.minPolarAngle = 0.35;
 controls.enablePan = false;
+const EMBED = document.documentElement.classList.contains('embed');
+if (EMBED) {
+  // inside the homepage: let the page scroll past it (no wheel zoom, vertical swipes scroll)
+  controls.enableZoom = false;
+  renderer.domElement.style.touchAction = 'pan-y';
+  document.getElementById('hint').textContent = 'Drag to spin';
+}
 controls.autoRotate = !matchMedia('(prefers-reduced-motion: reduce)').matches;
 controls.autoRotateSpeed = 0.55;
 controls.addEventListener('start', () => { controls.autoRotate = false; document.getElementById('hint').style.opacity = 0; });
