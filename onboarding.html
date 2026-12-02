@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Onboarding | Buckley Digital</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gilda+Display&amp;family=Geist:wght@300;400;500;600&amp;display=swap">
+<style>
+:root{--bg:#ebe8e2;--card:#fff;--ink:#0b0b0a;--mute:#5e5a53;--soft:#9a958c;--line:rgba(11,11,10,.12)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Geist,Inter,system-ui,sans-serif;font-weight:300;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.top{background:#0b0b0a;color:#ede9e1}
+.top-in{max-width:880px;margin:0 auto;padding:16px 24px;display:flex;justify-content:space-between;align-items:center}
+.wordmark{display:inline-flex;flex-direction:column;align-items:center;font-family:'Gilda Display',Georgia,serif;font-size:24px;line-height:1;text-decoration:none;color:#ede9e1}
+.wordmark .wm-1{letter-spacing:.06em;margin-right:-.06em}
+.wordmark .wm-2{margin-top:.24em;font-size:.5em;letter-spacing:.38em;margin-right:-.38em}
+.top small{font-size:13px;color:#9a958c}
+main{max-width:880px;margin:0 auto;padding:56px 24px 96px}
+h1{margin:0;font-weight:400;font-size:clamp(36px,5vw,60px);letter-spacing:-.04em;line-height:1.02}
+h1 span{color:var(--soft)}
+.lede{margin:18px 0 0;max-width:560px;font-size:18px;line-height:1.6;color:var(--mute)}
+form{margin-top:40px;display:grid;gap:18px}
+.card{padding:28px;border-radius:20px;background:var(--card);box-shadow:0 0 0 1px rgba(11,11,10,.05),0 30px 60px -40px rgba(11,11,10,.35)}
+.card h2{margin:0 0 4px;font-size:22px;font-weight:500;letter-spacing:-.02em}
+.card>p{margin:0 0 18px;font-size:14px;line-height:1.55;color:var(--mute)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
+.f{display:grid;gap:7px;align-content:start}
+.f.wide{grid-column:1/-1}
+label,.lab{font-size:13px;font-weight:400;color:#3d3a35}
+label small,.lab small{color:var(--soft);font-weight:300}
+input,select,textarea{width:100%;min-height:48px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#faf9f7;font:inherit;font-size:16px;font-weight:400;color:var(--ink)}
+textarea{min-height:92px;resize:vertical;line-height:1.5}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink);background:#fff}
+.inline{display:flex;gap:8px}
+.inline select{flex:0 0 120px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{min-height:42px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:#faf9f7;color:var(--ink);font:inherit;font-size:14px;font-weight:400;cursor:pointer;transition:border-color .2s,background .2s}
+.opt:hover{border-color:rgba(11,11,10,.35)}
+.opt[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#ede9e1}
+.opt:focus-visible,.go:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+[data-when]{display:none}
+[data-when].on{display:grid}
+.go{justify-self:start;min-height:56px;padding:0 32px;border:0;border-radius:999px;background:var(--ink);color:#ede9e1;font:inherit;font-size:16px;font-weight:500;cursor:pointer;transition:transform .25s}
+.go:hover{transform:translateY(-2px)}
+.note{display:none;padding:16px 18px;border-radius:14px;font-size:15px;line-height:1.5}
+.note.on{display:block}
+.note.warn{background:#f6eee0;color:#5a4320}
+.note.ok{background:#e6f1e8;color:#1f4a2b}
+.done{display:none}
+.done.on{display:block}
+.done h2{margin:0;font-weight:400;font-size:clamp(32px,4vw,48px);letter-spacing:-.03em}
+.done p{margin:14px 0 0;max-width:520px;font-size:17px;line-height:1.6;color:var(--mute)}
+@media (max-width:640px){main{padding:40px 16px 72px}.card{padding:20px 16px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in"><a href="/" class="wordmark" aria-label="Buckley Digital home"><span class="wm-1">BUCKLEY</span><span class="wm-2">DIGITAL</span></a><small>Client onboarding</small></div></header>
+<main>
+<div id="intro">
+<h1>Let's get your site built.<br><span>About 5 minutes.</span></h1>
+<p class="lede">Tell us about your business, the domain you want and where your best job photos live. We'll take it from there.</p>
+</div>
+
+<form id="onboard" novalidate>
+  <section class="card">
+    <h2>You and your business</h2>
+    <p>So we know who we're building for.</p>
+    <div class="grid">
+      <div class="f"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" placeholder="Full name" required></div>
+      <div class="f"><label for="business">Business name</label><input id="business" name="business" autocomplete="organization" placeholder="As customers know it" required></div>
+      <div class="f"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@business.com.au" required></div>
+      <div class="f"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="04XX XXX XXX" required></div>
+      <div class="f"><label for="abn">ABN</label><input id="abn" name="abn" inputmode="numeric" placeholder="11 digits" required></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Your domain</h2>
+    <p>Your web address, for example smithroofing.com.au. It's always registered in your business name, so it's yours.</p>
+    <div class="grid">
+      <div class="f wide"><span class="lab">Do you have one already?</span>
+        <div class="opts" data-name="domain_choice" role="group" aria-label="Domain"><button type="button" class="opt" data-v="new">I need a new domain</button><button type="button" class="opt" data-v="existing">I already have one</button></div></div>
+      <div class="f wide" data-when="domain_choice=new"><label for="domainWant">What would you like it to be?</label>
+        <div class="inline"><input id="domainWant" placeholder="smithroofing"><select id="domainTld" aria-label="Ending"><option>.com.au</option><option>.au</option><option>.net.au</option><option>.com</option></select></div></div>
+      <div class="f wide" data-when="domain_choice=new"><label for="domain_backup">Second choice, in case it's taken <small>(optional)</small></label><input id="domain_backup" name="domain_backup" placeholder="e.g. smithroofingbrisbane.com.au"></div>
+      <div class="f" data-when="domain_choice=existing"><label for="domain_existing">Your domain</label><input id="domain_existing" name="domain_existing" placeholder="e.g. smithroofing.com.au"></div>
+      <div class="f" data-when="domain_choice=existing"><label for="registrar">Who is it registered with?</label>
+        <select id="registrar" name="registrar"><option value="">Select&hellip;</option><option>GoDaddy</option><option>Crazy Domains</option><option>VentraIP</option><option>Netregistry</option><option>Melbourne IT / Arq</option><option>Namecheap</option><option>Squarespace (was Google Domains)</option><option>Wix</option><option>Hostinger</option><option>My web designer set it up</option><option>Not sure</option><option>Other</option></select></div>
+      <div class="f" data-when="registrar=Other"><label for="registrar_other">Which company?</label><input id="registrar_other" name="registrar_other"></div>
+      <div class="f wide" data-when="domain_choice=existing"><span class="lab">Can you log in to that account?</span>
+        <div class="opts" data-name="registrar_login" role="group" aria-label="Registrar login"><button type="button" class="opt" data-v="yes">Yes</button><button type="button" class="opt" data-v="no">No</button><button type="button" class="opt" data-v="not sure">Not sure</button></div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>What you do</h2>
+    <p>This shapes the pages we build and what you show up for on Google.</p>
+    <div class="grid">
+      <div class="f"><label for="trade">Your trade</label>
+        <select id="trade" name="trade"><option value="">Select&hellip;</option><option>Solar</option><option>Solar + Battery</option><option>Batteries</option><option>Roofing</option><option>Air conditioning</option><option>Kitchens</option><option>Bathrooms</option><option>Painting</option><option>Plumbing</option><option>Electrical</option><option>Landscaping</option><option>Other</option></select></div>
+      <div class="f"><label for="years">Years in business <small>(optional)</small></label><input id="years" name="years" placeholder="e.g. 8"></div>
+      <div class="f wide"><label for="services">The services you want to be found for</label><textarea id="services" name="services" placeholder="e.g. Roof restorations, re-roofs, gutter replacement, leak repairs"></textarea></div>
+      <div class="f wide"><label for="service_area">Where do you work?</label><textarea id="service_area" name="service_area" placeholder="e.g. Brisbane northside, Moreton Bay and Sunshine Coast"></textarea></div>
+      <div class="f"><label for="hours">Business hours <small>(optional)</small></label><input id="hours" name="hours" placeholder="e.g. Mon–Fri 7am–5pm"></div>
+      <div class="f"><label for="licence">Licence or accreditations <small>(optional)</small></label><input id="licence" name="licence" placeholder="e.g. QBCC 1234567"></div>
+      <div class="f wide"><label for="different">What makes you different? <small>(optional)</small></label><textarea id="different" name="different" placeholder="e.g. Family owned, 10-year workmanship warranty, fixed quotes"></textarea></div>
+      <div class="f wide"><label for="website_now">Your website now, if you have one <small>(optional)</small></label><input id="website_now" name="website_now" placeholder="e.g. smithroofing.com.au"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Google and socials</h2>
+    <p>So the site links up with everything you already have.</p>
+    <div class="grid">
+      <div class="f wide"><span class="lab">Do you have a Google Business Profile? <small>(your listing on Google Maps)</small></span>
+        <div class="opts" data-name="gbp" role="group" aria-label="Google Business Profile"><button type="button" class="opt" data-v="yes">Yes</button><button type="button" class="opt" data-v="no">No</button><button type="button" class="opt" data-v="not sure">Not sure</button></div></div>
+      <div class="f wide" data-when="gbp=yes"><label for="gbp_detail">The Google email that manages it, or a link to the listing</label><input id="gbp_detail" name="gbp_detail" placeholder="e.g. smithroofing@gmail.com"></div>
+      <div class="f wide"><span class="lab">Roughly how many past customers could we ask for a review?</span>
+        <div class="opts" data-name="customers" role="group" aria-label="Past customers"><button type="button" class="opt" data-v="none yet">None yet</button><button type="button" class="opt" data-v="1-20">1 to 20</button><button type="button" class="opt" data-v="20-100">20 to 100</button><button type="button" class="opt" data-v="100+">100+</button></div></div>
+      <div class="f"><label for="facebook">Facebook page <small>(optional)</small></label><input id="facebook" name="facebook" placeholder="Link or page name"></div>
+      <div class="f"><label for="instagram">Instagram <small>(optional)</small></label><input id="instagram" name="instagram" placeholder="@handle"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Look and leads</h2>
+    <p>Your brand, your photos and where new enquiries should go.</p>
+    <div class="grid">
+      <div class="f wide"><label for="leads_to">Where should website enquiries go?</label><input id="leads_to" name="leads_to" placeholder="Email and/or mobile" required></div>
+      <div class="f wide"><label for="email_wanted">Email address you want on your domain <small>(optional)</small></label><input id="email_wanted" name="email_wanted" placeholder="e.g. info@ or yourname@"></div>
+      <div class="f wide"><span class="lab">Do you have a logo?</span>
+        <div class="opts" data-name="logo" role="group" aria-label="Logo"><button type="button" class="opt" data-v="yes">Yes</button><button type="button" class="opt" data-v="no">No, make me a simple one</button><button type="button" class="opt" data-v="needs work">Yes, but it needs a refresh</button></div></div>
+      <div class="f"><label for="colours">Brand colours <small>(optional)</small></label><input id="colours" name="colours" placeholder="e.g. navy and orange"></div>
+      <div class="f"><label for="files_link">Link to your logo and job photos <small>(optional)</small></label><input id="files_link" name="files_link" placeholder="Google Drive, Dropbox or OneDrive"></div>
+      <div class="f wide"><label for="notes">Anything else we should know? <small>(optional)</small></label><textarea id="notes" name="notes"></textarea></div>
+    </div>
+  </section>
+
+  <div class="note warn" id="note" role="status"></div>
+  <button class="go" type="submit">Send my details</button>
+</form>
+
+<div class="done" id="done">
+  <h2>Thanks, we've got it.</h2>
+  <p>We'll be in touch within one business day with anything else we need. Feel free to send photos or your logo any time.</p>
+</div>
+</main>
+
+<script>
+(function () {
+  // Where submissions go. Not connected yet: set this to the Resend-backed
+  // endpoint once it exists. While empty, the form refuses to pretend it sent.
+  var ENDPOINT = '';
+
+  var form = document.getElementById('onboard'), note = document.getElementById('note');
+  var picks = {};
+
+  function refresh() {
+    var vals = Object.assign({}, picks, { registrar: form.registrar.value });
+    [].forEach.call(document.querySelectorAll('[data-when]'), function (el) {
+      var p = el.dataset.when.split('='); el.classList.toggle('on', vals[p[0]] === p[1]);
+    });
+  }
+  [].forEach.call(document.querySelectorAll('.opts'), function (g) {
+    g.addEventListener('click', function (e) {
+      var b = e.target.closest('.opt'); if (!b) return;
+      picks[g.dataset.name] = b.dataset.v;
+      [].forEach.call(g.children, function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      refresh();
+    });
+    [].forEach.call(g.children, function (x) { x.setAttribute('aria-pressed', 'false'); });
+  });
+  form.registrar.addEventListener('change', refresh);
+  refresh();
+
+  function show(msg, cls) { note.textContent = msg; note.className = 'note on ' + cls; note.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var missing = [].filter.call(form.querySelectorAll('[required]'), function (el) { return !el.value.trim(); });
+    if (missing.length) { missing[0].focus(); show('Please fill in the required fields first.', 'warn'); return; }
+    if (!picks.domain_choice) { show('Let us know whether you need a new domain or already have one.', 'warn'); return; }
+
+    var data = {};
+    [].forEach.call(form.elements, function (el) { if (el.name && el.value.trim()) data[el.name] = el.value.trim(); });
+    Object.keys(picks).forEach(function (k) { data[k] = picks[k]; });
+    if (picks.domain_choice === 'new' && document.getElementById('domainWant').value.trim()) {
+      data.domain_wanted = document.getElementById('domainWant').value.trim().replace(/\s+/g, '') + document.getElementById('domainTld').value;
+    }
+
+    if (!ENDPOINT) { show('This form isn\'t switched on yet, so nothing has been sent. Please contact us directly for now.', 'warn'); return; }
+
+    var btn = form.querySelector('.go'); btn.disabled = true; btn.textContent = 'Sending…';
+    fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); })
+      .then(function () {
+        form.style.display = 'none'; document.getElementById('intro').style.display = 'none';
+        document.getElementById('done').classList.add('on'); window.scrollTo(0, 0);
+      })
+      .catch(function () { btn.disabled = false; btn.textContent = 'Send my details'; show('Sorry, that didn\'t send. Please try again in a minute.', 'warn'); });
+  });
+})();
+</script>
+</body>
+</html>
