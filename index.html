@@ -5,8 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Buckley Digital | Websites for home improvement businesses</title>
 <meta name="description" content="Websites and custom quote tools for Australian home improvement businesses. Fixed price, from $2k.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gilda+Display&amp;family=Geist:wght@300;400;500;600&amp;display=swap">
 <style>
 body{margin:0;background:#0b0b0a}
 a{color:inherit}
@@ -41,7 +39,6 @@ a{color:inherit}
 .mbar{display:none}
 .menu-btn{display:none}
 @media (max-width:1000px){.hide-md{display:none!important}.menu-btn{display:inline-flex}}
-@media (min-width:1001px){.menu-panel{display:none!important}}
 html,body{overflow-x:clip;max-width:100%}
 @keyframes grain{0%{transform:translate(0,0)}33%{transform:translate(-2%,2%)}66%{transform:translate(2%,-1%)}100%{transform:translate(0,0)}}
 .grain{animation:grain .9s steps(3) infinite}
@@ -326,149 +323,328 @@ html.intro-on header .wordmark{opacity:0}
 @keyframes mq{to{transform:translateX(-50%)}}
 
 @media (prefers-reduced-motion:reduce){.mq-t{animation:none}.w>i{transform:none;transition:none}.rv{opacity:1;transform:none}}
+
+/* =====================================================================
+   THEME: dark editorial. One background, one ink, one loud accent.
+   ===================================================================== */
+@font-face{font-family:Geist;src:url(fonts/geist-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Geist Mono';src:url(fonts/geist-mono-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Instrument Serif';src:url(fonts/instrument-serif-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Instrument Serif';src:url(fonts/instrument-serif-latin-400-italic.woff2) format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'Gilda Display';src:url(fonts/gilda-display-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+:root{--bg:#0a0a09;--bg2:#121110;--ink:#ece8e0;--mute:#8d887f;--dim:#57534d;--line:rgba(236,232,224,.12);--acc:#ff5a1f;--serif:'Instrument Serif',Georgia,serif;--sans:Geist,Inter,system-ui,sans-serif;--mono:'Geist Mono',ui-monospace,monospace;--pad:clamp(16px,2.4vw,32px)}
+body{background:var(--bg)}
+::selection{background:var(--acc);color:#0a0a09}
+.page{position:relative;color:var(--ink);font-family:var(--sans);font-weight:300;background:var(--bg);overflow-x:clip;max-width:100%}
+.grain{opacity:.09!important}
+.lab{font-family:var(--mono);font-size:12px;font-weight:400;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.lab b{color:var(--acc);font-weight:400}
+.ser{font-family:var(--serif);font-weight:400;letter-spacing:-.01em}
+.ital{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+.wrapx{max-width:1520px;margin:0 auto;padding:0 var(--pad)}
+.rule{border:0;border-top:1px dashed var(--line);margin:0}
+.pill{display:inline-flex;align-items:center;gap:12px;padding:16px 26px;border-radius:999px;background:var(--ink);color:#0a0a09;text-decoration:none;font-size:16px;font-weight:500;border:0;cursor:pointer}
+.pill svg{transition:transform .3s ease}
+.pill:hover svg{transform:translateX(4px)}
+.pill.ghost{background:transparent;color:var(--ink);border:1px solid rgba(236,232,224,.3)}
+.ulink{color:var(--ink);text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;padding-bottom:2px;transition:background-size .4s ease}
+.ulink:hover{background-size:0 1px;background-position:100% 100%}
+
+/* header */
+.hd{position:fixed;top:0;left:0;right:0;z-index:40;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:clamp(40px,8vw,140px);padding:14px var(--pad) 26px;color:#ece8e0;background:linear-gradient(180deg,rgba(10,10,9,.92) 0%,rgba(10,10,9,.7) 55%,rgba(10,10,9,0) 100%);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.hd.up{transform:translateY(-100%)}
+.hd nav{display:flex;justify-content:space-between;gap:12px;font-family:var(--serif);font-size:19px}
+.hd nav a{text-decoration:none;position:relative}
+.hd nav a:after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .4s ease}
+.hd nav a:hover:after{transform:scaleX(1);transform-origin:left}
+.hd .wordmark{font-size:22px}
+.hd-r{display:flex;justify-content:space-between;align-items:center}
+@media (max-width:900px){.hd{grid-template-columns:auto 1fr}.hd nav{display:none}.hd .wordmark{justify-self:start}}
+
+/* bottom dock */
+.dock{position:fixed;left:50%;bottom:16px;z-index:45;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:5px;border-radius:14px;background:rgba(18,17,16,.86);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 20px 40px -20px rgba(0,0,0,.8)}
+.dock a,.dock button{display:inline-flex;align-items:center;gap:12px;min-height:46px;padding:0 18px;border:0;border-radius:10px;background:none;color:var(--ink);font:inherit;font-family:var(--serif);font-size:20px;white-space:nowrap;text-decoration:none;cursor:pointer;transition:background .25s ease}
+.dock a:hover,.dock button:hover{background:rgba(236,232,224,.07)}
+.dock .sq{width:14px;height:14px;background:var(--acc);border-radius:2px;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.dock a:hover .sq{transform:rotate(90deg)}
+.dock .bars{display:flex;flex-direction:column;gap:6px;width:22px}
+.dock .bars i{height:1.5px;background:currentColor;transition:transform .3s ease}
+.dock button[aria-expanded="true"] .bars i:first-child{transform:translateY(3.75px) rotate(45deg)}
+.dock button[aria-expanded="true"] .bars i:last-child{transform:translateY(-3.75px) rotate(-45deg)}
+.dock .sep{width:1px;height:26px;background:var(--line)}
+
+/* full screen menu */
+.menu-panel{position:fixed;inset:0;z-index:44;display:flex;flex-direction:column;justify-content:center;padding:100px var(--pad) 120px;background:rgba(10,10,9,.97);backdrop-filter:blur(10px)}
+.menu-panel[hidden]{display:none}
+.menu-panel nav{display:flex;flex-direction:column}
+.menu-panel nav a{display:flex;align-items:baseline;gap:20px;padding:10px 0;border-bottom:1px dashed var(--line);text-decoration:none;font-family:var(--serif);font-size:clamp(44px,8vw,110px);line-height:1;letter-spacing:-.02em;transition:padding .4s ease,color .3s}
+.menu-panel nav a span{font-family:var(--mono);font-size:12px;color:var(--mute);letter-spacing:.04em}
+.menu-panel nav a:hover{padding-left:24px;color:var(--acc)}
+.menu-panel .lab{margin-top:28px}
+
+/* hero */
+.hx{padding-top:84px}
+.giant{display:flex;align-items:flex-end;justify-content:space-between;gap:2vw;margin:0;padding:0 var(--pad);line-height:.8;white-space:nowrap;user-select:none}
+.giant .g1{font-weight:200;font-size:17vw;letter-spacing:-.06em}
+.giant .g2{font-family:var(--serif);font-style:italic;font-weight:400;font-size:11vw;letter-spacing:-.03em;color:var(--mute);padding-bottom:1.2vw}
+.hx-row{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:24px 40px;align-items:end;margin-top:clamp(28px,4vw,56px);padding:0 var(--pad)}
+.hx-row p{margin:0;font-size:clamp(17px,1.4vw,21px);line-height:1.5;color:#cfcac1;max-width:560px;justify-self:center;text-align:center}
+.hx-row .hx-cta{justify-self:end;display:flex;flex-direction:column;align-items:flex-end;gap:14px}
+.svc-bar{display:flex;justify-content:center;margin:clamp(36px,5vw,64px) var(--pad) 0}
+.svc-bar div{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 0;padding:14px 20px;border:1px solid rgba(236,232,224,.22);border-radius:10px;font-family:var(--serif);font-size:clamp(17px,1.5vw,22px)}
+.svc-bar span{padding:0 clamp(14px,2.2vw,34px)}
+.svc-bar span+span:before{content:"·";position:relative;left:calc(-1 * clamp(14px,2.2vw,34px));color:var(--mute)}
+@media (max-width:900px){.giant .g1{font-size:21vw}.giant .g2{display:none}.hx-row{grid-template-columns:1fr}.hx-row p,.hx-row .hx-cta{justify-self:start;text-align:left;align-items:flex-start}}
+
+#top{padding:clamp(40px,5vw,72px) var(--pad) 0}
+.hero{border-radius:6px!important;border:0!important;max-height:none!important;height:calc(100svh - 120px)!important}
+#hero-copy{align-items:flex-start!important;justify-content:flex-end!important;text-align:left!important;padding:clamp(20px,3vw,40px)!important;padding-bottom:84px!important}
+#hero-copy h1{max-width:1100px!important;font-family:var(--serif);font-size:clamp(44px,6.4vw,112px)!important;line-height:.95!important;letter-spacing:-.025em!important}
+#hero-copy h1 em{font-style:italic;color:var(--acc)}
+.hcap div:last-child{font-family:var(--serif);font-size:clamp(30px,3.4vw,52px)!important;letter-spacing:-.01em!important}
+
+/* manifesto */
+.mf{padding:clamp(120px,14vw,220px) var(--pad) clamp(80px,9vw,140px)}
+.mf h2{margin:0 auto;max-width:1500px;font-family:var(--serif);font-weight:400;font-size:clamp(38px,6.2vw,104px);line-height:1.04;letter-spacing:-.02em;text-align:center}
+.mf .ip{display:inline-block;width:2.6em;height:.78em;vertical-align:-.02em;border-radius:999px;background:center/cover no-repeat;transform:rotate(-2deg)}
+.mf .ip.b{width:.95em;transform:none}
+.mf .star{display:inline-block;color:var(--acc);font-family:var(--sans);font-weight:200;transform:translateY(-.05em)}
+.mf u{text-decoration:none;background:linear-gradient(var(--acc),var(--acc)) 0 92%/100% .045em no-repeat}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(64px,8vw,120px);border-top:1px dashed var(--line);border-bottom:1px dashed var(--line)}
+.stats>div{padding:34px var(--pad) 30px 0}
+.stats>div+div{padding-left:var(--pad);border-left:1px dashed var(--line)}
+.stats .num{font-weight:200;font-size:clamp(48px,5.4vw,92px);letter-spacing:-.05em;line-height:.95}
+.stats .lab{margin-top:14px}
+@media (max-width:760px){.stats{grid-template-columns:1fr}.stats>div+div{padding-left:0;border-left:0;border-top:1px dashed var(--line)}}
+
+/* section heads */
+.sh{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:24px;padding:0 var(--pad) clamp(36px,4vw,56px);border-bottom:1px dashed var(--line)}
+.sh h2{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(52px,8.4vw,150px);line-height:.9;letter-spacing:-.025em;text-align:center}
+.sh h2 em{font-style:italic;color:var(--mute)}
+.sh .lab:last-child{text-align:right}
+@media (max-width:760px){.sh{grid-template-columns:1fr}.sh h2{text-align:left}.sh .lab:last-child{text-align:left}}
+
+/* work list */
+.wk{padding:clamp(100px,11vw,180px) 0 0}
+.wk-list{list-style:none;margin:0;padding:0}
+.wk-row{position:relative;display:grid;grid-template-columns:90px 1fr auto;align-items:center;gap:24px;padding:clamp(22px,2.6vw,38px) var(--pad);border-bottom:1px dashed var(--line);text-decoration:none;color:var(--ink);overflow:hidden}
+.wk-row:before{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleY(0);transform-origin:bottom;transition:transform .55s cubic-bezier(.7,0,.2,1);z-index:0}
+.wk-row>*{position:relative;z-index:1;transition:color .4s ease}
+.wk-name{font-family:var(--serif);font-size:clamp(44px,6.6vw,118px);line-height:1;letter-spacing:-.02em}
+.wk-meta{display:flex;align-items:center;gap:22px;text-align:right}
+.wk-meta svg{width:clamp(28px,3vw,46px);height:auto;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.wk-prev{position:fixed;left:0;top:0;z-index:30;width:min(420px,32vw);pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.85) rotate(-3deg);transition:opacity .3s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
+.wk-prev.on{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-3deg)}
+.wk-prev .shot{border-radius:8px;border:0;box-shadow:0 40px 80px -30px rgba(0,0,0,.9)}
+@media (hover:hover) and (pointer:fine){.wk-row:hover:before{transform:scaleY(1);transform-origin:top}.wk-row:hover>*{color:#0a0a09}.wk-row:hover .lab{color:#57534d}.wk-row:hover .wk-meta svg{transform:rotate(-45deg)}.wk-row .shot-inline{display:none}}
+.shot-inline{grid-column:1/-1;margin-top:8px}
+@media (hover:none),(pointer:coarse){.wk-row{grid-template-columns:1fr auto}.wk-row>.lab:first-child{display:none}.wk-prev{display:none}}
+@media (max-width:760px){.wk-meta .lab{display:none}}
+
+/* cloud + marquee */
+.cl{margin-top:clamp(100px,11vw,180px);border-top:1px dashed var(--line)}
+.mq{border-bottom:1px dashed var(--line)!important}
+.mq-t span{font-family:var(--serif)!important;font-weight:400!important;letter-spacing:-.02em!important;font-size:clamp(48px,7vw,120px)!important}
+.mq-t span:nth-child(even){font-style:italic;color:var(--mute)!important}
+.mq-t em{color:var(--acc)!important;font-family:var(--sans);font-size:.3em!important}
+.cloud h2{font-family:var(--serif);font-weight:400!important;font-size:clamp(46px,6.4vw,110px)!important;line-height:.95!important;letter-spacing:-.02em!important}
+.cloud h2 em{font-style:italic;color:var(--acc)}
+.site{border-radius:8px!important}
+
+/* services */
+.sv2{padding:clamp(100px,11vw,180px) 0 0}
+.sv2-row{display:grid;grid-template-columns:90px minmax(0,1.2fr) minmax(0,1fr) 60px;align-items:center;gap:24px;padding:clamp(26px,3vw,44px) var(--pad);border-bottom:1px dashed var(--line);transition:background .4s ease}
+.sv2-row h3{margin:0;font-weight:300;font-size:clamp(34px,4.4vw,76px);letter-spacing:-.045em;line-height:1}
+.sv2-row p{margin:0;font-size:17px;line-height:1.6;color:var(--mute);max-width:460px}
+.sv2-row .arr{justify-self:end;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:background .3s ease,transform .5s cubic-bezier(.2,.8,.2,1)}
+.sv2-row:hover{background:rgba(236,232,224,.03)}
+.sv2-row:hover .arr{background:var(--acc);border-color:var(--acc);transform:rotate(-45deg)}
+.sv2-row:hover h3 .ital{color:var(--acc)}
+@media (max-width:860px){.sv2-row{grid-template-columns:1fr}.sv2-row .arr{display:none}}
+
+/* demos on dark */
+#demo{padding:clamp(100px,11vw,180px) 0 0}
+.rd-wrap{border-top:0!important;padding:clamp(64px,7vw,110px) var(--pad) 0!important;max-width:1520px!important}
+.rd-wrap+.rd-wrap{border-top:1px dashed var(--line)!important;margin-top:clamp(64px,7vw,110px)!important}
+.rd-copy .lab{display:block}
+.rd-copy h3{margin:18px 0 0;font-family:var(--serif);font-weight:400;font-size:clamp(40px,4.4vw,74px);line-height:.98;letter-spacing:-.02em}
+.rd-copy h3 em{font-style:italic;color:var(--mute)}
+.rd-copy p{margin:22px 0 0;max-width:460px;font-size:17px;line-height:1.6;color:#b9b4ab}
+.rd-list{color:#cfcac1!important}
+.rd-list li:before{background:var(--acc)!important;border-radius:1px!important}
+.rd-try{margin:26px 0 0!important;font-family:var(--mono);font-size:12px!important;text-transform:uppercase;letter-spacing:.04em;color:var(--acc)!important}
+.rd,.cc{background:#1a1917!important;box-shadow:0 0 0 1px rgba(236,232,224,.08),0 60px 120px -50px rgba(0,0,0,.9)!important;border-radius:14px!important}
+.rd-stage,.rd-panel,.cc-in,.rd-3d iframe{border-radius:9px!important}
+
+/* lead system on dark */
+#lead-system{padding:clamp(100px,11vw,180px) 0 0}
+.ls-top{display:grid;grid-template-columns:1fr 1fr;gap:24px 80px;align-items:end;padding:clamp(48px,5vw,80px) var(--pad) 0}
+.ls-top p{margin:0;max-width:520px;justify-self:end;font-size:18px;line-height:1.6;color:#b9b4ab}
+@media (max-width:900px){.ls-top{grid-template-columns:1fr}.ls-top p{justify-self:start}}
+.ls-flow{padding:0 var(--pad)}
+.ls-flow span{background:transparent!important;border:1px solid var(--line)!important;color:var(--ink)!important;border-radius:8px!important}
+.ls-flow em{color:var(--acc)!important}
+.ls{max-width:none!important;margin:40px var(--pad) 0!important;background:#121110!important;border:1px solid var(--line);border-radius:14px!important;box-shadow:none!important}
+
+/* process */
+.pr{padding:clamp(100px,11vw,180px) 0 0}
+.pr-grid{display:grid;grid-template-columns:repeat(3,1fr)}
+.pr-step{padding:clamp(32px,3vw,48px) var(--pad) 0;min-height:380px;display:flex;flex-direction:column}
+.pr-step+.pr-step{border-left:1px dashed var(--line)}
+.pr-step .n{font-family:var(--serif);font-style:italic;font-size:clamp(90px,10vw,180px);line-height:.8;color:var(--acc)}
+.pr-step h3{margin:auto 0 0;padding-top:48px;font-weight:300;font-size:clamp(28px,2.6vw,40px);letter-spacing:-.04em}
+.pr-step p{margin:14px 0 0;max-width:380px;font-size:17px;line-height:1.6;color:var(--mute)}
+@media (max-width:860px){.pr-grid{grid-template-columns:1fr}.pr-step{min-height:0;padding-bottom:40px}.pr-step+.pr-step{border-left:0;border-top:1px dashed var(--line)}}
+
+/* faq */
+.fq{padding:clamp(100px,11vw,180px) 0 0}
+.fq-list{max-width:1100px;margin:0 auto;padding:0 var(--pad)}
+.fq-item{border-bottom:1px dashed var(--line)}
+.fq-item button{width:100%;min-height:64px;padding:30px 0;display:flex;justify-content:space-between;align-items:center;gap:24px;background:none;border:0;cursor:pointer;text-align:left;font-family:var(--serif);font-size:clamp(24px,2.6vw,40px);letter-spacing:-.01em;color:var(--ink)}
+.fq-item button:hover{color:var(--acc)}
+.faq-icon{font-family:var(--sans);font-weight:200;font-size:32px}
+.fq-item p{margin:0;padding:0 0 32px;max-width:760px;font-size:18px;line-height:1.7;color:#b9b4ab}
+
+/* final cta + footer */
+.cta{padding:clamp(120px,14vw,220px) var(--pad) 0;text-align:center}
+.cta .big{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(80px,17vw,320px);line-height:.85;letter-spacing:-.04em}
+.cta .big em{font-style:italic;color:var(--acc)}
+.cta p{margin:32px auto 0;max-width:560px;font-size:19px;line-height:1.6;color:#b9b4ab}
+.cta .row{margin-top:40px;display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.ft{margin-top:clamp(120px,12vw,200px);border-top:1px dashed var(--line);padding:56px var(--pad) 0}
+.ft-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;font-size:16px;line-height:1.9}
+.ft-grid a{text-decoration:none}
+.ft-grid a:hover{color:var(--acc)}
+.ft-grid p{margin:12px 0 0;max-width:300px;line-height:1.6;color:var(--mute)}
+.ft-grid .lab{margin-bottom:12px}
+.ft-mark{margin-top:80px;display:flex;justify-content:space-between;align-items:flex-end;font-weight:200;font-size:16.4vw;line-height:.78;letter-spacing:-.06em;white-space:nowrap;color:#1c1b19;user-select:none}
+.ft-mark em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.03em;font-size:.62em}
+.ft-base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:20px 0 110px;border-top:1px dashed var(--line)}
+@media (max-width:860px){.ft-grid{grid-template-columns:1fr 1fr}.ft-mark em{display:none}}
+.mbar{display:none!important}
+
 </style>
 </head>
 <body>
 <div id="intro" aria-hidden="true"><div class="intro-line"><i></i></div><div class="intro-meta"><span>Websites for trades</span><span>Since 2020</span></div></div>
 <div id="intro-mark" class="wordmark" aria-hidden="true"><span class="wm-1"><b style="--n:0">B</b><b style="--n:1">U</b><b style="--n:2">C</b><b style="--n:3">K</b><b style="--n:4">L</b><b style="--n:5">E</b><b style="--n:6">Y</b></span><span class="wm-2">DIGITAL</span></div>
 <script>(function(){var seen=false;try{seen=!!sessionStorage.getItem('bd-intro')}catch(e){}if(seen||window.matchMedia('(prefers-reduced-motion: reduce)').matches){var a=document.getElementById('intro'),b=document.getElementById('intro-mark');if(a)a.remove();if(b)b.remove()}else document.documentElement.classList.add('intro-on')})();</script>
-<div style="position: relative; color: #ede9e1; font-family: Geist, Inter, system-ui, sans-serif; font-weight: 300; background: #0b0b0a; overflow-x: clip; max-width: 100%">
+<div class="page">
 
-<svg class="grain" aria-hidden="true" style="position: fixed; inset: -10%; width: 120%; height: 120%; pointer-events: none; opacity: .06; z-index: 50">
+<svg class="grain" aria-hidden="true" style="position: fixed; inset: -10%; width: 120%; height: 120%; pointer-events: none; z-index: 50">
 <filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" stitchTiles="stitch"></feTurbulence></filter>
 <rect width="100%" height="100%" filter="url(#n)"></rect>
 </svg>
 
 <!-- HEADER -->
-<header style="position: sticky; top: 0; z-index: 40; background: rgba(11,11,10,.82); backdrop-filter: blur(12px)">
-<div style="max-width: 1360px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<header class="hd">
+<nav aria-label="Main"><a href="#work">Work</a><a href="#services">Services</a><a href="#demo">Demos</a></nav>
 <a href="#top" class="wordmark" aria-label="Buckley Digital, back to top" style="text-decoration: none"><span class="wm-1">BUCKLEY</span><span class="wm-2">DIGITAL</span></a>
-<nav aria-label="Main" class="hide-md" style="display: flex; gap: 6px; padding: 6px; border: 1px solid rgba(237,233,225,.12); border-radius: 999px; font-size: 15px; font-weight: 400">
-<a href="#work" style="padding: 8px 16px; text-decoration: none">Work</a>
-<a href="#services" style="padding: 8px 16px; text-decoration: none">Services</a>
-<a href="#demo" style="padding: 8px 16px; text-decoration: none">Demo</a>
-<a href="#process" style="padding: 8px 16px; text-decoration: none">Process</a>
-<a href="#faq" style="padding: 8px 16px; text-decoration: none">FAQ</a>
-</nav>
-<div style="display: flex; align-items: center; gap: 10px; flex-shrink: 0">
-<a class="btn hide-sm" href="#book" style="padding: 12px 22px; border-radius: 999px; background: #ede9e1; color: #0b0b0a; text-decoration: none; font-size: 15px; font-weight: 500">Book a call</a>
-<button class="menu-btn" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu" style="min-width: 44px; min-height: 44px; border-radius: 999px; border: 1px solid rgba(237,233,225,.18); background: none; color: #ede9e1; cursor: pointer; align-items: center; justify-content: center; padding: 0"><span aria-hidden="true" style="display: flex; flex-direction: column; gap: 6px; width: 18px"><span style="height: 1.5px; background: currentColor"></span><span style="height: 1.5px; background: currentColor"></span></span></button>
-</div>
-</div>
-<div id="mobile-menu" class="menu-panel" hidden>
-<div style="border-top: 1px solid rgba(237,233,225,.1); padding: 8px 24px 24px">
-<nav aria-label="Mobile" style="display: flex; flex-direction: column">
-<a href="#work" style="padding: 14px 0; border-bottom: 1px solid rgba(237,233,225,.1); text-decoration: none; font-size: 22px; font-weight: 400">Work</a>
-<a href="#services" style="padding: 14px 0; border-bottom: 1px solid rgba(237,233,225,.1); text-decoration: none; font-size: 22px; font-weight: 400">Services</a>
-<a href="#demo" style="padding: 14px 0; border-bottom: 1px solid rgba(237,233,225,.1); text-decoration: none; font-size: 22px; font-weight: 400">Demo</a>
-<a href="#process" style="padding: 14px 0; border-bottom: 1px solid rgba(237,233,225,.1); text-decoration: none; font-size: 22px; font-weight: 400">Process</a>
-<a href="#faq" style="padding: 14px 0; border-bottom: 1px solid rgba(237,233,225,.1); text-decoration: none; font-size: 22px; font-weight: 400">FAQ</a>
-</nav>
-<a href="#book" style="margin-top: 20px; display: flex; min-height: 48px; align-items: center; justify-content: center; border-radius: 999px; background: #ede9e1; color: #0b0b0a; text-decoration: none; font-size: 16px; font-weight: 500">Book a call</a>
-</div>
-</div>
+<nav aria-label="More"><a href="#lead-system">Leads</a><a href="#process">Process</a><a href="#faq">FAQ</a></nav>
 </header>
 
-<!-- HERO: video / scroll toggle -->
-<section id="top" style="padding: 8px 16px 0">
+<!-- DOCK -->
+<div class="dock">
+<a href="#book"><span class="sq" aria-hidden="true"></span>Let's talk</a>
+<span class="sep" aria-hidden="true"></span>
+<button id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu"><span class="bars" aria-hidden="true"><i></i><i></i></span></button>
+</div>
+<div id="mobile-menu" class="menu-panel" hidden>
+<nav aria-label="Site">
+<a href="#work"><span>01</span>Work</a>
+<a href="#services"><span>02</span>Services</a>
+<a href="#demo"><span>03</span>Demos</a>
+<a href="#lead-system"><span>04</span>Leads</a>
+<a href="#process"><span>05</span>Process</a>
+<a href="#faq"><span>06</span>FAQ</a>
+<a href="#book"><span>07</span>Let's talk</a>
+</nav>
+<div class="lab">Websites for Australian trades · Since 2020</div>
+</div>
+
+<!-- HERO -->
+<div class="hx">
+<div class="giant" aria-hidden="true"><span class="g1">BUCKLEY</span><span class="g2">digital</span></div>
+<div class="hx-row">
+<div class="lab"><b>●</b> Websites for trades<br>Brisbane · Sydney · Melbourne</div>
+<p>We design and build websites and custom quote tools for Australian home improvement businesses. Fixed price, from $2k.</p>
+<div class="hx-cta"><a class="pill btn" href="#book">Book a 15-min call <svg aria-hidden="true" width="16" height="12" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 7h16M10 1l6 6-6 6"></path></svg></a><a class="ulink" href="#demo" style="font-family: var(--serif); font-size: 19px">or play with a demo</a></div>
+</div>
+<div class="svc-bar"><div><span>Websites</span><span>Google &amp; Maps</span><span>Quote tools</span><span>Leads &amp; ads</span></div></div>
+</div>
+
+<!-- HERO FILM: video / scroll toggle -->
+<section id="top">
 <div id="hero-track" style="position: relative">
-<div id="hero-pin" style="max-width: 1400px; margin: 0 auto">
-<div class="hero" style="position: relative; height: calc(100vh - 96px); height: calc(100svh - 96px); min-height: 520px; max-height: 900px; border-radius: 24px; overflow: hidden; border: 1px solid rgba(237,233,225,.1); background: #141210 url('hero.jpg') center / cover no-repeat">
+<div id="hero-pin">
+<div class="hero" style="position: relative; height: calc(100svh - 120px); min-height: 520px; overflow: hidden; background: #141210 url('hero.jpg') center / cover no-repeat">
 <video id="hero-video" autoplay muted loop playsinline preload="auto" poster="hero.jpg" aria-label="A dated kitchen stripped back to the frame and rebuilt as a dark stone and timber kitchen" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
 <source src="hero.mp4" type="video/mp4">
 </video>
 <canvas id="film" role="img" aria-label="A dated kitchen stripped back to the frame and rebuilt as a dark stone and timber kitchen, driven by scrolling" style="position: absolute; inset: 0; width: 100%; height: 100%; display: none"></canvas>
-<div id="hero-dim" aria-hidden="true" style="position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, rgba(11,11,10,.62) 0%, rgba(11,11,10,.4) 60%, rgba(11,11,10,.3) 100%)"></div>
-<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(11,11,10,.6) 0%, transparent 35%)"></div>
+<div id="hero-dim" aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10,10,9,.85) 0%, rgba(10,10,9,.2) 55%, rgba(10,10,9,.35) 100%)"></div>
 
-<div id="hero-copy" style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; box-sizing: border-box">
-<h1 style="margin: 0; max-width: 1000px; font-weight: 400; font-size: clamp(40px, 6.6vw, 96px); line-height: 1.02; letter-spacing: -.04em">Websites that win bigger home improvement jobs</h1>
-<p style="margin: 28px 0 0; max-width: 600px; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.6; color: #cfcac1">We design and build websites and custom quote tools for Australian home improvement businesses. Fixed price, from $2k.</p>
-<a class="btn" href="#book" style="margin-top: 40px; display: inline-flex; align-items: center; gap: 14px; padding: 8px 8px 8px 28px; border-radius: 999px; border: 1px solid rgba(237,233,225,.3); background: rgba(11,11,10,.45); text-decoration: none; font-size: 17px; font-weight: 400">Book a 15-min call<span style="width: 40px; height: 40px; border-radius: 50%; background: #ede9e1; display: inline-flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="12" viewBox="0 0 18 14" fill="none" stroke="#0b0b0a" stroke-width="1.6"><path d="M0 7h16M10 1l6 6-6 6"></path></svg></span></a>
+<div id="hero-copy" style="position: absolute; inset: 0; display: flex; flex-direction: column; box-sizing: border-box">
+<h1 style="margin: 0; font-weight: 400">Websites that win bigger home improvement <em>jobs.</em></h1>
 </div>
 
-<div class="hcap" data-in=".12" data-out=".3" style="position: absolute; left: clamp(20px,4vw,48px); bottom: 88px; max-width: 520px; opacity: 0; display: none">
-<div style="font-size: 14px; color: #cfcac1">Back to the frame</div>
-<div style="margin-top: 8px; font-size: clamp(26px, 3vw, 40px); line-height: 1.1; letter-spacing: -.03em">Your process, shown not told.</div>
+<div class="hcap" data-in=".12" data-out=".3" style="position: absolute; left: clamp(20px,3vw,40px); bottom: 84px; max-width: 620px; opacity: 0; display: none">
+<div class="lab">01 · Back to the frame</div>
+<div style="margin-top: 10px; line-height: 1">Your process, shown not told.</div>
 </div>
-<div class="hcap" data-in=".38" data-out=".6" style="position: absolute; left: clamp(20px,4vw,48px); bottom: 88px; max-width: 520px; opacity: 0; display: none">
-<div style="font-size: 14px; color: #cfcac1">The build</div>
-<div style="margin-top: 8px; font-size: clamp(26px, 3vw, 40px); line-height: 1.1; letter-spacing: -.03em">Clients see the finish before they call.</div>
+<div class="hcap" data-in=".38" data-out=".6" style="position: absolute; left: clamp(20px,3vw,40px); bottom: 84px; max-width: 620px; opacity: 0; display: none">
+<div class="lab">02 · The build</div>
+<div style="margin-top: 10px; line-height: 1">Clients see the finish before they call.</div>
 </div>
-<div class="hcap" data-in=".8" data-out="1.01" style="position: absolute; left: clamp(20px,4vw,48px); bottom: 88px; max-width: 560px; opacity: 0; display: none">
-<div style="font-size: 14px; color: #cfcac1">This is what we build</div>
-<div style="margin-top: 8px; font-size: clamp(26px, 3vw, 40px); line-height: 1.1; letter-spacing: -.03em">A website as good as your best job.</div>
-<a class="btn" href="#book" style="margin-top: 20px; display: inline-flex; padding: 12px 22px; border-radius: 999px; background: #ede9e1; color: #0b0b0a; text-decoration: none; font-size: 15px; font-weight: 500">Book a call</a>
+<div class="hcap" data-in=".8" data-out="1.01" style="position: absolute; left: clamp(20px,3vw,40px); bottom: 84px; max-width: 660px; opacity: 0; display: none">
+<div class="lab">03 · This is what we build</div>
+<div style="margin-top: 10px; line-height: 1">A website as good as your best job.</div>
+<a class="pill btn" href="#book" style="margin-top: 22px">Book a call</a>
 </div>
 
 <button class="seg seg-l" data-mode="video" aria-pressed="true" aria-label="Show as video"><span class="dot"></span>Video</button>
 <button class="seg seg-r" data-mode="scroll" aria-pressed="false" aria-label="Scroll it yourself"><span class="dot"></span>Scroll it yourself</button>
-<span class="concept" style="position: absolute; right: 24px; bottom: 58px; font-size: 12px; color: rgba(237,233,225,.45)">Concept render</span>
-<div id="hero-bar" style="position: absolute; left: 0; bottom: 0; height: 2px; width: 0; background: #ede9e1; opacity: .7"></div>
+<span class="concept lab" style="position: absolute; right: 24px; bottom: 58px; color: rgba(236,232,224,.45)">Concept render</span>
+<div id="hero-bar" style="position: absolute; left: 0; bottom: 0; height: 2px; width: 0; background: var(--acc)"></div>
 <div id="hero-load" style="position: absolute; inset: 0; display: none; place-items: center; background: rgba(20,18,16,.85); font-size: 14px; color: #cfcac1">Loading</div>
 </div>
 </div>
 </div>
 </section>
 
+<!-- MANIFESTO -->
+<section class="mf">
+<h2>We turn your best jobs <span class="ip" style="background-image: url(images/tiles/kitchen.webp)" aria-hidden="true"></span> into websites <span class="star" aria-hidden="true">✳</span> that win the <u>next one</u>. Kitchens, <span class="ip b" style="background-image: url(images/tiles/bathroom.webp)" aria-hidden="true"></span> bathrooms, roofs, solar <span class="ital">and everything in between.</span></h2>
+<div class="stats">
+<div><div class="num" data-count="2020" data-from="1990">Since 2020</div><div class="lab">helping trades win more work</div></div>
+<div><div class="num">1 team</div><div class="lab">from design to launch</div></div>
+<div><div class="num" data-count="100">100% yours</div><div class="lab">your site, domain and content</div></div>
+</div>
+</section>
+
 <!-- WORK -->
-<section id="work" class="sec" style="margin-top: 96px; padding: 140px 24px 100px; background: #ebe8e2; color: #0b0b0a">
-<div style="max-width: 1360px; margin: 0 auto">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px">
-<h2 style="margin: 0; font-weight: 400; font-size: clamp(40px, 5vw, 72px); letter-spacing: -.04em; line-height: 1">Featured work</h2>
-<a href="#work" style="font-size: 16px; color: #3d3a35; text-decoration: none">All projects →</a>
-</div>
-<div style="margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 20px">
-<a class="lift" data-cursor="Visit ↗" href="https://oztechbathrooms.com.au" target="_blank" rel="noopener" style="text-decoration: none; display: block">
-<div class="shot"><img src="images/work-oz-full.webp" alt="Oztech Bathrooms website homepage" width="800" height="3333" loading="lazy" decoding="async"></div>
-<div style="margin-top: 18px; display: flex; justify-content: space-between; gap: 12px; align-items: baseline">
-<span style="font-size: 20px; font-weight: 400">Oztech Bathrooms</span>
-<span style="font-size: 15px; color: #0b0b0a">Visit site →</span>
-</div>
-<div style="margin-top: 4px; font-size: 15px; color: #5e5a53">Bathroom renovations, Sydney</div>
+<section id="work" class="wk">
+<div class="sh"><span class="lab"><b>01</b> / Selected work</span><h2>Featured <em>work</em></h2><span class="lab">Live sites · tap to visit</span></div>
+<div class="wk-list">
+<a class="wk-row" data-cursor="Visit ↗" href="https://oztechbathrooms.com.au" target="_blank" rel="noopener">
+<span class="lab">(01)</span><span class="wk-name">Oztech Bathrooms</span><span class="wk-meta"><span class="lab">Bathroom renovations<br>Sydney</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 12h19M14 5l7 7-7 7"/></svg></span>
+<div class="shot shot-inline"><img src="images/work-oz-full.webp" alt="Oztech Bathrooms website homepage" width="800" height="3333" loading="lazy" decoding="async"></div>
 </a>
-<a class="lift" data-cursor="Visit ↗" href="https://www.stanleyspainting.com.au" target="_blank" rel="noopener" style="text-decoration: none; display: block">
-<div class="shot"><img src="images/work-sps-full.webp" alt="Stanley's Painting Services website homepage" width="800" height="2186" loading="lazy" decoding="async"></div>
-<div style="margin-top: 18px; display: flex; justify-content: space-between; gap: 12px; align-items: baseline">
-<span style="font-size: 20px; font-weight: 400">Stanley's Painting</span>
-<span style="font-size: 15px; color: #0b0b0a">Visit site →</span>
-</div>
-<div style="margin-top: 4px; font-size: 15px; color: #5e5a53">House painting, Gold Coast</div>
+<a class="wk-row" data-cursor="Visit ↗" href="https://www.stanleyspainting.com.au" target="_blank" rel="noopener">
+<span class="lab">(02)</span><span class="wk-name">Stanley's Painting</span><span class="wk-meta"><span class="lab">House painting<br>Gold Coast</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 12h19M14 5l7 7-7 7"/></svg></span>
+<div class="shot shot-inline"><img src="images/work-sps-full.webp" alt="Stanley's Painting Services website homepage" width="800" height="2186" loading="lazy" decoding="async"></div>
 </a>
-<a class="lift" data-cursor="Visit ↗" href="https://quoteleads.com.au" target="_blank" rel="noopener" style="text-decoration: none; display: block">
-<div class="shot"><img src="images/work-ql-full.webp" alt="QuoteLeads website homepage" width="800" height="3333" loading="lazy" decoding="async"></div>
-<div style="margin-top: 18px; display: flex; justify-content: space-between; gap: 12px; align-items: baseline">
-<span style="font-size: 20px; font-weight: 400">QuoteLeads</span>
-<span style="font-size: 15px; color: #0b0b0a">Visit site →</span>
-</div>
-<div style="margin-top: 4px; font-size: 15px; color: #5e5a53">Lead generation for trades, Australia</div>
+<a class="wk-row" data-cursor="Visit ↗" href="https://quoteleads.com.au" target="_blank" rel="noopener">
+<span class="lab">(03)</span><span class="wk-name">QuoteLeads</span><span class="wk-meta"><span class="lab">Lead generation for trades<br>Australia</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 12h19M14 5l7 7-7 7"/></svg></span>
+<div class="shot shot-inline"><img src="images/work-ql-full.webp" alt="QuoteLeads website homepage" width="800" height="3333" loading="lazy" decoding="async"></div>
 </a>
-
 </div>
-</div>
+<div class="wk-prev" id="wk-prev" aria-hidden="true"><div class="shot"><img alt="" width="800" height="3333"></div></div>
 </section>
 
-<!-- NUMBERS -->
-<section style="padding: 0 24px 140px; background: #ebe8e2; color: #0b0b0a">
-<div style="max-width: 1360px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); border-top: 1px solid rgba(11,11,10,.12); border-bottom: 1px solid rgba(11,11,10,.12)">
-<div style="padding: 48px 24px 48px 0">
-<div style="font-weight: 300; font-size: clamp(48px, 5vw, 72px); letter-spacing: -.04em; line-height: 1" data-count="2020" data-from="1990">Since 2020</div>
-<div style="margin-top: 12px; font-size: 16px; color: #5e5a53">helping trades win more work</div>
-</div>
-<div style="padding: 48px 24px 48px 0">
-<div style="font-weight: 300; font-size: clamp(48px, 5vw, 72px); letter-spacing: -.04em; line-height: 1">1 team</div>
-<div style="margin-top: 12px; font-size: 16px; color: #5e5a53">from design to launch</div>
-</div>
-<div style="padding: 48px 24px 48px 0">
-<div style="font-weight: 300; font-size: clamp(48px, 5vw, 72px); letter-spacing: -.04em; line-height: 1" data-count="100">100% yours</div>
-<div style="margin-top: 12px; font-size: 16px; color: #5e5a53">your site, domain and content</div>
-</div>
+<!-- CLOUD (marquee + concept tiles) -->
+<section class="cl">
 
-</div>
-</section>
-
-<!-- CLOUD (dark) -->
-<section style="background: #0b0b0a; color: #ede9e1">
 <div class="mq" aria-hidden="true"><div class="mq-t"><span>Kitchens<em>✦</em></span><span>Bathrooms<em>✦</em></span><span>Roofing<em>✦</em></span><span>Solar<em>✦</em></span><span>Painting<em>✦</em></span><span>Air con<em>✦</em></span><span>Ensuites<em>✦</em></span><span>Driveways<em>✦</em></span><span>New homes<em>✦</em></span><span>Renovations<em>✦</em></span><span>Kitchens<em>✦</em></span><span>Bathrooms<em>✦</em></span><span>Roofing<em>✦</em></span><span>Solar<em>✦</em></span><span>Painting<em>✦</em></span><span>Air con<em>✦</em></span><span>Ensuites<em>✦</em></span><span>Driveways<em>✦</em></span><span>New homes<em>✦</em></span><span>Renovations<em>✦</em></span></div></div>
 <div class="cloud" style="position: relative; max-width: 1400px; margin: 0 auto; min-height: 880px; display: flex; align-items: center; justify-content: center; padding: 120px 24px; box-sizing: border-box">
 <div aria-hidden="true">
@@ -500,57 +676,40 @@ html.intro-on header .wordmark{opacity:0}
 <div class="site-shot" style="--img: url(images/tiles/home.webp)"><div class="site-nav"><span class="site-logo">YOUR BUILDING CO.</span></div><div class="site-copy"><small>New homes · Brisbane</small><strong>Homes that lift the street</strong><em>Get a quote</em></div></div>
 </div>
 </div>
-<div style="position: relative; text-align: center; max-width: 760px">
-<h2 style="margin: 0; font-weight: 400; font-size: clamp(40px, 5.6vw, 84px); letter-spacing: -.04em; line-height: 1.02">Your best work, finally online</h2>
-<p style="margin: 24px auto 0; max-width: 520px; font-size: 18px; line-height: 1.6; color: #cfcac1">Kitchens, bathrooms, roofs, solar, painting and air con. We turn your best jobs into a website that does them justice.</p>
-<a class="btn" href="#book" style="margin-top: 36px; display: inline-flex; padding: 16px 28px; border-radius: 999px; background: #ede9e1; color: #0b0b0a; text-decoration: none; font-size: 16px; font-weight: 400">Book a call</a>
+<div style="position: relative; text-align: center; max-width: 900px">
+<span class="lab"><b>✦</b> Concept sites</span>
+<h2 style="margin: 20px 0 0">Your best work, <em>finally</em> online.</h2>
+<p style="margin: 24px auto 0; max-width: 520px; font-size: 18px; line-height: 1.6; color: #b9b4ab">Kitchens, bathrooms, roofs, solar, painting and air con. We turn your best jobs into a website that does them justice.</p>
+<a class="pill btn" href="#book" style="margin-top: 36px">Book a call <svg aria-hidden="true" width="16" height="12" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 7h16M10 1l6 6-6 6"></path></svg></a>
 </div>
-<span style="position: absolute; right: 24px; bottom: 20px; font-size: 12px; color: rgba(237,233,225,.45)">Concept imagery</span>
+<span class="lab" style="position: absolute; right: 24px; bottom: 20px; color: rgba(236,232,224,.4)">Concept imagery</span>
 </div>
 </section>
 
 <!-- SERVICES -->
-<section id="services" class="sec" style="padding: 140px 24px; background: #ebe8e2; color: #0b0b0a">
-<div style="max-width: 1360px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px 80px">
-<div style="flex: 1 1 340px">
-<h2 style="margin: 0; font-weight: 400; font-size: clamp(40px, 5vw, 72px); letter-spacing: -.04em; line-height: 1">What we do</h2>
-<p style="margin: 24px 0 0; max-width: 400px; font-size: 18px; line-height: 1.6; color: #5e5a53">One team for your website and everything built into it.</p>
-</div>
-<div style="flex: 999 1 560px; min-width: 0; border-top: 1px solid rgba(11,11,10,.12)">
-<div style="display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 32px 0; border-bottom: 1px solid rgba(11,11,10,.12)">
-<span style="flex: 0 0 260px; font-size: 24px; font-weight: 400; letter-spacing: -.02em">Websites</span>
-<span style="flex: 1 1 280px; font-size: 17px; line-height: 1.6; color: #5e5a53">Fast, phone-first sites that show your best work, with quote forms people actually finish.</span>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 32px 0; border-bottom: 1px solid rgba(11,11,10,.12)">
-<span style="flex: 0 0 260px; font-size: 24px; font-weight: 400; letter-spacing: -.02em">Google &amp; Maps</span>
-<span style="flex: 1 1 280px; font-size: 17px; line-height: 1.6; color: #5e5a53">Show up when your suburb searches for your trade, with a page for every service and area you cover.</span>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 32px 0; border-bottom: 1px solid rgba(11,11,10,.12)">
-<span style="flex: 0 0 260px; font-size: 24px; font-weight: 400; letter-spacing: -.02em">Custom quote tools</span>
-<span style="flex: 1 1 280px; font-size: 17px; line-height: 1.6; color: #5e5a53">Cost calculators, colour visualisers and 3D configurators, built on your rates and your jobs.</span>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 32px 0; border-bottom: 1px solid rgba(11,11,10,.12)">
-<span style="flex: 0 0 260px; font-size: 24px; font-weight: 400; letter-spacing: -.02em">Leads &amp; ads</span>
-<span style="flex: 1 1 280px; font-size: 17px; line-height: 1.6; color: #5e5a53">Need leads too? QuoteLeads runs the ads and follow-up, and plugs straight into your new site.</span>
-</div>
-
-</div>
-</div>
+<section id="services" class="sv2">
+<div class="sh"><span class="lab"><b>02</b> / Services</span><h2>What we <em>do</em></h2><span class="lab">One team, start to finish</span></div>
+<div class="sv2-row"><span class="lab">(01)</span><h3>Web<span class="ital">sites</span></h3><p>Fast, phone-first sites that show your best work, with quote forms people actually finish.</p><span class="arr" aria-hidden="true"><svg width="16" height="12" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 7h16M10 1l6 6-6 6"></path></svg></span></div>
+<div class="sv2-row"><span class="lab">(02)</span><h3>Google <span class="ital">&amp; Maps</span></h3><p>Show up when your suburb searches for your trade, with a page for every service and area you cover.</p><span class="arr" aria-hidden="true"><svg width="16" height="12" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 7h16M10 1l6 6-6 6"></path></svg></span></div>
+<div class="sv2-row"><span class="lab">(03)</span><h3>Quote <span class="ital">tools</span></h3><p>Cost calculators, colour visualisers and 3D configurators, built on your rates and your jobs.</p><span class="arr" aria-hidden="true"><svg width="16" height="12" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 7h16M10 1l6 6-6 6"></path></svg></span></div>
+<div class="sv2-row"><span class="lab">(04)</span><h3>Leads <span class="ital">&amp; ads</span></h3><p>Need leads too? QuoteLeads runs the ads and follow-up, and plugs straight into your new site.</p><span class="arr" aria-hidden="true"><svg width="16" height="12" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 7h16M10 1l6 6-6 6"></path></svg></span></div>
 </section>
 
-<!-- CUSTOM BUILDS + compact roof designer demo -->
-<section id="demo" class="sec" style="padding: 0 24px 140px; background: #ebe8e2; color: #0b0b0a">
+<!-- DEMOS -->
+<section id="demo">
+<div class="sh"><span class="lab"><b>03</b> / Custom builds</span><h2>Not a <em>template.</em></h2><span class="lab">Three live demos · have a play</span></div>
+
 <div class="rd-wrap">
 <div class="rd-copy">
-<span style="display: inline-flex; padding: 7px 14px; border: 1px solid rgba(11,11,10,.15); border-radius: 999px; font-size: 13px; font-weight: 400; color: #3d3a35">Custom builds</span>
-<h2 style="margin: 24px 0 0; font-weight: 400; font-size: clamp(34px, 3.6vw, 52px); letter-spacing: -.04em; line-height: 1.04">Not a template.<br><span style="color: #9a958c">Built for your trade.</span></h2>
-<p style="margin: 22px 0 0; max-width: 440px; font-size: 17px; line-height: 1.6; color: #5e5a53">Colour pickers on real photos, instant prices from your own rate card, quote forms people actually want to finish. If your customers need to see it before they call, we can build it.</p>
+<span class="lab"><b>A</b> — Colour visualiser</span>
+<h3>Built for <em>your trade.</em></h3>
+<p>Colour pickers on real photos, instant prices from your own rate card, quote forms people actually want to finish. If your customers need to see it before they call, we can build it.</p>
 <ul class="rd-list">
 <li>Live colour and material pickers</li>
 <li>Instant fixed prices from your rates</li>
 <li>Every choice lands in the lead</li>
 </ul>
-<p style="margin: 24px 0 0; font-size: 14px; color: #9a958c">Have a go with the roof. →</p>
+<p class="rd-try">Have a go with the roof →</p>
 </div>
 
 <div class="rd" id="rd">
@@ -600,32 +759,34 @@ html.intro-on header .wordmark{opacity:0}
 
 <div class="rd-wrap rd-wrap-2">
 <div class="rd-copy">
-<span style="display: inline-flex; padding: 7px 14px; border: 1px solid rgba(11,11,10,.15); border-radius: 999px; font-size: 13px; font-weight: 400; color: #3d3a35">Live 3D</span>
-<h2 style="margin: 24px 0 0; font-weight: 400; font-size: clamp(34px, 3.6vw, 52px); letter-spacing: -.04em; line-height: 1.04">Let them see it<br><span style="color: #9a958c">before it's built.</span></h2>
-<p style="margin: 22px 0 0; max-width: 440px; font-size: 17px; line-height: 1.6; color: #5e5a53">Extensions, pools, decks, carports, whole homes. Customers spin it around, change the finishes and send you the exact build they want, before you've quoted a thing.</p>
+<span class="lab"><b>B</b> — Live 3D</span>
+<h3>Let them see it <em>before it's built.</em></h3>
+<p>Extensions, pools, decks, carports, whole homes. Customers spin it around, change the finishes and send you the exact build they want, before you've quoted a thing.</p>
 <ul class="rd-list">
 <li>Drag to look from any angle</li>
 <li>Swap colours and add-ons live</li>
 <li>Works on any phone, nothing to install</li>
 </ul>
-<p class="rd-spin" style="margin: 24px 0 0; font-size: 14px; color: #9a958c"><span class="hide-md">← </span>Give it a spin.</p>
+<p class="rd-try rd-spin"><span class="hide-md">← </span>Give it a spin</p>
 </div>
 <div class="rd rd-3d">
 <iframe src="house-3d.html?embed" title="Interactive 3D model of a modern Australian home" loading="lazy"></iframe>
 </div>
 </div>
+
 <div class="rd-wrap rd-wrap-3">
 <div class="rd-copy">
-<span style="display: inline-flex; padding: 7px 14px; border: 1px solid rgba(11,11,10,.15); border-radius: 999px; font-size: 13px; font-weight: 400; color: #3d3a35">Instant pricing</span>
-<h2 style="margin: 24px 0 0; font-weight: 400; font-size: clamp(34px, 3.6vw, 52px); letter-spacing: -.04em; line-height: 1.04">Give them a number.<br><span style="color: #9a958c">Get a better lead.</span></h2>
-<p style="margin: 22px 0 0; max-width: 440px; font-size: 17px; line-height: 1.6; color: #5e5a53">A cost calculator built on your own rates. Customers get a ballpark straight away, and you get the size, materials and budget before you pick up the phone.</p>
+<span class="lab"><b>C</b> — Instant pricing</span>
+<h3>Give them a number. <em>Get a better lead.</em></h3>
+<p>A cost calculator built on your own rates. Customers get a ballpark straight away, and you get the size, materials and budget before you pick up the phone.</p>
 <ul class="rd-list">
 <li>Your rates, your ranges</li>
 <li>Ballpark now, exact quote later</li>
 <li>Every input lands in the lead</li>
 </ul>
-<p style="margin: 24px 0 0; font-size: 14px; color: #9a958c">Try a deck. →</p>
+<p class="rd-try">Try a deck →</p>
 </div>
+
 <div class="cc" id="cc">
 <div class="cc-in">
 <div class="cc-top"><b>harbour decks</b><span>cost calculator</span></div>
@@ -658,16 +819,14 @@ html.intro-on header .wordmark{opacity:0}
 </div>
 </section>
 
-<!-- LEAD SYSTEM: survey > alert > CRM > SMS -->
-<section id="lead-system" class="sec" style="padding: 0 24px 140px; background: #ebe8e2; color: #0b0b0a">
-<div style="max-width: 1360px; margin: 0 auto; padding-top: 100px; border-top: 1px solid rgba(11,11,10,.12)">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px 80px">
-<div style="flex: 1 1 520px">
-<span style="display: inline-flex; padding: 7px 14px; border: 1px solid rgba(11,11,10,.15); border-radius: 999px; font-size: 13px; font-weight: 400; color: #3d3a35">Plugs into QuoteLeads</span>
-<h2 style="margin: 24px 0 0; font-weight: 400; font-size: clamp(40px, 5vw, 72px); letter-spacing: -.04em; line-height: 1">Every lead, handled.<br><span style="color: #9a958c">In seconds, not hours.</span></h2>
+<!-- LEAD SYSTEM -->
+<section id="lead-system">
+<div class="sh"><span class="lab"><b>04</b> / Plugs into QuoteLeads</span><h2>Every lead, <em>handled.</em></h2><span class="lab">In seconds, not hours</span></div>
+<div class="ls-top">
+<span class="lab">Survey → alert → CRM → SMS</span>
+<p>Every site we build can qualify leads with a one-tap survey and send them straight to your phone and CRM. Pair it with QuoteLeads for the ads that fill it and an SMS reply in seconds. Fill in the survey and watch it run.</p>
 </div>
-<p style="flex: 1 1 340px; max-width: 440px; margin: 0; font-size: 18px; line-height: 1.6; color: #5e5a53">Every site we build can qualify leads with a one-tap survey and send them straight to your phone and CRM. Pair it with QuoteLeads for the ads that fill it and an SMS reply in seconds. Fill in the survey and watch it run.</p>
-</div>
+
 <div class="ls-flow" aria-label="How a lead flows">
 <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h10M9 12h10M9 19h10M4 5h.01M4 12h.01M4 19h.01"/></svg>Lead survey</span><em>→</em>
 <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/></svg>Instant alert</span><em>→</em>
@@ -706,98 +865,67 @@ html.intro-on header .wordmark{opacity:0}
 </div>
 </div>
 </div>
-</div>
 </section>
 
-
 <!-- PROCESS -->
-<section id="process" style="padding: 140px 24px 120px; background: #ebe8e2; color: #0b0b0a">
-<div style="max-width: 1360px; margin: 0 auto">
-<h2 style="margin: 0; font-weight: 400; font-size: clamp(40px, 5vw, 72px); letter-spacing: -.04em; line-height: 1">How it works</h2>
-<div style="margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 20px">
-<div style="padding: 32px; border-radius: 18px; border: 1px solid rgba(11,11,10,.1)">
-<div style="font-size: 15px; color: #5e5a53">01</div>
-<h3 style="margin: 48px 0 0; font-size: 24px; font-weight: 400; letter-spacing: -.02em">A quick call</h3>
-<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #5e5a53">15 minutes. We look at your site, your Google listing and your local competitors.</p>
-</div>
-<div style="padding: 32px; border-radius: 18px; border: 1px solid rgba(11,11,10,.1)">
-<div style="font-size: 15px; color: #5e5a53">02</div>
-<h3 style="margin: 48px 0 0; font-size: 24px; font-weight: 400; letter-spacing: -.02em">A plan and a fixed price</h3>
-<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #5e5a53">What will actually make a difference, and exactly what it costs. No pressure to go ahead.</p>
-</div>
-<div style="padding: 32px; border-radius: 18px; border: 1px solid rgba(11,11,10,.1)">
-<div style="font-size: 15px; color: #5e5a53">03</div>
-<h3 style="margin: 48px 0 0; font-size: 24px; font-weight: 400; letter-spacing: -.02em">Live and working</h3>
-<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.6; color: #5e5a53">We build, test and launch it. Then it brings in enquiries while you work.</p>
-</div>
-
-</div>
+<section id="process" class="pr">
+<div class="sh"><span class="lab"><b>05</b> / Process</span><h2>How it <em>works</em></h2><span class="lab">Three steps · no lock-in</span></div>
+<div class="pr-grid">
+<div class="pr-step"><span class="n">01</span><h3>A quick call</h3><p>15 minutes. We look at your site, your Google listing and your local competitors.</p></div>
+<div class="pr-step"><span class="n">02</span><h3>A plan and a fixed price</h3><p>What will actually make a difference, and exactly what it costs. No pressure to go ahead.</p></div>
+<div class="pr-step"><span class="n">03</span><h3>Live and working</h3><p>We build, test and launch it. Then it brings in enquiries while you work.</p></div>
 </div>
 </section>
 
 <!-- FAQ -->
-<section id="faq" class="sec" style="padding: 80px 24px 140px; background: #ebe8e2; color: #0b0b0a">
-<div style="max-width: 860px; margin: 0 auto">
-<h2 style="margin: 0; font-weight: 400; font-size: clamp(40px, 5vw, 72px); letter-spacing: -.04em; line-height: 1">Common questions</h2>
-<div style="margin-top: 40px; border-top: 1px solid rgba(11,11,10,.12)">
-<div style="border-bottom: 1px solid rgba(11,11,10,.12)">
-<button class="faq" aria-expanded="true" aria-controls="faq-0" style="width: 100%; min-height: 64px; padding: 24px 0; display: flex; justify-content: space-between; align-items: center; gap: 20px; background: none; border: 0; cursor: pointer; text-align: left; font-family: Geist, Inter, sans-serif; font-size: 19px; font-weight: 400; color: #0b0b0a">How much does it cost?<span aria-hidden="true" class="faq-icon" style="font-size: 24px; font-weight: 300">−</span></button>
-<p id="faq-0"  style="margin: 0; padding: 0 0 26px; font-size: 17px; line-height: 1.7; color: #5e5a53">Websites start from $2,000. If your new site wins you one extra $15,000 job a month, that’s $180,000 a year. After a quick call you get a fixed price in writing. If you want ads and lead follow-up as well, QuoteLeads runs those separately, and only if you want it.</p>
+<section id="faq" class="fq">
+<div class="sh"><span class="lab"><b>06</b> / FAQ</span><h2>Common <em>questions</em></h2><span class="lab">Straight answers</span></div>
+<div class="fq-list">
+<div class="fq-item">
+<button class="faq" aria-expanded="true" aria-controls="faq-0">How much does it cost?<span aria-hidden="true" class="faq-icon">−</span></button>
+<p id="faq-0">Websites start from $2,000. If your new site wins you one extra $15,000 job a month, that’s $180,000 a year. After a quick call you get a fixed price in writing. If you want ads and lead follow-up as well, QuoteLeads runs those separately, and only if you want it.</p>
 </div>
-<div style="border-bottom: 1px solid rgba(11,11,10,.12)">
-<button class="faq" aria-expanded="false" aria-controls="faq-1" style="width: 100%; min-height: 64px; padding: 24px 0; display: flex; justify-content: space-between; align-items: center; gap: 20px; background: none; border: 0; cursor: pointer; text-align: left; font-family: Geist, Inter, sans-serif; font-size: 19px; font-weight: 400; color: #0b0b0a">How long until I see results?<span aria-hidden="true" class="faq-icon" style="font-size: 24px; font-weight: 300">+</span></button>
-<p id="faq-1" hidden style="margin: 0; padding: 0 0 26px; font-size: 17px; line-height: 1.7; color: #5e5a53">Your site goes live in [2 to 4] weeks. Most clients notice more enquiries within [the first month or two], and Google rankings keep building over [3 to 6] months.</p>
+<div class="fq-item">
+<button class="faq" aria-expanded="false" aria-controls="faq-1">How long until I see results?<span aria-hidden="true" class="faq-icon">+</span></button>
+<p id="faq-1" hidden>Your site goes live in [2 to 4] weeks. Most clients notice more enquiries within [the first month or two], and Google rankings keep building over [3 to 6] months.</p>
 </div>
-<div style="border-bottom: 1px solid rgba(11,11,10,.12)">
-<button class="faq" aria-expanded="false" aria-controls="faq-2" style="width: 100%; min-height: 64px; padding: 24px 0; display: flex; justify-content: space-between; align-items: center; gap: 20px; background: none; border: 0; cursor: pointer; text-align: left; font-family: Geist, Inter, sans-serif; font-size: 19px; font-weight: 400; color: #0b0b0a">Am I locked into a contract?<span aria-hidden="true" class="faq-icon" style="font-size: 24px; font-weight: 300">+</span></button>
-<p id="faq-2" hidden style="margin: 0; padding: 0 0 26px; font-size: 17px; line-height: 1.7; color: #5e5a53">[No lock-in contracts. Monthly services can be cancelled with 30 days’ notice.]</p>
+<div class="fq-item">
+<button class="faq" aria-expanded="false" aria-controls="faq-2">Am I locked into a contract?<span aria-hidden="true" class="faq-icon">+</span></button>
+<p id="faq-2" hidden>[No lock-in contracts. Monthly services can be cancelled with 30 days’ notice.]</p>
 </div>
-<div style="border-bottom: 1px solid rgba(11,11,10,.12)">
-<button class="faq" aria-expanded="false" aria-controls="faq-3" style="width: 100%; min-height: 64px; padding: 24px 0; display: flex; justify-content: space-between; align-items: center; gap: 20px; background: none; border: 0; cursor: pointer; text-align: left; font-family: Geist, Inter, sans-serif; font-size: 19px; font-weight: 400; color: #0b0b0a">Do I own the website?<span aria-hidden="true" class="faq-icon" style="font-size: 24px; font-weight: 300">+</span></button>
-<p id="faq-3" hidden style="margin: 0; padding: 0 0 26px; font-size: 17px; line-height: 1.7; color: #5e5a53">Yes. The site, domain and content are yours. If you ever leave, you take it with you.</p>
+<div class="fq-item">
+<button class="faq" aria-expanded="false" aria-controls="faq-3">Do I own the website?<span aria-hidden="true" class="faq-icon">+</span></button>
+<p id="faq-3" hidden>Yes. The site, domain and content are yours. If you ever leave, you take it with you.</p>
 </div>
-<div style="border-bottom: 1px solid rgba(11,11,10,.12)">
-<button class="faq" aria-expanded="false" aria-controls="faq-4" style="width: 100%; min-height: 64px; padding: 24px 0; display: flex; justify-content: space-between; align-items: center; gap: 20px; background: none; border: 0; cursor: pointer; text-align: left; font-family: Geist, Inter, sans-serif; font-size: 19px; font-weight: 400; color: #0b0b0a">I already have a website. Can you fix it?<span aria-hidden="true" class="faq-icon" style="font-size: 24px; font-weight: 300">+</span></button>
-<p id="faq-4" hidden style="margin: 0; padding: 0 0 26px; font-size: 17px; line-height: 1.7; color: #5e5a53">Sometimes a fix is enough, sometimes a rebuild is cheaper in the long run. We’ll tell you honestly on the call.</p>
-</div>
-
+<div class="fq-item">
+<button class="faq" aria-expanded="false" aria-controls="faq-4">I already have a website. Can you fix it?<span aria-hidden="true" class="faq-icon">+</span></button>
+<p id="faq-4" hidden>Sometimes a fix is enough, sometimes a rebuild is cheaper in the long run. We’ll tell you honestly on the call.</p>
 </div>
 </div>
 </section>
 
 <!-- FINAL CTA -->
-<section id="book" style="padding: 120px 16px 0">
-<div style="position: relative; max-width: 1400px; margin: 0 auto; border-radius: 24px; overflow: hidden; border: 1px solid rgba(237,233,225,.1); background: radial-gradient(ellipse at 30% 30%, #5e5448 0%, transparent 50%), linear-gradient(160deg, #23201c, #0b0b0a); padding: 140px 24px; text-align: center">
-<h2 style="margin: 0 auto; max-width: 900px; font-weight: 400; font-size: clamp(40px, 6vw, 88px); letter-spacing: -.04em; line-height: 1.02">Ready for a busier calendar?</h2>
-<p style="margin: 24px auto 0; max-width: 540px; font-size: 18px; line-height: 1.6; color: #cfcac1">Book a 15-minute call. We&#39;ll look at your website and Google listing and tell you where jobs are slipping through. No pressure, no lock-in.</p>
-<div style="margin-top: 40px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 24px">
-<a class="btn" href="mailto:hello@yourdomain.com.au" style="padding: 16px 30px; border-radius: 999px; background: #ede9e1; color: #0b0b0a; text-decoration: none; font-size: 17px; font-weight: 500">Book a call</a>
-</div>
-</div>
+<section id="book" class="cta">
+<span class="lab"><b>07</b> / Ready for a busier calendar?</span>
+<h2 class="big" style="margin-top: 28px">Let's <em>talk.</em></h2>
+<p>Book a 15-minute call. We'll look at your website and Google listing and tell you where jobs are slipping through. No pressure, no lock-in.</p>
+<div class="row"><a class="pill btn" href="mailto:hello@yourdomain.com.au">Book a call <svg aria-hidden="true" width="16" height="12" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M0 7h16M10 1l6 6-6 6"></path></svg></a><a class="pill ghost btn" href="#demo">See the demos</a></div>
 </section>
 
 <!-- FOOTER -->
-<footer id="reviews" style="padding: 0 24px">
-<div style="max-width: 1360px; margin: 0 auto; padding: 96px 0 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 40px; font-size: 16px; line-height: 1.9; font-weight: 300">
-<div>
-<div class="wordmark" role="img" aria-label="Buckley Digital" style="font-size: 30px"><span class="wm-1">BUCKLEY</span><span class="wm-2">DIGITAL</span></div>
-<p style="margin: 12px 0 0; max-width: 260px; line-height: 1.6; color: #9a958c">Websites and marketing for Australian home improvement businesses. Since 2020.</p>
+<footer id="reviews" class="ft">
+<div class="ft-grid">
+<div><div class="wordmark" role="img" aria-label="Buckley Digital" style="font-size: 30px"><span class="wm-1">BUCKLEY</span><span class="wm-2">DIGITAL</span></div><p>Websites and marketing for Australian home improvement businesses. Since 2020.</p></div>
+<div><div class="lab">Contact</div><a href="mailto:hello@yourdomain.com.au" style="display: block">[hello@yourdomain.com.au]</a><a href="#book" style="display: block">Book a call</a></div>
+<div><div class="lab">Service areas</div><div>Brisbane</div><div>Sydney</div><div>Melbourne</div><div style="color: var(--mute)">and Australia-wide</div></div>
+<div><div class="lab">Follow</div><a href="#reviews" style="display: block">Instagram</a><a href="#reviews" style="display: block">Facebook</a><a href="#reviews" style="display: block">LinkedIn</a></div>
 </div>
-<div><h3 style="margin: 0 0 14px; font-size: 14px; font-weight: 400; color: #9a958c">Contact</h3><a href="mailto:hello@yourdomain.com.au" style="display: block; text-decoration: none">[hello@yourdomain.com.au]</a><a href="#book" style="display: block; text-decoration: none">Book a call</a></div>
-<div><h3 style="margin: 0 0 14px; font-size: 14px; font-weight: 400; color: #9a958c">Service areas</h3><div>Brisbane</div><div>Sydney</div><div>Melbourne</div><div style="color: #9a958c">and Australia-wide</div></div>
-<div><h3 style="margin: 0 0 14px; font-size: 14px; font-weight: 400; color: #9a958c">Follow</h3><a href="#reviews" style="display: block; text-decoration: none">Instagram</a><a href="#reviews" style="display: block; text-decoration: none">Facebook</a><a href="#reviews" style="display: block; text-decoration: none">LinkedIn</a></div>
-</div>
-<div style="max-width: 1360px; margin: 0 auto; padding: 24px 0 100px; border-top: 1px solid rgba(237,233,225,.12); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: #7f7a72">
-<span>© 2026 Buckley Digital · ABN [XX XXX XXX XXX]</span><span>[Privacy policy]</span>
-</div>
+<div class="ft-mark" aria-hidden="true"><span>BUCKLEY</span><em>digital</em></div>
+<div class="ft-base lab"><span>© 2026 Buckley Digital · ABN [XX XXX XXX XXX]</span><span>[Privacy policy]</span></div>
 </footer>
 
-<!-- MOBILE CALL BAR -->
-<div class="mbar" style="position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 45; gap: 6px; padding: 6px; border-radius: 999px; background: rgba(21,20,18,.94); border: 1px solid rgba(237,233,225,.14); backdrop-filter: blur(12px)">
-<a href="#book" style="flex: 2; min-height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 999px; background: #ede9e1; color: #0b0b0a; text-decoration: none; font-size: 15px; font-weight: 500">Book a call</a>
 </div>
 
-</div>
 <script>
 (function () {
   var menuBtn = document.getElementById('menu-btn');
@@ -805,7 +933,7 @@ html.intro-on header .wordmark{opacity:0}
   function setMenu(open) { menu.hidden = !open; menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
   menuBtn.addEventListener('click', function () { setMenu(menu.hidden); });
   menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
-  window.addEventListener('resize', function () { if (window.innerWidth > 1000) setMenu(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
 
 
   document.querySelectorAll('button.faq').forEach(function (btn) {
@@ -1498,7 +1626,7 @@ html.intro-on header .wordmark{opacity:0}
   var heroH1 = document.querySelector('#hero-copy h1');
   var heads = [].slice.call(document.querySelectorAll('section h2')).filter(function (h) { return !h.closest('.sv, .rd, .cc, .ls'); });
   var blocks = [];
-  ['#work .lift', '#work + section [style*="padding: 48px"]', '#services [style*="border-bottom"]', '.rd', '.rd-3d', '.cc', '.ls-flow', '.ls', '#process [style*="border-radius: 18px"]', '#faq .faq'].forEach(function (sel) {
+  ['.wk-row', '.stats > div', '.sv2-row', '.rd', '.rd-3d', '.cc', '.ls-flow', '.ls', '.pr-step', '.fq-item'].forEach(function (sel) {
     [].forEach.call(document.querySelectorAll(sel), function (el, i) { if (blocks.indexOf(el) < 0) { el.style.setProperty('--d', i % 4); blocks.push(el); } });
   });
   if (!reduce) {
@@ -1631,6 +1759,39 @@ html.intro-on header .wordmark{opacity:0}
     cur.style.transform = 'translate(' + x + 'px,' + y + 'px)';
     requestAnimationFrame(loop);
   })();
+})();
+
+/* work list: a floating screenshot follows the cursor and scrolls through the site */
+(function () {
+  var prev = document.getElementById('wk-prev');
+  if (!prev || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  var img = prev.querySelector('img'), shot = prev.querySelector('.shot'), mx = 0, my = 0, x = 0, y = 0, on = false;
+  [].forEach.call(document.querySelectorAll('.wk-row'), function (row) {
+    var src = row.querySelector('img');
+    row.addEventListener('pointerenter', function () {
+      img.style.transition = 'none'; img.style.transform = 'translateY(0)';
+      img.src = src.currentSrc || src.src; on = true; prev.classList.add('on');
+      img.onload = function () {
+        var dist = img.offsetHeight - shot.offsetHeight;
+        void img.offsetWidth;
+        if (dist > 0 && on) { img.style.transition = 'transform ' + Math.min(9, Math.max(3, dist / 320)) + 's cubic-bezier(.45,0,.55,1)'; img.style.transform = 'translateY(' + (-dist) + 'px)'; }
+      };
+      if (img.complete) img.onload();
+    });
+    row.addEventListener('pointerleave', function () { on = false; prev.classList.remove('on'); });
+  });
+  document.addEventListener('pointermove', function (e) { mx = e.clientX; my = e.clientY; });
+  (function loop() { x += (mx - x) * 0.14; y += (my - y) * 0.14; prev.style.left = x + 'px'; prev.style.top = y + 'px'; requestAnimationFrame(loop); })();
+})();
+
+/* header hides while scrolling down, comes back on the way up */
+(function () {
+  var hd = document.querySelector('.hd'), last = 0;
+  window.addEventListener('scroll', function () {
+    var y = window.pageYOffset;
+    hd.classList.toggle('up', y > last && y > 300);
+    last = y;
+  }, { passive: true });
 })();
 </script>
 </body>
