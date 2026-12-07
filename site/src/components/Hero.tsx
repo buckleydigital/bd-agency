@@ -1,11 +1,12 @@
-import { motion } from 'motion/react'
+import { motion, useReducedMotion } from 'motion/react'
 import { BOOKING_URL, hero } from '../content'
-import { hoverBtn, Item, Reveal } from '../lib/motion'
+import { easeOut, hoverBtn, Item, Reveal } from '../lib/motion'
 import { QuoteDemo } from './QuoteDemo'
 import { useRef } from 'react'
 
 export function Hero() {
   const replay = useRef<() => void>(() => {})
+  const reduce = useReducedMotion()
   return (
     <section id="top" aria-labelledby="hero-h" className="container-x pb-[72px] pt-[40px] md:pb-[96px] md:pt-[64px] lg:pt-[72px]">
       <Reveal>
@@ -13,7 +14,19 @@ export function Hero() {
           <span className="t-label inline-flex h-7 items-center rounded-full border border-line bg-card px-3">{hero.pill}</span>
         </Item>
         <Item as="h1" className="t-h1 mt-6">
-          <span id="hero-h">{hero.h1[0]}<br className="hidden sm:inline" /> {hero.h1[1]}</span>
+          <span id="hero-h">
+            {hero.h1[0]}<br className="hidden sm:inline" /> {hero.h1[1].replace(hero.underline, '')}
+            <span className="relative inline-block whitespace-nowrap">
+              {hero.underline}
+              <motion.span
+                aria-hidden="true"
+                className="absolute bottom-[-0.02em] left-0 right-[0.3em] h-[0.09em] origin-left rounded-full bg-volt"
+                initial={{ scaleX: reduce ? 1 : 0 }}
+                animate={{ scaleX: 1 }}
+                transition={{ duration: 0.7, ease: easeOut, delay: reduce ? 0 : 0.5 }}
+              />
+            </span>
+          </span>
         </Item>
       </Reveal>
       <div className="mt-8 grid items-start gap-12 min-[1120px]:grid-cols-12">

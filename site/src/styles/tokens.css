@@ -28,8 +28,10 @@
   --ink-3:       light-dark(#8F8C85, #7A7A72);
   --line:        light-dark(#E7E5DF, #242422);
   --line-strong: light-dark(#D6D3CB, #34342F);
-  --won:         light-dark(#1A7F45, #4CC47F);
-  --won-soft:    light-dark(#E5F2EA, #14301F);
+  --won:         light-dark(#007A38, #2CFF82);   /* accent as text: deeper in light mode so it passes AA */
+  --volt:        light-dark(#2CFF82, #2CFF82);   /* electric green fill */
+  --on-volt:     #0B0B0A;
+  --won-soft:    light-dark(#DDFBE9, #0F2F1D);
   --on-ink:      light-dark(#F7F6F2, #0B0B0A);
 
   /* shadow colours: soft in light mode; in dark mode depth comes from a faint top edge plus deeper black */

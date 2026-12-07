@@ -25,9 +25,11 @@ Every colour token has a light and a dark value, written with CSS light-dark() s
 --ink-3:         #8F8C85    #7A7A72   (tertiary / labels)
 --line:          #E7E5DF    #242422   (1px borders)
 --line-strong:   #D6D3CB    #34342F
---won:           #1A7F45    #4CC47F   (job-won green: the ONLY accent. Used for prices, the new-lead dot and confirmation ticks. Nothing decorative.)
---won-soft:      #E5F2EA    #14301F
---on-ink:        #F7F6F2    #0B0B0A   (text on --ink buttons)
+--volt:          #2CFF82    #2CFF82   (electric green: the ONLY accent colour, as a fill. Primary buttons, the wordmark square, the hero underline, the active process rule, text selection. Text on it is always --on-volt.)
+--on-volt:       #0B0B0A    #0B0B0A
+--won:           #007A38    #2CFF82   (the accent as text: prices, the new-lead dot, confirmation ticks. Deeper in light mode so it passes AA; never use --volt for text on light surfaces.)
+--won-soft:      #DDFBE9    #0F2F1D
+--on-ink:        #F7F6F2    #0B0B0A   (text on --ink surfaces)
 Radii: 10px (small), 16px (cards), 24px (large surfaces), 999px (pills).
 Shadows (layered, never one big blur). Built from colour tokens so they work in both themes: in light mode they are soft; in dark mode depth comes from a deeper black plus a faint top edge (inset 0 1px 0 rgba(255,255,240,.05)), never from glows.
   --shadow-sm: inset 0 1px 0 var(--edge), 0 1px 1px var(--sh-1), 0 2px 4px var(--sh-1)
@@ -47,7 +49,7 @@ TYPOGRAPHY
 - Body: Inter 400, 17px, line-height 1.55, --ink-2, letter-spacing -0.005em.
 - Label: Inter 500, 13px, --ink-3.
 - Mono: Geist Mono 400, 12px, tabular numbers, --ink-3. Prices inside the demo: Geist Mono 500, --won.
-- Wordmark: "Buckley Digital" in Inter 600 18px, letter-spacing -0.035em, preceded by a 12px --ink square with 3px radius, 9px gap. No serif, no all-caps, no letter-spaced logotype.
+- Wordmark: "Buckley Digital" in Inter 600 18px, letter-spacing -0.035em, preceded by a 12px --volt square with 3px radius, 9px gap. No serif, no all-caps, no letter-spaced logotype.
 - Australian spelling throughout (colour, organise). Never more than 2 font weights in one component.
 
 MOTION SYSTEM (consistent everywhere)
@@ -60,7 +62,7 @@ MOTION SYSTEM (consistent everywhere)
 - prefers-reduced-motion: no transforms or blur, opacity fades at 150ms, the QuoteDemo shows its finished state (price and lead card visible).
 
 BANNED (do not do any of these)
-Iridescent or oil-slick gradients. Gradient blobs, aurora, glows. Glassmorphism. Grain or noise overlays. Gradient text. Purple or blue accents. Custom cursors. Full-screen intro or loading animations. Infinite marquees. Decorative glyphs (✦ ✳ →→). Emoji. Hard hats, hammers, wrenches or any trade clip-art icons. Stock photos of smiling tradies. Star ratings, invented reviews, invented testimonials, invented stats or fake logo walls. 3D tilted device mockups. Icons inside coloured circles. Copy words: "unlock", "supercharge", "seamless", "elevate", "solutions", "cutting-edge", "leading", "Australia's #1", "AI-powered", "game-changer". Using --won for anything decorative. Centred everything: left-align unless specified.
+Iridescent or oil-slick gradients. Gradient blobs, aurora, glows. Glassmorphism. Grain or noise overlays. Gradient text. Purple or blue accents. Custom cursors. Full-screen intro or loading animations. Infinite marquees. Decorative glyphs (✦ ✳ →→). Emoji. Hard hats, hammers, wrenches or any trade clip-art icons. Stock photos of smiling tradies. Star ratings, invented reviews, invented testimonials, invented stats or fake logo walls. 3D tilted device mockups. Icons inside coloured circles. Copy words: "unlock", "supercharge", "seamless", "elevate", "solutions", "cutting-edge", "leading", "Australia's #1", "AI-powered", "game-changer". Using the accent for anything beyond the uses listed in the tokens. Glows or outer shadows in the accent colour. Centred everything: left-align unless specified.
 
 SECTIONS
 
@@ -68,13 +70,13 @@ SECTIONS
 - Sticky, 64px tall. Background --bg at 80% opacity with backdrop-blur(12px). A 1px --line bottom border fades in after 8px of scroll (200ms).
 - Left: the wordmark.
 - Centre: "Work", "Services", "Process", "Pricing", "FAQ". Inter 500 14px, --ink-2, hover --ink. Smooth-scroll to sections.
-- Right: the theme switch (from 1024px up), then primary button "Book a call" → BOOKING_URL. Height 36px, padding 0 14px, radius 10px, background --ink, text --on-ink 14px 500, inset 0 1px 0 rgba(255,255,255,.12), shadow-sm.
+- Right: the theme switch (from 1024px up), then primary button "Book a call" → BOOKING_URL. Height 36px, padding 0 14px, radius 10px, background --volt, text --on-volt 14px 600, inset 0 1px 0 rgba(255,255,255,.35), inset 0 -1px 0 rgba(0,0,0,.12), shadow-sm. Every primary button uses this style.
 - Mobile: links collapse into a sheet that slides down from the nav with the gentle spring, --card background, 44px rows, with the full-width theme switch at the bottom.
 
 2) HERO (left-aligned, two columns on desktop)
 - Padding-top 72px, bottom 96px. The pill and H1 run full width (so the H1 holds its two lines); below them a grid of copy 5/12 and QuoteDemo 7/12, gap 48px. Stacks under 1120px with the demo below the copy at full width.
 - Above H1: pill "Websites for Australian trades · Since 2020", 28px tall, 1px --line border, --card background, label style.
-- H1: "Websites that win / the next job." Second line on its own line.
+- H1: "Websites that win / the next job." Second line on its own line. "next job." gets a --volt underline (0.09em tall, rounded, just under the baseline, stopping before the full stop) that draws left to right (scaleX 0→1, 700ms, 500ms delay).
 - Subhead (max-width 420px): "We design and build websites and quote tools for kitchens, bathrooms, roofs, solar and everyone in between. Fixed price, from $2,000."
 - Buttons: primary "Book a 15-min call" (44px tall, nav button style); secondary "Try the quote tool", a text button with underline offset 4px, --ink-2, that focuses the QuoteDemo and replays it.
 - Under the buttons, mono: "Fixed price · Live in 2–4 weeks · You own it".
@@ -127,7 +129,7 @@ A coded product window, not an image:
   01 "A quick call": "15 minutes. We look at your site, your Google listing and your local competitors." Card: a coded week calendar with one 15-minute slot being pressed and marked "Booked" with a drawn --won tick.
   02 "A plan and a fixed price": "What will actually make a difference, and exactly what it costs. No pressure to go ahead." Card: a one-page quote document; three line items type in one after another, then a mono total and the label "Fixed price · in writing".
   03 "Live and working": "We build, test and launch it. Then it brings in enquiries while you work." Card: a browser bar whose status chip switches from "Staging" to "Live", followed by a small "New enquiry" notification sliding in with the --won dot.
-- Active step: --ink with a 2px --ink left rule and its number in mono. Inactive steps --ink-3.
+- Active step: --ink with a 2px --volt left rule and its number in mono. Inactive steps --ink-3.
 - Mobile: no sticky behaviour; each step's card sits directly below it.
 
 8) STATEMENT

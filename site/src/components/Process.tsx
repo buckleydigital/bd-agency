@@ -173,7 +173,7 @@ export function Process() {
           <ol ref={stepsRef} className="mt-14 hidden min-[960px]:block">
             {process.steps.map((s, i) => (
               <li key={s.n} className="flex min-h-[44vh] items-start last:min-h-[30vh]">
-                <div className="border-l-2 pl-5 transition-colors duration-300" style={{ borderColor: active === i ? 'var(--ink)' : 'var(--line)' }} aria-current={active === i ? 'step' : undefined}>
+                <div className="border-l-2 pl-5 transition-colors duration-300" style={{ borderColor: active === i ? 'var(--volt)' : 'var(--line)' }} aria-current={active === i ? 'step' : undefined}>
                   <span className="t-mono">{s.n}</span>
                   <h3 className={`t-h3 mt-2 transition-colors duration-300 ${active === i ? '' : '!text-ink-3'}`}>{s.title}</h3>
                   <p className={`mt-2 max-w-[380px] text-[17px] leading-[1.55] transition-colors duration-300 ${active === i ? 'text-ink-2' : 'text-ink-3'}`}>{s.body}</p>
@@ -186,7 +186,7 @@ export function Process() {
           <ol className="mt-10 space-y-14 min-[960px]:hidden">
             {process.steps.map((s, i) => (
               <li key={s.n}>
-                <div className="border-l-2 border-ink pl-5">
+                <div className="border-l-2 border-volt pl-5">
                   <span className="t-mono">{s.n}</span>
                   <h3 className="t-h3 mt-2">{s.title}</h3>
                   <p className="t-body mt-2">{s.body}</p>

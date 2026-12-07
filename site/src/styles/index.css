@@ -12,6 +12,8 @@
   --color-won: var(--won);
   --color-won-soft: var(--won-soft);
   --color-on-ink: var(--on-ink);
+  --color-volt: var(--volt);
+  --color-on-volt: var(--on-volt);
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
   --radius-sm: var(--r-sm);
@@ -34,7 +36,7 @@
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
-  ::selection { background: var(--line-strong); color: var(--ink); }
+  ::selection { background: var(--volt); color: var(--on-volt); }
   :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
   button { cursor: pointer; font: inherit; color: inherit; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -55,13 +57,13 @@
   .t-mono { font-family: var(--font-mono); font-weight: 400; font-size: 12px; letter-spacing: 0; font-variant-numeric: tabular-nums; color: var(--ink-3); }
   .tnum { font-variant-numeric: tabular-nums; }
   .wordmark { display: inline-flex; align-items: center; gap: 9px; font-family: var(--font-sans); font-weight: 600; font-size: 18px; letter-spacing: -0.035em; line-height: 1; color: var(--ink); white-space: nowrap; text-decoration: none; }
-  .wordmark-mark { width: 12px; height: 12px; border-radius: 3px; background: var(--ink); flex: none; }
+  .wordmark-mark { width: 12px; height: 12px; border-radius: 3px; background: var(--volt); flex: none; }
 
   .btn-primary {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    background: var(--ink); color: var(--on-ink); font-size: 14px; font-weight: 500; letter-spacing: -0.01em;
+    background: var(--volt); color: var(--on-volt); font-size: 14px; font-weight: 600; letter-spacing: -0.01em;
     border-radius: var(--r-sm); padding: 0 14px; height: 36px; white-space: nowrap; text-decoration: none;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.12), var(--shadow-sm);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.35), inset 0 -1px 0 rgba(0,0,0,.12), var(--shadow-sm);
   }
   .btn-primary.lg { height: 44px; padding: 0 18px; font-size: 15px; }
   .btn-secondary {

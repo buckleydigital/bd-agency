@@ -17,6 +17,7 @@ export const nav = {
 export const hero = {
   pill: 'Websites for Australian trades · Since 2020',
   h1: ['Websites that win', 'the next job.'],
+  underline: 'next job.',
   sub: 'We design and build websites and quote tools for kitchens, bathrooms, roofs, solar and everyone in between. Fixed price, from $2,000.',
   primary: 'Book a 15-min call',
   secondary: 'Try the quote tool',
