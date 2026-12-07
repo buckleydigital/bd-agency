@@ -7,13 +7,13 @@ Buckley Digital designs and builds websites and custom quote tools for Australia
 
 STACK
 - Vite + React + TypeScript + Tailwind CSS v4 + Motion (motion/react) for animation. No other UI or animation libraries.
-- `npm run build` must output static files in /dist that can be hosted anywhere (no server).
+- The source lives in /site. GitHub Pages serves the repo root with no build step, so `npm run build` (run in /site) writes the static index.html and /assets to the repo root. Commit the build output.
 - Fonts: self-host the files already in /fonts with @font-face and font-display: swap. Preload Inter.
   - "Inter" (variable, font-optical-sizing: auto) for all UI, headlines and body.
   - "Geist Mono" for prices in the demo, timestamps, step numbers and small meta only.
   - "Gilda Display" for the wordmark only.
 - All copy in /src/content.ts, including a single `BOOKING_URL` constant (defaults to `mailto:contact@buckleydigital.com.au` until a real booking link is supplied). All tokens as CSS variables in /src/styles/tokens.css.
-- Move privacy.html, onboarding.html, house-3d.html, /images and /fonts into /public unchanged so their URLs keep working.
+- privacy.html, onboarding.html, house-3d.html, /images and /fonts stay where they are at the repo root, unchanged, so their URLs keep working. Reference them with relative paths (the site may be served from a subpath).
 - Components: Nav, Hero, QuoteDemo, Proof, Work, Services, Process, Statement, Pricing, FAQ, Footer.
 
 DESIGN TOKENS
@@ -66,7 +66,7 @@ SECTIONS
 - Mobile: links collapse into a sheet that slides down from the nav with the gentle spring, --card background, 44px rows.
 
 2) HERO (left-aligned, two columns on desktop)
-- Padding-top 112px, bottom 96px. Grid: copy 5/12, QuoteDemo 7/12, gap 48px. Stacks under 960px with the demo below the copy.
+- Padding-top 72px, bottom 96px. The pill and H1 run full width (so the H1 holds its two lines); below them a grid of copy 5/12 and QuoteDemo 7/12, gap 48px. Stacks under 1120px with the demo below the copy at full width.
 - Above H1: pill "Websites for Australian trades · Since 2020", 28px tall, 1px --line border, --card background, label style.
 - H1: "Websites that win / the next job." Second line on its own line.
 - Subhead (max-width 420px): "We design and build websites and quote tools for kitchens, bathrooms, roofs, solar and everyone in between. Fixed price, from $2,000."
@@ -92,7 +92,7 @@ A coded product window, not an image:
   d) 4.0s: an SMS bubble types itself under the card (--card, 1px --line, radius 16px with a 4px bottom-left corner): "Hi Sarah, it's Dan from Your Bathroom Co. Thanks for the quote request. Are you free for a quick call tomorrow at 10?" Label underneath: "Sent automatically via QuoteLeads · 6s after submit".
   e) 5.4s: a thin footer row inside the window fades in, mono: "Enquiry to reply: 6 seconds."
 - After the choreography the demo is fully interactive: the visitor can change any input, the price updates, and "Get my exact quote" (with any name they type, defaulting to "You") stacks a new lead card on top with a layout animation. Max 3 cards; the oldest collapses away. Nothing leaves the page.
-- Mobile (< 960px): the panes become two tabs, "Customer" and "You", with a sliding pill. The choreography switches tabs automatically at step c. Tap targets ≥ 44px.
+- Phones (< 640px): the panes become two tabs, "Customer" and "You", with a sliding pill. The choreography switches tabs automatically at step c. Tap targets ≥ 44px.
 
 4) PROOF (quiet, honest)
 - Full-width row with 1px --line top and bottom borders, padding 32px 0.
@@ -115,7 +115,7 @@ A coded product window, not an image:
   - Wide card (7 cols) "Quote tools": "Cost calculators, colour visualisers and 3D configurators, built on your rates and your jobs." Contains a working roof colour visualiser: /roof-restoration-bd.png or /roof-golden-bd.png tinted on a canvas using /roof-golden-mask.png (red channel = roof sheeting, green = gutters and fascia). Below it, 6 roof colour swatches (24px squares, radius 6px, 1px --line-strong) and 4 gutter swatches; the selected swatch gets a 2px --ink ring. A small "Hold for before" text button shows the original photo while pressed. Under the visualiser, a text link "Give the 3D house a spin ↗" to /house-3d.html.
   - Tall card (5 cols) "Google & Maps": "Show up when your suburb searches for your trade, with a page for every service and area you cover." Contains a coded, plain local-search list: a search field reading "bathroom renovation paddington", then 4 result rows (business name, suburb, a one-line snippet). The top row is "Your Bathroom Co." and is the only one in --ink; the rest are --ink-3 placeholders. No real competitor names, no star ratings.
   - Half card "Websites": "Fast, phone-first sites that show your best work, with quote forms people actually finish." Contains a small coded phone outline (radius 28px, 1px --line-strong) with grey placeholder blocks that assemble into a page on view (layout animation), then a mono "Loaded in 0.9s" label.
-  - Half card "Leads & ads": "Need leads too? QuoteLeads runs the ads and follow-up, and plugs straight into your new site." Contains a row of four text chips joined by 1px --ink-3 lines that draw in on view (SVG pathLength 0→1): "Survey", "Alert", "CRM", "SMS".
+  - Half card "Leads & ads": "Need leads too? QuoteLeads runs the ads and follow-up, and plugs straight into your new site." Contains a vertical pipeline of four text chips, "Survey", "Alert", "CRM", "SMS", joined by 1px --ink-3 lines that draw in on view (SVG pathLength 0→1), each with a one-line description beside it.
 
 7) PROCESS (sticky scroll, 3 steps)
 - H2 left: "Three steps. No lock-in." Body below it, max-width 440px: "You'll know exactly what you're getting and what it costs before anything is built."

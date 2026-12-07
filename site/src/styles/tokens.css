@@ -1,0 +1,46 @@
+@font-face {
+  font-family: 'Inter';
+  src: url('../../../fonts/inter-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('../../../fonts/geist-mono-latin-400-normal.woff2') format('woff2');
+  font-weight: 400 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Gilda Display';
+  src: url('../../../fonts/gilda-display-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg: #F7F6F2;
+  --card: #FFFFFF;
+  --ink: #121211;
+  --ink-2: #55534E;
+  --ink-3: #8F8C85;
+  --line: #E7E5DF;
+  --line-strong: #D6D3CB;
+  --won: #1A7F45;
+  --won-soft: #E5F2EA;
+
+  --r-sm: 10px;
+  --r-card: 16px;
+  --r-lg: 24px;
+  --r-pill: 999px;
+
+  --shadow-sm: 0 1px 1px rgba(18,18,17,.04), 0 2px 4px rgba(18,18,17,.04);
+  --shadow-md: 0 1px 1px rgba(18,18,17,.03), 0 4px 8px rgba(18,18,17,.04), 0 16px 32px -8px rgba(18,18,17,.08);
+  --shadow-lg: 0 2px 2px rgba(18,18,17,.03), 0 8px 16px rgba(18,18,17,.04), 0 32px 64px -16px rgba(18,18,17,.14);
+
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --font-mark: 'Gilda Display', Georgia, serif;
+}
