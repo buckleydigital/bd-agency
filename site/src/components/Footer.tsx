@@ -1,6 +1,8 @@
 import { motion } from 'motion/react'
 import { BOOKING_URL, footer } from '../content'
 import { hoverBtn, Item, Reveal } from '../lib/motion'
+import { Logo } from './Logo'
+import { ThemeSwitch } from './ThemeSwitch'
 
 export function Footer() {
   return (
@@ -35,9 +37,12 @@ export function Footer() {
           ))}
         </div>
 
-        <div className="mt-16 flex items-center justify-between gap-4 border-t border-line py-6">
-          <span className="wordmark">Buckley Digital</span>
-          <span className="t-label">{footer.copyright}</span>
+        <div className="mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-line py-6">
+          <Logo />
+          <div className="flex items-center gap-5">
+            <span className="t-label">{footer.copyright}</span>
+            <ThemeSwitch />
+          </div>
         </div>
       </div>
     </footer>

@@ -11,26 +11,32 @@ STACK
 - Fonts: self-host the files already in /fonts with @font-face and font-display: swap. Preload Inter.
   - "Inter" (variable, font-optical-sizing: auto) for all UI, headlines and body.
   - "Geist Mono" for prices in the demo, timestamps, step numbers and small meta only.
-  - "Gilda Display" for the wordmark only.
 - All copy in /src/content.ts, including a single `BOOKING_URL` constant (defaults to `mailto:contact@buckleydigital.com.au` until a real booking link is supplied). All tokens as CSS variables in /src/styles/tokens.css.
 - privacy.html, onboarding.html, house-3d.html, /images and /fonts stay where they are at the repo root, unchanged, so their URLs keep working. Reference them with relative paths (the site may be served from a subpath).
 - Components: Nav, Hero, QuoteDemo, Proof, Work, Services, Process, Statement, Pricing, FAQ, Footer.
 
-DESIGN TOKENS
---bg: #F7F6F2          (page background, warm plaster white)
---card: #FFFFFF
---ink: #121211         (primary text)
---ink-2: #55534E       (secondary text)
---ink-3: #8F8C85       (tertiary / labels)
---line: #E7E5DF        (1px borders)
---line-strong: #D6D3CB
---won: #1A7F45         (job-won green: the ONLY accent. Used for prices, the new-lead dot and confirmation ticks. Nothing decorative.)
---won-soft: #E5F2EA
+DESIGN TOKENS (light / dark)
+Every colour token has a light and a dark value, written with CSS light-dark() so components never branch on theme.
+                 light      dark
+--bg:            #F7F6F2    #0B0B0A   (page background: warm plaster white / warm near-black, never pure #000)
+--card:          #FFFFFF    #141413
+--ink:           #121211    #EDEDE8   (primary text, never pure #FFF)
+--ink-2:         #55534E    #A3A39C   (secondary text)
+--ink-3:         #8F8C85    #7A7A72   (tertiary / labels)
+--line:          #E7E5DF    #242422   (1px borders)
+--line-strong:   #D6D3CB    #34342F
+--won:           #1A7F45    #4CC47F   (job-won green: the ONLY accent. Used for prices, the new-lead dot and confirmation ticks. Nothing decorative.)
+--won-soft:      #E5F2EA    #14301F
+--on-ink:        #F7F6F2    #0B0B0A   (text on --ink buttons)
 Radii: 10px (small), 16px (cards), 24px (large surfaces), 999px (pills).
-Shadows (layered, never one big blur):
-  --shadow-sm: 0 1px 1px rgba(18,18,17,.04), 0 2px 4px rgba(18,18,17,.04)
-  --shadow-md: 0 1px 1px rgba(18,18,17,.03), 0 4px 8px rgba(18,18,17,.04), 0 16px 32px -8px rgba(18,18,17,.08)
-  --shadow-lg: 0 2px 2px rgba(18,18,17,.03), 0 8px 16px rgba(18,18,17,.04), 0 32px 64px -16px rgba(18,18,17,.14)
+Shadows (layered, never one big blur). Built from colour tokens so they work in both themes: in light mode they are soft; in dark mode depth comes from a deeper black plus a faint top edge (inset 0 1px 0 rgba(255,255,240,.05)), never from glows.
+  --shadow-sm: inset 0 1px 0 var(--edge), 0 1px 1px var(--sh-1), 0 2px 4px var(--sh-1)
+  --shadow-md: inset 0 1px 0 var(--edge), 0 1px 1px var(--sh-1), 0 4px 8px var(--sh-1), 0 16px 32px -8px var(--sh-2)
+  --shadow-lg: inset 0 1px 0 var(--edge), 0 2px 2px var(--sh-1), 0 8px 16px var(--sh-1), 0 32px 64px -16px var(--sh-3)
+THEME
+- Three modes: Light, Dark and System (follows the OS, the default). System sets no attribute; a saved choice sets data-theme="light" | "dark" on <html>, which pins color-scheme.
+- The choice is stored in localStorage and applied by a tiny inline script in <head> before first paint, so there is never a flash of the wrong theme. Keep <meta name="theme-color"> in step.
+- Control: a segmented switch of three 1.5px-stroke icons (sun, moon, monitor) with a sliding --card pill (layoutId), role="radiogroup", each option labelled. 28px tall in the nav; full width with text labels and 40px+ targets in the mobile sheet.
 Spacing scale: 4, 8, 12, 16, 24, 32, 48, 64, 96, 144.
 Container: max-width 1120px, side padding 24px (mobile 20px).
 
@@ -41,7 +47,7 @@ TYPOGRAPHY
 - Body: Inter 400, 17px, line-height 1.55, --ink-2, letter-spacing -0.005em.
 - Label: Inter 500, 13px, --ink-3.
 - Mono: Geist Mono 400, 12px, tabular numbers, --ink-3. Prices inside the demo: Geist Mono 500, --won.
-- Wordmark: "Buckley Digital" in Gilda Display 20px, letter-spacing -0.01em.
+- Wordmark: "Buckley Digital" in Inter 600 18px, letter-spacing -0.035em, preceded by a 12px --ink square with 3px radius, 9px gap. No serif, no all-caps, no letter-spaced logotype.
 - Australian spelling throughout (colour, organise). Never more than 2 font weights in one component.
 
 MOTION SYSTEM (consistent everywhere)
@@ -62,8 +68,8 @@ SECTIONS
 - Sticky, 64px tall. Background --bg at 80% opacity with backdrop-blur(12px). A 1px --line bottom border fades in after 8px of scroll (200ms).
 - Left: the wordmark.
 - Centre: "Work", "Services", "Process", "Pricing", "FAQ". Inter 500 14px, --ink-2, hover --ink. Smooth-scroll to sections.
-- Right: primary button "Book a call" → BOOKING_URL. Height 36px, padding 0 14px, radius 10px, background --ink, text --bg 14px 500, inset 0 1px 0 rgba(255,255,255,.12), shadow-sm.
-- Mobile: links collapse into a sheet that slides down from the nav with the gentle spring, --card background, 44px rows.
+- Right: the theme switch (from 1024px up), then primary button "Book a call" → BOOKING_URL. Height 36px, padding 0 14px, radius 10px, background --ink, text --on-ink 14px 500, inset 0 1px 0 rgba(255,255,255,.12), shadow-sm.
+- Mobile: links collapse into a sheet that slides down from the nav with the gentle spring, --card background, 44px rows, with the full-width theme switch at the bottom.
 
 2) HERO (left-aligned, two columns on desktop)
 - Padding-top 72px, bottom 96px. The pill and H1 run full width (so the H1 holds its two lines); below them a grid of copy 5/12 and QuoteDemo 7/12, gap 48px. Stacks under 1120px with the demo below the copy at full width.
@@ -152,10 +158,10 @@ A coded product window, not an image:
 11) FOOTER
 - Closing line in H2 style: "Ready for a busier calendar?" with body below: "Book a 15-minute call. We'll look at your website and Google listing and tell you where jobs are slipping through." Primary button "Book a call" beside it on desktop, stacked on mobile.
 - Then a 4-column grid in Inter 14px --ink-2: Contact (contact@buckleydigital.com.au, Book a call), Service areas (Brisbane, Sydney, Melbourne, Australia-wide), Site (Work, Services, Process, FAQ), Legal (Privacy policy → /privacy.html, ABN 83 894 208 171).
-- Bottom bar: the wordmark left, "© 2026 Buckley Digital" right, label style.
+- Bottom bar: the wordmark left; right, "© 2026 Buckley Digital" in label style and the compact theme switch.
 
 RESPONSIVE
-Design and check at 1440, 1024, 768 and 390px. Hero stacks under 960px. Section vertical padding: 144px desktop, 96px tablet, 72px mobile. No horizontal scroll at any width. Tap targets at least 44px. Most visitors are tradies on a phone between jobs: the 390px layout is the primary one, not an afterthought.
+Design and check at 1440, 1024, 768 and 390px, in both light and dark. Hero stacks under 960px. Section vertical padding: 144px desktop, 96px tablet, 72px mobile. No horizontal scroll at any width. Tap targets at least 44px. Most visitors are tradies on a phone between jobs: the 390px layout is the primary one, not an afterthought.
 
 ACCESSIBILITY & QUALITY
 - Semantic landmarks, one H1, logical heading order. Keep the existing <title> "Buckley Digital | Websites for home improvement businesses", a meta description and Open Graph tags.

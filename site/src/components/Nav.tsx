@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { BOOKING_URL, nav } from '../content'
 import { gentle, hoverBtn } from '../lib/motion'
+import { Logo } from './Logo'
+import { ThemeSwitch } from './ThemeSwitch'
 
 export function Nav() {
   const [scrolled, setScrolled] = useState(false)
@@ -25,10 +27,10 @@ export function Nav() {
     <header className="sticky top-0 z-50">
       <div
         className="relative z-10 border-b backdrop-blur-[12px] transition-[border-color] duration-200"
-        style={{ background: 'rgb(247 246 242 / 0.8)', borderColor: scrolled || open ? 'var(--line)' : 'transparent' }}
+        style={{ background: 'color-mix(in srgb, var(--bg) 80%, transparent)', borderColor: scrolled || open ? 'var(--line)' : 'transparent' }}
       >
         <div className="container-x flex h-16 items-center justify-between gap-6">
-          <a href="#top" className="wordmark rounded-[6px]" aria-label="Buckley Digital, back to top">Buckley Digital</a>
+          <Logo href="#top" label="Buckley Digital, back to top" />
           <nav aria-label="Main" className="hidden md:block">
             <ul className="flex items-center gap-7">
               {nav.links.map((l) => (
@@ -38,7 +40,8 @@ export function Nav() {
               ))}
             </ul>
           </nav>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 lg:gap-3">
+            <div className="hidden lg:block"><ThemeSwitch /></div>
             <motion.a href={BOOKING_URL} className="btn-primary" {...hoverBtn}>{nav.cta}</motion.a>
             <button
               type="button"
@@ -74,6 +77,9 @@ export function Nav() {
                 </li>
               ))}
             </ul>
+            <div className="container-x border-t border-line py-4">
+              <ThemeSwitch variant="full" />
+            </div>
           </motion.nav>
         )}
       </AnimatePresence>
