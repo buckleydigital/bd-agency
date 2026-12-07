@@ -160,7 +160,6 @@ export function QuoteDemo({ replayRef }: { replayRef: MutableRefObject<() => voi
   const [timing, setTiming] = useState(-1)
   const [pressed, setPressed] = useState(false)
   const [leads, setLeads] = useState<Lead[]>([])
-  const [smsChars, setSmsChars] = useState(0)
   const [footer, setFooter] = useState(false)
   const [tab, setTab] = useState<Tab>('customer')
   const [thanksName, setThanksName] = useState('')
@@ -193,7 +192,7 @@ export function QuoteDemo({ replayRef }: { replayRef: MutableRefObject<() => voi
     setPhase('thanks')
     later(() => {
       setLeads((ls) => [lead, ...ls].slice(0, 3))
-      setSmsChars(0)
+      later(() => setFooter(true), reduce ? 0 : 900)
       setAnnounce(`New lead from ${lead.name}, ${lead.suburb}. ${lead.job}, ${money(lead.low)} to ${money(lead.high)}.`)
       if (window.matchMedia('(max-width: 639px)').matches) setTab('you')
     }, reduce ? 0 : 450)
@@ -203,31 +202,13 @@ export function QuoteDemo({ replayRef }: { replayRef: MutableRefObject<() => voi
     }, reduce ? 2400 : 2600)
   }, [reduce])
 
-  // SMS types itself under the newest lead.
-  const top = leads[0]
-  const smsText = top ? demo.sms(top.name) : ''
-  useEffect(() => {
-    if (!top) return
-    if (reduce) { setSmsChars(smsText.length); setFooter(true); return }
-    let i = 0
-    let iv = 0
-    const start = window.setTimeout(() => {
-      iv = window.setInterval(() => {
-        i += 2
-        setSmsChars(Math.min(i, smsText.length))
-        if (i >= smsText.length) { clearInterval(iv); later(() => setFooter(true), 500) }
-      }, 22)
-    }, 900)
-    return () => { clearTimeout(start); clearInterval(iv) }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [top?.id, reduce])
 
   const finalState = useCallback(() => {
     const s = demo.script
     setJob(s.job); setSize(s.size); setFinish(s.finish); setPhase('calc')
     const p = priceRange(s.job, s.size, s.finish)
     setLeads([{ id: nextId.current++, name: s.name, suburb: s.suburb, timing: demo.timings[s.timing], job: demo.jobs[s.job].name, size: s.size, finish: demo.finishes[s.finish], ...p, read: true }])
-    setSmsChars(9999); setFooter(true)
+    setFooter(true)
   }, [])
 
   const run = useCallback(async () => {
@@ -238,7 +219,7 @@ export function QuoteDemo({ replayRef }: { replayRef: MutableRefObject<() => voi
     sizeAnim.current?.stop()
     const s = demo.script
     setJob(1); setSize(5); setFinish(0); setPhase('calc'); setName(''); setSuburb(''); setTiming(-1)
-    setLeads([]); setSmsChars(0); setFooter(false); setTab('customer'); setPressed(false)
+    setLeads([]); setFooter(false); setTab('customer'); setPressed(false)
     if (reduce) { finalState(); return }
     const go = async (ms: number) => { await wait(ms); if (t.cancelled) throw 0 }
     try {
@@ -411,15 +392,6 @@ export function QuoteDemo({ replayRef }: { replayRef: MutableRefObject<() => voi
                 className="list-none space-y-2.5"
               >
                 <LeadCard lead={l} compact={i > 0} onRead={() => markRead(l.id)} />
-                {i === 0 && smsChars > 0 && (
-                  <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={gentle}>
-                    <div className="rounded-[16px] rounded-bl-[4px] border border-line bg-card px-3.5 py-2.5 text-[13px] leading-[1.45] text-ink">
-                      <span aria-hidden="true">{smsText.slice(0, smsChars)}</span>
-                      <span className="sr-only">{smsText}</span>
-                    </div>
-                    <p className="t-mono mt-1.5 text-[11px] leading-snug">{demo.smsNote}</p>
-                  </motion.div>
-                )}
               </motion.li>
             ))}
           </AnimatePresence>

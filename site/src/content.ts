@@ -45,9 +45,7 @@ export const demo = {
   empty: 'New enquiries land here.',
   newLead: 'New lead',
   justNow: 'just now',
-  sms: (name: string) => `Hi ${name}, it's Dan from Your Bathroom Co. Thanks for the quote request. Are you free for a quick call tomorrow at 10?`,
-  smsNote: 'Sent automatically via QuoteLeads · 6s after submit',
-  footer: 'Enquiry to reply: 6 seconds.',
+  footer: 'Every answer lands in the lead.',
   tabs: ['Customer', 'You'] as const,
   jobs: [
     // base + per m² by finish. Example rates only.
@@ -73,7 +71,6 @@ export const work = {
   items: [
     { n: '01', name: 'Oztech Bathrooms', trade: 'Bathroom renovations', city: 'Sydney', url: 'https://oztechbathrooms.com.au', host: 'oztechbathrooms.com.au', img: 'images/work-oz-full.webp', w: 800, h: 3333 },
     { n: '02', name: "Stanley's Painting", trade: 'House painting', city: 'Gold Coast', url: 'https://www.stanleyspainting.com.au', host: 'stanleyspainting.com.au', img: 'images/work-sps-full.webp', w: 800, h: 2186 },
-    { n: '03', name: 'QuoteLeads', trade: 'Lead generation for trades', city: 'Australia', url: 'https://quoteleads.com.au', host: 'quoteleads.com.au', img: 'images/work-ql-full.webp', w: 800, h: 3333 },
   ],
   visit: 'Visit site',
 }
@@ -114,13 +111,12 @@ export const services = {
     loaded: 'Loaded in 0.9s',
   },
   leads: {
-    title: 'Leads & ads',
-    body: 'Need leads too? QuoteLeads runs the ads and follow-up, and plugs straight into your new site.',
+    title: 'Lead capture',
+    body: 'Every enquiry qualified before you pick up the phone, then sent straight to you and your CRM.',
     steps: [
       { chip: 'Survey', text: 'One-tap questions qualify the job, budget and timing' },
       { chip: 'Alert', text: 'The full lead lands on your phone the second they submit' },
       { chip: 'CRM', text: 'Every answer saved against the lead, ready to quote' },
-      { chip: 'SMS', text: 'A text goes out in your name within seconds and books the call' },
     ],
   },
 }
@@ -159,13 +155,12 @@ export const pricing = {
       featured: true,
     },
   ],
-  note: 'Need ads and lead follow-up as well? QuoteLeads runs those separately, and only if you want it.',
 }
 
 export const faq = {
   h2: 'Straight answers.',
   items: [
-    { q: 'How much does it cost?', a: "Websites start from $2,000. If your new site wins you one extra $15,000 job a month, that's $180,000 a year. After a quick call you get a fixed price in writing. If you want ads and lead follow-up as well, QuoteLeads runs those separately, and only if you want it." },
+    { q: 'How much does it cost?', a: "Websites start from $2,000. If your new site wins you one extra $15,000 job a month, that's $180,000 a year. After a quick call you get a fixed price in writing." },
     { q: 'How long until I see results?', a: 'Your site goes live in 2 to 4 weeks. Most clients notice more enquiries within the first month or two, and Google rankings keep building over 3 to 6 months.' },
     { q: 'Am I locked into a contract?', a: "No lock-in contracts. Monthly services can be cancelled with 30 days' notice." },
     { q: 'Do I own the website?', a: 'Yes. The site, domain and content are yours. If you ever leave, you take it with you.' },

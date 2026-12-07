@@ -3,7 +3,7 @@
 You are a senior product designer and design engineer who builds Framer-quality marketing sites in code. Rebuild the landing page for "Buckley Digital" exactly as specified. Taste matters more than feature count. When in doubt, remove.
 
 THE CONCEPT (everything serves this)
-Buckley Digital designs and builds websites and custom quote tools for Australian home improvement businesses: kitchens, bathrooms, roofs, solar, painting, air con and everyone in between. Fixed price, from $2,000. The client is a busy tradie who judges a website by one thing: does it bring in jobs. The site's signature idea: the hero shows a job being won, live. A working, coded quote tool for a sample trade business sits on the left of a product window. It prices a bathroom, the "customer" asks for a quote, and on the right the tradie's phone receives the lead and an SMS reply goes out within seconds. No stock photos of tradies, no screenshots: the product is the hero.
+Buckley Digital designs and builds websites and custom quote tools for Australian home improvement businesses: kitchens, bathrooms, roofs, solar, painting, air con and everyone in between. Fixed price, from $2,000. The client is a busy tradie who judges a website by one thing: does it bring in jobs. The site's signature idea: the hero shows a job being won, live. A working, coded quote tool for a sample trade business sits on the left of a product window. It prices a bathroom, the "customer" asks for a quote, and on the right the tradie's phone receives the qualified lead. No stock photos of tradies, no screenshots: the product is the hero.
 
 STACK
 - Vite + React + TypeScript + Tailwind CSS v4 + Motion (motion/react) for animation. No other UI or animation libraries.
@@ -57,7 +57,7 @@ MOTION SYSTEM (consistent everywhere)
 - Hover: buttons scale 1.0→1.02; cards lift y -2 and swap shadow-md → shadow-lg.
 - Press: scale 0.98.
 - No bouncing, no rotation, no infinite loops anywhere except the new-lead dot (opacity 1→0.35, 2s) while a lead is unread.
-- prefers-reduced-motion: no transforms or blur, opacity fades at 150ms, the QuoteDemo shows its finished state (price, lead card and SMS all visible).
+- prefers-reduced-motion: no transforms or blur, opacity fades at 150ms, the QuoteDemo shows its finished state (price and lead card visible).
 
 BANNED (do not do any of these)
 Iridescent or oil-slick gradients. Gradient blobs, aurora, glows. Glassmorphism. Grain or noise overlays. Gradient text. Purple or blue accents. Custom cursors. Full-screen intro or loading animations. Infinite marquees. Decorative glyphs (✦ ✳ →→). Emoji. Hard hats, hammers, wrenches or any trade clip-art icons. Stock photos of smiling tradies. Star ratings, invented reviews, invented testimonials, invented stats or fake logo walls. 3D tilted device mockups. Icons inside coloured circles. Copy words: "unlock", "supercharge", "seamless", "elevate", "solutions", "cutting-edge", "leading", "Australia's #1", "AI-powered", "game-changer". Using --won for anything decorative. Centred everything: left-align unless specified.
@@ -95,8 +95,7 @@ A coded product window, not an image:
   a) 0.6s: Job switches to "Full renovation", the size slider glides from 5 to 8 m², Finish selects "Mid-range". The price rolls up to its value.
   b) 2.2s: the button presses (scale 0.98). The calculator pane crossfades to a two-field form that fills itself: "Sarah", "Paddington", timing "Within 3 months". It submits.
   c) 3.0s: in the right pane a lead card slides in from the top (gentle spring): pulsing --won dot, "New lead" (Inter 600 15px), then "Full renovation · 8 m² · Mid-range", "Paddington · Within 3 months", price range in mono --won, and mono "just now".
-  d) 4.0s: an SMS bubble types itself under the card (--card, 1px --line, radius 16px with a 4px bottom-left corner): "Hi Sarah, it's Dan from Your Bathroom Co. Thanks for the quote request. Are you free for a quick call tomorrow at 10?" Label underneath: "Sent automatically via QuoteLeads · 6s after submit".
-  e) 5.4s: a thin footer row inside the window fades in, mono: "Enquiry to reply: 6 seconds."
+  d) 3.9s: a thin footer row inside the window fades in, mono, with a --won tick: "Every answer lands in the lead."
 - After the choreography the demo is fully interactive: the visitor can change any input, the price updates, and "Get my exact quote" (with any name they type, defaulting to "You") stacks a new lead card on top with a layout animation. Max 3 cards; the oldest collapses away. Nothing leaves the page.
 - Phones (< 640px): the panes become two tabs, "Customer" and "You", with a sliding pill. The choreography switches tabs automatically at step c. Tap targets ≥ 44px.
 
@@ -108,10 +107,9 @@ A coded product window, not an image:
 
 5) WORK
 - H2: "Live sites, not mockups." Label beside it on desktop: "Tap to visit".
-- Three rows separated by 1px --line, each a grid of copy 5/12 and preview 7/12:
+- Two rows separated by 1px --line, each a grid of copy 5/12 and preview 7/12:
   (01) Oztech Bathrooms · Bathroom renovations · Sydney → https://oztechbathrooms.com.au
   (02) Stanley's Painting · House painting · Gold Coast → https://www.stanleyspainting.com.au
-  (03) QuoteLeads · Lead generation for trades · Australia → https://quoteleads.com.au
 - Number in mono, name in H3, trade and city in label style, a "Visit site ↗" text link.
 - Preview: a browser-chrome card (--card, radius 16px, 1px --line, 32px top bar with three 8px --line circles) containing the full-page screenshot from /images/work-*-full.webp. On hover (desktop) or when 60% in view (mobile) the screenshot scrolls top to bottom inside the frame over 6s, ease-in-out, and returns on leave. Card hover lift per the motion system.
 
@@ -121,7 +119,7 @@ A coded product window, not an image:
   - Wide card (7 cols) "Quote tools": "Cost calculators, colour visualisers and 3D configurators, built on your rates and your jobs." Contains a working roof colour visualiser: /roof-restoration-bd.png or /roof-golden-bd.png tinted on a canvas using /roof-golden-mask.png (red channel = roof sheeting, green = gutters and fascia). Below it, 6 roof colour swatches (24px squares, radius 6px, 1px --line-strong) and 4 gutter swatches; the selected swatch gets a 2px --ink ring. A small "Hold for before" text button shows the original photo while pressed. Under the visualiser, a text link "Give the 3D house a spin ↗" to /house-3d.html.
   - Tall card (5 cols) "Google & Maps": "Show up when your suburb searches for your trade, with a page for every service and area you cover." Contains a coded, plain local-search list: a search field reading "bathroom renovation paddington", then 4 result rows (business name, suburb, a one-line snippet). The top row is "Your Bathroom Co." and is the only one in --ink; the rest are --ink-3 placeholders. No real competitor names, no star ratings.
   - Half card "Websites": "Fast, phone-first sites that show your best work, with quote forms people actually finish." Contains a small coded phone outline (radius 28px, 1px --line-strong) with grey placeholder blocks that assemble into a page on view (layout animation), then a mono "Loaded in 0.9s" label.
-  - Half card "Leads & ads": "Need leads too? QuoteLeads runs the ads and follow-up, and plugs straight into your new site." Contains a vertical pipeline of four text chips, "Survey", "Alert", "CRM", "SMS", joined by 1px --ink-3 lines that draw in on view (SVG pathLength 0→1), each with a one-line description beside it.
+  - Half card "Lead capture": "Every enquiry qualified before you pick up the phone, then sent straight to you and your CRM." Contains a vertical pipeline of three text chips, "Survey", "Alert", "CRM", joined by 1px --ink-3 lines that draw in on view (SVG pathLength 0→1), each with a one-line description beside it.
 
 7) PROCESS (sticky scroll, 3 steps)
 - H2 left: "Three steps. No lock-in." Body below it, max-width 440px: "You'll know exactly what you're getting and what it costs before anything is built."
@@ -143,12 +141,11 @@ A coded product window, not an image:
 - Two cards side by side, max-width 760px total, left-aligned with the section.
   Website: "From $2,000" (Inter 600 36px, tabular-nums), "Phone-first site that shows your best work, a page for every service and area, quote forms people finish, and the site, domain and content are yours." Button: secondary (1px --line-strong border, --card background) "Book a call".
   Website + quote tool: "Fixed quote after the call", "Everything in Website, plus a cost calculator, colour visualiser or 3D configurator built on your own rates." Button: primary "Book a call". This card has a 1px --ink border instead of --line and a small label "Where most of the work is". It is not scaled, raised or tinted.
-- Under the cards, body style: "Need ads and lead follow-up as well? QuoteLeads runs those separately, and only if you want it."
 - Feature lists use a 14px check drawn as a 1.5px --ink stroke, no circles. Do not invent any price other than $2,000.
 
 10) FAQ
 - 6 questions in an accordion with 1px --line separators. "+" rotates to "×" with the default spring; answer height animates with layout animations. Use these answers as written:
-  - "How much does it cost?" → "Websites start from $2,000. If your new site wins you one extra $15,000 job a month, that's $180,000 a year. After a quick call you get a fixed price in writing. If you want ads and lead follow-up as well, QuoteLeads runs those separately, and only if you want it."
+  - "How much does it cost?" → "Websites start from $2,000. If your new site wins you one extra $15,000 job a month, that's $180,000 a year. After a quick call you get a fixed price in writing."
   - "How long until I see results?" → "Your site goes live in 2 to 4 weeks. Most clients notice more enquiries within the first month or two, and Google rankings keep building over 3 to 6 months."
   - "Am I locked into a contract?" → "No lock-in contracts. Monthly services can be cancelled with 30 days' notice."
   - "Do I own the website?" → "Yes. The site, domain and content are yours. If you ever leave, you take it with you."
@@ -167,13 +164,13 @@ ACCESSIBILITY & QUALITY
 - Semantic landmarks, one H1, logical heading order. Keep the existing <title> "Buckley Digital | Websites for home improvement businesses", a meta description and Open Graph tags.
 - Every interactive element is keyboard reachable with a visible focus ring: 2px --ink outline, 2px offset, radius matching the element. The demo's slider, segmented controls and chips are real form controls with labels.
 - Contrast passes WCAG AA; --ink-3 only for non-essential labels at 13px+. --won on --card and on --bg must pass AA for the prices.
-- The lead pane is aria-live="polite" and announces each new lead once, not each typed character of the SMS.
+- The lead pane is aria-live="polite" and announces each new lead once.
 - No layout shift: reserve the QuoteDemo's and work previews' heights; images have width and height; screenshots lazy-load below the fold.
 - Lighthouse performance 90+ on mobile. The old hero film (hero.mp4, /frames) is not used on this page; do not load it.
 
 BUILD PROCESS (follow in order)
 1. Set up the project, tokens, self-hosted fonts and motion presets. Move the existing static pages and assets into /public. Build Nav and Hero copy only. Check it at 1440px and 390px.
-2. Build the QuoteDemo with its choreography, live pricing, lead cards, SMS and mobile tabs. This is the page. Do not move on until it is flawless at every width.
+2. Build the QuoteDemo with its choreography, live pricing, lead cards and mobile tabs. This is the page. Do not move on until it is flawless at every width.
 3. Build the remaining sections in order, reusing tokens and motion presets. Do not introduce new colours, radii or shadows.
 4. Run the app, take screenshots at 1440px and 390px of every section, and write a list of the 8 weakest things you can see (spacing inconsistencies, alignment errors, anything that looks templated, like a generic agency site or generic AI output). Fix them all. Repeat this review once more.
 5. Re-read the BANNED list and remove anything that breaks it, especially any gradient, any invented proof, and any --won used for decoration.

@@ -37,9 +37,6 @@ export function Pricing() {
           </Item>
         ))}
       </Reveal>
-      <Reveal className="mt-8 max-w-[560px]">
-        <Item as="p" className="t-body">{pricing.note}</Item>
-      </Reveal>
     </section>
   )
 }
