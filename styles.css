@@ -21,7 +21,7 @@ nav a{text-decoration:none}.links{display:flex;gap:34px}.links a:hover{text-deco
 .logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px;letter-spacing:-.02em;white-space:nowrap}.logo svg{width:54px;height:auto}
 .small{background:var(--green);color:var(--cream);padding:13px 22px;border-radius:99px;font-weight:700;white-space:nowrap}
 .top{text-align:center;padding:clamp(18px,3vh,36px) 20px 0}
-h1{font-size:clamp(56px,7.2vw,104px);line-height:.96;max-width:9em;margin:0 auto}
+h1{font-size:clamp(56px,7.2vw,104px);line-height:1.05;max-width:9em;margin:0 auto}
 .top p{font-size:clamp(18px,1.55vw,22px);line-height:1.45;max-width:29em;margin:20px auto 24px;text-wrap:pretty}
 .btn{display:inline-flex;align-items:center;gap:18px;background:var(--green);color:var(--cream);font-weight:700;font-size:20px;padding:11px 12px 11px 28px;border-radius:99px;text-decoration:none}
 .btn i{width:46px;height:46px;border-radius:50%;background:var(--terra);display:grid;place-items:center;transition:transform .25s}.btn:hover i{transform:translateX(3px)}
