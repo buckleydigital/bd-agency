@@ -1,22 +1,202 @@
 <!doctype html>
 <html lang="en-AU">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Buckley Digital | Websites for home improvement businesses</title>
-    <meta name="description" content="Websites and custom quote tools for Australian home improvement businesses. Fixed price, from $2,000." />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Buckley Digital | Websites that win the next job" />
-    <meta property="og:description" content="Websites and custom quote tools for Australian kitchens, bathrooms, roofs, solar and everyone in between. Fixed price, from $2,000." />
-    <meta property="og:image" content="hero.jpg" />
-    <meta name="theme-color" content="#F7F6F2" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0B0B0A" media="(prefers-color-scheme: dark)" />
-    <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
-    <link rel="preload" as="font" type="font/woff2" crossorigin href="./assets/inter-latin-wght-normal-Dx4kXJAl.woff2" />
-    <script type="module" crossorigin src="./assets/index-Bo_DQKs1.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-B9qsEooz.css">
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buckley Digital | Your own lead system</title>
+<meta name="claude:search" content="Landing page for a lead generation service for Australian home improvement trades. Fluoro pink, bottle green and oversized type, with a house made of pluckable strings. Visitors type their business name to see sample ads, a quote funnel, texts and a lead in their own brand, then compare prices and request a callback.">
+<meta name="description" content="A lead system built in your name, on your accounts. Ads, quote funnel and instant text follow-up for Australian home improvement businesses. From $1,250 + GST, no lock-in.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="A straight line to your next job | Buckley Digital">
+<meta property="og:description" content="Ads, quote funnel and instant text follow-up, built in your name and on your accounts. From $1,250 + GST, no lock-in.">
+<meta property="og:image" content="https://buckleydigital.com.au/assets/og.png">
+<meta name="theme-color" content="#ff4b8c">
+<link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/anybody-latin.woff2">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#top" aria-label="Buckley Digital, back to top"><span class="vial" aria-hidden="true"><i id="bubble"></i></span><span>Buckley Digital</span></a>
+  <nav aria-label="Main">
+    <a href="#system">The system</a><a href="#yours">What you own</a><a href="#steps">How it works</a><a href="#pricing">Pricing</a><a href="#questions">Questions</a>
+  </nav>
+  <a class="btn ink small" href="#callback">Request a callback</a>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <canvas id="house" aria-hidden="true"></canvas>
+  <h1><span class="l1">A <span class="taut">straight</span> line</span> <span class="l2">to your next job.</span></h1>
+  <div class="hero-copy">
+    <p>We build your business its own lead system: the ads, the quote funnel and a text back in seconds. It runs in your name, on your accounts, and it’s yours to keep.</p>
+    <div class="row"><a class="btn ink" href="#callback">Request a callback</a><a class="link" href="#system">Put your name on it</a></div>
+    <p class="facts">From $1,250 + GST. No lock-in. For Australian home improvement businesses.</p>
+  </div>
+  <button class="sound" id="sound" type="button" aria-pressed="false">Pluck the house with sound</button>
+</section>
+
+<section class="system" id="system">
+  <div class="wrap">
+    <h2>Put your name on it.</h2>
+    <p class="lede">Every enquiry comes to you, asking for you. Type your business name and see your own system.</p>
+    <form class="maker" id="maker" autocomplete="off">
+      <div class="namefield"><label for="biz">Your business name</label><input id="biz" name="biz" maxlength="26" placeholder="Your Solar Co" spellcheck="false"></div>
+      <fieldset><legend>Your trade</legend><div class="chips" id="trades"></div></fieldset>
+      <fieldset><legend>Your colour</legend><div class="swatches" id="swatches"></div></fieldset>
+    </form>
+  </div>
+  <div class="line-scroll" id="lineScroll" tabindex="0" aria-label="Your lead system, from ad to lead">
+    <div class="line" id="line">
+      <svg id="lineSvg" aria-hidden="true"><path/></svg>
+
+      <article class="hang"><div class="card ad">
+        <div class="ad-top"><span class="ava" data-initials></span><div><b data-biz></b><small>Sponsored</small></div></div>
+        <p id="adText"></p>
+        <img id="adImg" width="600" height="450" alt="" src="images/tiles/solar.webp">
+        <div class="ad-foot"><b id="adHead"></b><button type="button" id="adBtn">Get quote</button></div>
+      </div><h3>The ad</h3><p>Runs on your own ad account, for your trade and your service area.</p></article>
+
+      <article class="hang"><div class="card funnel">
+        <div class="url" id="url"></div>
+        <div class="f-head"><b data-biz></b></div>
+        <div class="f-body" id="funnel" aria-live="polite"></div>
+      </div><h3>The funnel</h3><p>Your landing page and quiz filter out renters and tyre-kickers. Try it.</p></article>
+
+      <article class="hang"><div class="card sms">
+        <div class="sms-top"><span class="ava" data-initials></span><b data-biz></b></div>
+        <div class="thread" id="thread" aria-live="polite"></div>
+      </div><h3>The text back</h3><p>An AI text goes out in seconds, confirms the job and books your call.</p></article>
+
+      <article class="hang"><div class="card lead" id="lead"></div><h3>The lead</h3><p>Sent to your phone, inbox or CRM. Only ever to you.</p></article>
+    </div>
+  </div>
+  <p class="wrap note">Sample enquiry. Nothing you type here is sent or saved.</p>
+</section>
+
+<section class="yours" id="yours">
+  <div class="wrap">
+    <h2>Leave whenever.<br>Keep the lot.</h2>
+    <div class="yours-row">
+      <p class="lede">Your ad spend goes straight to Meta or Google. Your accounts, ads, funnel and leads sit in your name from day one. Cut us loose and see what’s left.</p>
+      <button class="btn pink" id="cut" type="button" aria-pressed="false">Cut us loose</button>
+    </div>
+  </div>
+  <div class="tags" id="tags">
+    <div class="string"></div>
+    <div class="wrap taglist">
+      <ul class="own" aria-label="Yours to keep"></ul>
+      <ul class="ours" aria-label="Runs while you are with us"></ul>
+    </div>
+  </div>
+  <p class="wrap status" id="cutStatus" aria-live="polite">Pink tags are yours for good. Green tags are what we run while you’re with us.</p>
+</section>
+
+<section class="steps" id="steps">
+  <div class="wrap">
+    <h2>What happens after you say yes.</h2>
+    <ol id="stepList">
+      <li><b>10 minutes</b><div><h3>Tell us about your business</h3><p>A short form: service area, offer, and where you want leads sent. Add your logo and job photos if you have them.</p></div></li>
+      <li><b>A few minutes</b><div><h3>Connect your ad account</h3><p>You give us access through Meta Business Manager. We never ask for your Facebook login, and we’ll guide you if you need an account set up.</p></div></li>
+      <li><b>Automatic</b><div><h3>Your dashboard is ready</h3><p>Leads, pipeline, delivery settings and reports are set up for you. If you use a CRM, we connect it.</p></div></li>
+      <li><b>24–48 hours</b><div><h3>Approve your ads and funnel</h3><p>You get previews of everything within 24–48 hours of finishing the form. Approve it or ask for changes. Nothing runs until you say so.</p></div></li>
+      <li><b>Same day</b><div><h3>Go live</h3><p>Once you approve, your campaign goes live that day.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="pricing" id="pricing">
+  <div class="wrap">
+    <h2>Priced by how many lines you run.</h2>
+    <p class="lede">One line is one campaign: one service, in one area, with one offer. Your first 30 days of management are included in every build.</p>
+    <div class="plans">
+      <article><div class="strings" data-n="1"></div><h3>Standard</h3><p class="price"><small>from</small> $1,250</p><p class="then">one-off build + GST, then from <b>$600/mo</b> + GST</p>
+        <ul><li>1 Meta campaign on your ad account</li><li>Your own landing page and quote quiz</li><li>AI text follow-up and dashboard</li><li>Connected to your CRM, SMS, email and job software</li><li>Won jobs reported back to Meta, so it chases more like them</li></ul>
+        <p class="spend">Ad spend from $50/day, paid by you direct to Meta.</p><a class="btn pink" href="#callback" data-plan="Standard">Start with one line</a></article>
+      <article><div class="strings" data-n="2"></div><h3>Growth</h3><p class="price"><small>from</small> $2,500</p><p class="then">one-off build + GST, then from <b>$1,200/mo</b> + GST</p>
+        <ul><li>Everything in Standard</li><li>2 campaigns, each with its own budget</li><li>Google Ads available alongside Meta</li><li>A funnel for each offer</li><li>Reporting split by campaign</li></ul>
+        <p class="spend">Ad spend from $100/day, paid by you direct to Meta and Google.</p><a class="btn line-btn" href="#callback" data-plan="Growth">Run two lines</a></article>
+      <article><div class="strings" data-n="4"></div><h3>Custom</h3><p class="price">Let’s talk</p><p class="then">priced on a quick call, around your business</p>
+        <ul><li>Everything in Growth</li><li>3 to 4+ campaigns at once</li><li>Several services, offers or areas</li><li>Reporting split by region</li></ul>
+        <p class="spend">Ad spend set to your goals, paid by you direct to Meta and Google.</p><a class="btn line-btn" href="#callback" data-plan="Custom">Talk it through</a></article>
+    </div>
+    <div class="monthly">
+      <h3>What the monthly fee covers</h3>
+      <dl>
+        <div><dt>Watched every day</dt><dd>Spend, leads and cost per lead, checked daily.</dd></div>
+        <div><dt>Fresh ads</dt><dd>New creative before results fade. You approve it first.</dd></div>
+        <div><dt>Careful scaling</dt><dd>Budget goes up step by step, never past your limit.</dd></div>
+        <div><dt>Texts in seconds</dt><dd>Every lead gets a reply and a callback time.</dd></div>
+        <div><dt>One account manager</dt><dd>One person who knows your account, and a report every 30 days.</dd></div>
+        <div><dt>Month to month</dt><dd>No lock-in and no notice period. Backed by a 30 day performance guarantee, with full terms in the agreement.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="notfor">
+  <div class="wrap">
+    <h2>Don’t buy this if</h2>
+    <ul>
+      <li><b>you can’t spend about $50 a day on ads.</b><span>Below that, there isn’t enough budget to keep enquiries coming in steadily.</span></li>
+      <li><b>you can’t call back within minutes.</b><span>Homeowners often ask a few businesses. The first to ring has the best shot at the job.</span></li>
+      <li><b>you only work inside a 50km radius.</b><span>A smaller area doesn’t have enough homeowners to keep the ads running well.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="work">
+  <div class="wrap">
+    <h2>We’ve built for trades since 2020.</h2>
+    <div class="sites">
+      <a href="https://oztechbathrooms.com.au" target="_blank" rel="noopener"><span class="shot"><img loading="lazy" width="800" height="3333" src="images/work-oz-full.webp" alt="Oztech Bathrooms website"></span><b>Oztech Bathrooms</b><span>Bathroom renovations, Sydney</span></a>
+      <a href="https://www.stanleyspainting.com.au" target="_blank" rel="noopener"><span class="shot"><img loading="lazy" width="800" height="2186" src="images/work-sps-full.webp" alt="Stanley’s Painting website"></span><b>Stanley’s Painting</b><span>House painting, Gold Coast</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="questions">
+  <div class="wrap faq-grid">
+    <h2>Straight answers.</h2>
+    <div>
+      <details open><summary>I’ve been burned by an agency before. Why is this different?</summary><p>Most agencies put up an ad with a basic form and send you whatever comes through. Here you get the ads, a landing page under your brand and a quiz set to your criteria, so tyre-kickers drop out before they reach you. Everything runs on your own accounts, with no lock-in. If we stop delivering, you walk away and keep it all.</p></details>
+      <details><summary>Are the leads exclusive?</summary><p>Yes. The homeowner sees your business name on the ad and on the form before they submit. Their details go to you and are never resold or shared with another business.</p></details>
+      <details><summary>How many leads will I get?</summary><p>It depends on your ad spend, area and trade, so we won’t quote you a number here. Your first 30-day report shows what you spent, how many enquiries it brought and what each one cost.</p></details>
+      <details><summary>Is there a guarantee?</summary><p>Yes. Every build is backed by a 30 day performance guarantee. Full terms are in the agreement.</p></details>
+      <details><summary>How much should I budget for ads?</summary><p>Most businesses start with $1,500–$3,000 a month and scale once the return is there. You pay Meta or Google directly. It never goes through us and we never mark it up.</p></details>
+      <details><summary>Does it cost more to scale up?</summary><p>Not for more budget on the same campaign. Adding another service, another area or Google Ads is a new campaign, which moves you up to Growth or Custom.</p></details>
+      <details><summary>What stops if I cancel?</summary><p>Our management, the AI text follow-up and the dashboard. Your ad accounts, campaigns, landing page, funnel and lead data stay with you. Run it yourself or hand it to someone else.</p></details>
+      <details><summary>What does it connect to?</summary><p>CRMs including HubSpot, Salesforce, Pipedrive and GoHighLevel, job software including ServiceM8, Simpro, AroFlo and Jobber, and most tools with a webhook or API.</p></details>
+      <details><summary>Do I have to follow your sales process?</summary><p>No. How you quote and close is up to you. We handle the leads.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="callback" id="callback">
+  <div class="wrap cb-grid">
+    <div><h2>Let’s string one up for you.</h2><p class="lede">Tell us where to ring. We’ll work out which build fits and answer your questions. It costs nothing to ask.</p></div>
+    <form id="cb" novalidate>
+      <div class="two"><p><label for="cName">Your name</label><input id="cName" name="name" autocomplete="name" required></p><p><label for="cPhone">Phone</label><input id="cPhone" name="phone" type="tel" autocomplete="tel" required></p></div>
+      <div class="two"><p><label for="cBiz">Business name</label><input id="cBiz" name="business" autocomplete="organization"></p><p><label for="cTrade">Trade</label><select id="cTrade" name="trade"></select></p></div>
+      <p><label for="cPlan">Which build?</label><select id="cPlan" name="plan"><option>Not sure yet</option><option>Standard</option><option>Growth</option><option>Custom</option></select></p>
+      <button class="btn ink" type="submit">Request a callback</button>
+      <p class="msg" id="cbMsg" role="status">Or email <a href="mailto:contact@buckleydigital.com.au">contact@buckleydigital.com.au</a></p>
+    </form>
+  </div>
+  <canvas id="street" aria-hidden="true"></canvas>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top"><span class="vial" aria-hidden="true"><i></i></span><span>Buckley Digital</span></a>
+    <p><a href="mailto:contact@buckleydigital.com.au">contact@buckleydigital.com.au</a><a href="privacy.html">Privacy</a></p>
+    <p>Brisbane, Sydney, Melbourne and Australia-wide<br>© 2026 Buckley Digital. ABN 83 894 208 171</p>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
 </html>
